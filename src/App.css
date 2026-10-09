@@ -1,0 +1,5 @@
+/* Reset body default margin set by browser */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

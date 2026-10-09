@@ -1,0 +1,627 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..800;1,300..800&family=Geist+Mono:wght@100..900&display=swap');
+@import "tailwindcss";
+
+/* ── Global Font & Strict 3-Color Palette System ── */
+:root {
+  --f-display: 'Inter Tight', 'Neue Haas Grotesk Display Pro', sans-serif;
+  --f-text: 'Inter Tight', 'Neue Haas Grotesk Text Pro', sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, monospace;
+
+
+  /* COLOR 1: Primary Pure White (#ffffff) */
+  --theme-white: #ffffff;
+
+  /* COLOR 2: Primary Deep Black (#09090b) */
+  --theme-black: #09090b;
+
+  /* COLOR 3: Slate Gray 100 (#f1f5f9) */
+  --theme-gray: #f1f5f9;
+
+  /* ──────────────────────────────────────────────────
+     TYPOGRAPHY SCALE  (use these everywhere)
+     ────────────────────────────────────────────────── */
+
+  /* Section Heading  — large hero / page title */
+  --text-heading:        clamp(1.5rem, 3.0vw, 2.4rem);   /* Reduced slightly */
+  --text-heading-weight: 600;
+  --text-heading-line:   1.02;
+
+  /* Sub Heading — card titles, section sub-titles */
+  --text-subheading:        clamp(1.15rem, 1.8vw, 1.55rem); /* Reduced slightly */
+  --text-subheading-weight: 600;
+  --text-subheading-line:   1.15;
+
+  /* Body / Para — regular readable text */
+  --text-body:        clamp(0.925rem, 1.05vw, 1.0625rem); /* 14.8–17 px */
+  --text-body-weight: 400;
+  --text-body-line:   1.7;
+
+  /* Caption / Label — small helper text, badges */
+  --text-caption:        clamp(0.85rem, 1.05vw, 0.95rem);   /* 13.6–15.2 px */
+  --text-caption-weight: 500;
+  --text-caption-line:   1.5;
+}
+
+/* ── Old Font Code (Commented Out) ──
+body, p, button, input, select, textarea {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-urbanist {
+  font-family: 'Urbanist', sans-serif;
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-valley {
+  font-family: 'Montserrat', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Urbanist', sans-serif;
+  text-transform: capitalize !important;
+}
+
+h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
+.ty-heading,
+.ty-subheading {
+  text-transform: capitalize !important;
+}
+──────────────────────────────────── */
+
+/* ── Global Typography & Letter Spacing System ── */
+
+/* 1. Increased Letter Spacing specifically for Small Font Size Text (Legibility & crispness) */
+p, span, small, label, li, a, button, input, select, textarea,
+.ty-body, .ty-caption,
+.text-xs, .text-sm, .text-base,
+.text-\[9px\], .text-\[9\.5px\], .text-\[10px\], .text-\[10\.5px\],
+.text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-\[12\.5px\],
+.text-\[13px\], .text-\[13\.5px\], .text-\[14px\], .text-\[15px\], .text-\[16px\] {
+  letter-spacing: 0.055em !important;
+}
+
+body, p, button, input, select, textarea {
+  font-family: var(--f-text);
+}
+
+.font-montserrat,
+.font-urbanist,
+.font-inter,
+.font-valley,
+.font-sans,
+.font-body {
+  font-family: var(--f-text) !important;
+}
+
+.font-heading,
+.font-display {
+  font-family: var(--f-display) !important;
+}
+
+.font-mono,
+.font-geist-mono,
+.font-code {
+  font-family: var(--f-mono) !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.ty-heading,
+.ty-subheading {
+  font-family: var(--f-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: capitalize !important;
+}
+
+h1 {
+  line-height: 0.98;
+}
+
+h2 {
+  line-height: 1.02;
+}
+
+h3 {
+  line-height: 1.08;
+}
+
+/* Homepage & Section Hero Exception (Keep hero headings as medium / 500) */
+[data-hero="true"] h1,
+[data-hero="true"] h2,
+[data-hero="true"] h3,
+[data-hero="true"] h4,
+[data-hero="true"] h5,
+[data-hero="true"] h6,
+[data-hero="true"] .ty-heading,
+[data-hero="true"] .ty-subheading,
+[data-hero="true"] h1 *,
+[data-hero="true"] h2 *,
+[data-hero="true"] h3 * {
+  font-family: var(--f-display) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.045em !important;
+  word-spacing: normal !important;
+  text-transform: none !important;
+}
+
+.eyebrow,
+.ty-eyebrow {
+  font-family: var(--f-mono) !important;
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ── HEADING & TYPOGRAPHY SYSTEM ── */
+
+/* ── Global Typography Utility Classes ──────────────────
+   Use these class names in every component instead of
+   raw Tailwind font-size classes, so the whole site stays
+   consistent from one place.
+   ─────────────────────────────────────────────────────── */
+
+/* Section / Hero Heading */
+.ty-heading {
+  font-size:   var(--text-heading);
+  font-weight: var(--text-heading-weight);
+  line-height: var(--text-heading-line);
+  color:       var(--theme-black);
+}
+
+/* Card / Section Sub-Heading */
+.ty-subheading {
+  font-size:   var(--text-subheading);
+  font-weight: var(--text-subheading-weight);
+  line-height: var(--text-subheading-line);
+  color:       var(--theme-black);
+}
+
+/* Body / Paragraph */
+.ty-body {
+  font-size:   var(--text-body);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line);
+  color:       #52525b; /* zinc-600 — readable grey */
+}
+
+/* Caption / Label / Badge text */
+.ty-caption {
+  font-size:   var(--text-caption);
+  font-weight: var(--text-caption-weight);
+  line-height: var(--text-caption-line);
+  color:       #71717a; /* zinc-500 */
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+
+/* Hide scrollbar utility & global browser scrollbar removal */
+html, body, * {
+  -ms-overflow-style: none !important; 
+  scrollbar-width: none !important; 
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar { 
+  display: none !important; 
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+.no-scrollbar { 
+  -ms-overflow-style: none !important; 
+  scrollbar-width: none !important; 
+}
+
+/* Custom subtle scrollbar for pinned panels */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.35);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 157, 49, 0.8);
+}
+
+/* ── Reusable Brand Orange Gradient ──
+   .brand-gradient       → apply as a background
+   .brand-gradient-text  → apply as gradient-filled text */
+.brand-gradient {
+  background-image: linear-gradient(145deg, #FFB088 0%, #F4784B 50%, #E8571F 100%);
+}
+.brand-gradient-text {
+  font-family: inherit;
+  background-image: linear-gradient(145deg, #E5871F 23%, #F27A45 50%, #F4784B 70%, #B8441A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Light Card Gradient (shiny) ──
+   Same orange/rust family as the brand gradient (#E8571F / #B8441A), lightened
+   to ~20% strength, with a soft diagonal light streak layered on top for a
+   glossy/satin sheen. */
+.card-gradient {
+  background-image:
+    linear-gradient(245deg,
+      rgba(255,255,255,0)    18%,
+      rgba(255,255,255,0.55) 36%,
+      rgba(255,255,255,0.95) 46%,
+      rgba(255,255,255,0.55) 56%,
+      rgba(255,255,255,0)    72%),
+    linear-gradient(225deg, #FADACE 0%, #EFD6CD 100%);
+  background-size: 220% 220%, 100% 100%;
+  background-position: 100% 0%, center;
+}
+
+/* Infinite Marquee Animations */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 120s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 120s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Waving Hand Emoji Animation */
+@keyframes waving {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-8deg); }
+  45% { transform: rotate(14deg); }
+  60% { transform: rotate(-4deg); }
+  75% { transform: rotate(10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-waving {
+  animation: waving 2.2s ease-in-out infinite;
+  transform-origin: 70% 70%;
+  display: inline-block;
+}
+
+/* Silk-Smooth Slow & Soft Floating Animation */
+@keyframes softFloatLogo {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloatLogo 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ── Uiverse Skew Sweep Button ── */
+.btn-skew-fill {
+  --color: #09090b;
+  --color2: #ffffff;
+  padding: 0.7em 1.6em;
+  background-color: #09090b;
+  border-radius: 9999px;
+  border: none;
+  outline: none;
+  box-shadow: 0 4px 14px -1px rgba(0, 0, 0, 0.18), 0 2px 5px -1px rgba(0, 0, 0, 0.12);
+  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 1;
+  font-weight: 600;
+  font-size: 12px;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  letter-spacing: 0.05em;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: -webkit-radial-gradient(white, black);
+  isolation: isolate;
+}
+
+.btn-skew-fill > *,
+.btn-skew-fill > span,
+.btn-skew-fill .btn-arrow {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.btn-skew-fill::before {
+  content: "";
+  position: absolute;
+  left: -60px;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background-image: linear-gradient(
+    90deg,
+    #000000 0%,
+    #17110D 10%,
+    #4A2817 25%,
+    #E5871F 38%,
+    #F27A45 65%,
+    #F4784B 82%,
+    #B8441A 100%
+  );
+  transform: skewX(45deg);
+  z-index: 1;
+  transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-skew-fill:hover {
+  color: #ffffff;
+  border: none;
+  outline: none;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -3px rgba(229, 135, 31, 0.35), 0 4px 10px -2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-skew-fill:hover::before {
+  width: 250%;
+}
+
+.btn-skew-fill:active {
+  filter: brightness(0.9);
+  transform: translateY(0px) scale(0.98);
+}
+
+.btn-skew-fill .btn-arrow {
+  transition: transform 0.15s ease-out;
+}
+
+.btn-skew-fill:hover .btn-arrow {
+  transform: translate(3.5px, -3.5px);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
+}
+
+/* ── Solid Dark Variant (Consistent styling with main button) ── */
+.btn-skew-fill-dark {
+  background-color: #09090b;
+  color: #ffffff;
+  border: none;
+  outline: none;
+  box-shadow: 0 4px 14px -1px rgba(0, 0, 0, 0.18), 0 2px 5px -1px rgba(0, 0, 0, 0.12);
+}
+
+.btn-skew-fill-dark:hover {
+  color: #ffffff;
+  border: none;
+  outline: none;
+  box-shadow: 0 8px 22px -3px rgba(229, 135, 31, 0.35), 0 4px 10px -2px rgba(0, 0, 0, 0.2);
+}
+
+/* ── White Variant (White background normally, sweeps to brand gradient on hover) ── */
+.btn-skew-fill-white {
+  background-color: #ffffff;
+  color: #09090b;
+  border: none;
+  outline: none;
+  box-shadow: 0 4px 16px -1px rgba(255, 255, 255, 0.2), 0 2px 8px -1px rgba(0, 0, 0, 0.25);
+}
+
+.btn-skew-fill-white > *,
+.btn-skew-fill-white > span,
+.btn-skew-fill-white .btn-arrow {
+  color: #09090b;
+  transition: color 0.3s ease;
+}
+
+.btn-skew-fill-white::before {
+  content: "";
+  position: absolute;
+  left: -60px;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background-image: linear-gradient(
+    90deg,
+    #000000 0%,
+    #17110D 10%,
+    #4A2817 25%,
+    #E5871F 38%,
+    #F27A45 65%,
+    #F4784B 82%,
+    #B8441A 100%
+  );
+  transform: skewX(45deg);
+  z-index: 1;
+  transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-skew-fill-white:hover::before {
+  width: 250%;
+}
+
+.btn-skew-fill-white:hover {
+  border: none;
+  outline: none;
+  color: #ffffff;
+  box-shadow: 0 8px 24px -3px rgba(229, 135, 31, 0.38), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-skew-fill-white:hover > *,
+.btn-skew-fill-white:hover > span,
+.btn-skew-fill-white:hover .btn-arrow {
+  color: #ffffff;
+}
+
+/* ── Brand Gradient Variant ── */
+.btn-skew-fill-orange,
+.btn-skew-fill-gradient {
+  background-image: linear-gradient(
+    90deg,
+    #000000 0%,
+    #17110D 10%,
+    #4A2817 25%,
+    #E5871F 38%,
+    #F27A45 65%,
+    #F4784B 82%,
+    #B8441A 100%
+  ) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+/* ── Circular Icon Variant ── */
+.btn-skew-circle {
+  --color: #09090b;
+  --color2: #ffffff;
+  width: 2.35rem;
+  height: 2.35rem;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 1;
+  color: var(--color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .btn-skew-circle {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
+
+.btn-skew-circle::after,
+.btn-skew-circle::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: skew(90deg) translate(-50%, -50%);
+  position: absolute;
+  inset: 50%;
+  left: 25%;
+  z-index: -1;
+  transition: 0.5s ease-out;
+  background-color: var(--color);
+}
+
+.btn-skew-circle::before {
+  top: -50%;
+  left: -25%;
+  transform: skew(90deg) rotate(180deg) translate(-50%, -50%);
+}
+
+.btn-skew-circle:hover::before {
+  transform: skew(45deg) rotate(180deg) translate(-50%, -50%);
+}
+
+.btn-skew-circle:hover::after {
+  transform: skew(45deg) translate(-50%, -50%);
+}
+
+.btn-skew-circle:hover {
+  color: var(--color2);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.25);
+  border-color: var(--color);
+}
+
+.btn-skew-circle:active {
+  filter: brightness(0.7);
+  transform: translateY(0px) scale(0.95);
+}
+
+.btn-skew-circle .btn-arrow-left {
+  transition: transform 0.15s ease-out;
+}
+
+.btn-skew-circle:hover .btn-arrow-left {
+  transform: translateX(-2.5px);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
+}
+
+/* ── Site Preloader Logo Reveal Dynamics ── */
+[data-logo="true"] {
+  transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body[data-loader-active="true"] [data-logo="true"] {
+  opacity: 0 !important;
+}
+
+body[data-loader-merging="true"] [data-logo="true"] {
+  opacity: 1 !important;
+}
+
+.btn-skew-circle .btn-arrow-right {
+  transition: transform 0.15s ease-out;
+}
+
+.btn-skew-circle:hover .btn-arrow-right {
+  transform: translateX(2.5px);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
+}
+
+/* ── Lenis Momentum Smooth Scroll Global System ── */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
