@@ -1,5 +1,6 @@
 import React from "react";
 import HeroSection from "../components/home/HeroSection";
+import ParticleMarkSection from "../components/home/ParticleMarkSection";
 import AboutSection from "../components/home/AboutSection";
 import ExperienceSection from "../components/home/ExperienceSection";
 import ProjectsSection from "../components/home/ProjectsSection";
@@ -14,6 +15,7 @@ export default function HomePage() {
   return (
     <div className="w-full bg-[#09090b] text-white">
       <HeroSection onNavigate={onNavigate} />
+      <ParticleMarkSection />
       <AboutSection />
       <ExperienceSection />
       <ProjectsSection />
