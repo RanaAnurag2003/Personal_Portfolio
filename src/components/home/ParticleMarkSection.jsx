@@ -11,56 +11,64 @@ export default function ParticleMarkSection() {
     let animationFrameId;
     let isCancelled = false;
 
-    const img = new Image();
-    img.src = "/mark-white.png";
-
-    img.onload = () => {
+    const initParticles = () => {
       if (isCancelled || !canvasRef.current || !containerRef.current) return;
 
-      const W = 150;
-      const H = Math.round((img.height * W) / img.width);
+      const winW = containerRef.current.clientWidth || window.innerWidth;
+      const winH = containerRef.current.clientHeight || 300;
+
+      const textToRender = "Prince Kumar Patel";
+      const W = winW < 640 ? 560 : 720;
+      const H = winW < 640 ? 120 : 140;
 
       const sampleCanvas = document.createElement("canvas");
       sampleCanvas.width = W;
       sampleCanvas.height = H;
       const ctx = sampleCanvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, W, H);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = winW < 640 
+        ? "bold 44px Montserrat, 'Inter Tight', sans-serif" 
+        : "bold 56px Montserrat, 'Inter Tight', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(textToRender, W / 2, H / 2);
+
       const imgData = ctx.getImageData(0, 0, W, H).data;
 
       const pts = [];
+      const density = winW < 640 ? 0.65 : 0.52;
       for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
-          if (imgData[(y * W + x) * 4 + 3] > 140 && Math.random() < 0.42) {
+          if (imgData[(y * W + x) * 4 + 3] > 120 && Math.random() < density) {
             pts.push([x, y]);
           }
         }
       }
 
       const N = pts.length;
-      const winW = containerRef.current.clientWidth || window.innerWidth;
-      const winH = containerRef.current.clientHeight || 600;
       const aspect = winW / winH;
       const fovRad = (35 * Math.PI) / 360;
       const cameraZ = 6.4;
       const vhInitial = 2 * Math.tan(fovRad) * cameraZ;
       const vwInitial = vhInitial * aspect;
 
-      const markNativeWidth = 3.3 * (W / H);
-      const maxAllowedMobileWidth = vwInitial * 0.72;
-      const mobileScale = winW < 640 
-        ? Math.min(1.0, maxAllowedMobileWidth / markNativeWidth) 
-        : (winW < 1024 ? Math.min(1.0, (vwInitial * 0.78) / markNativeWidth) : 1.0);
+      const textNativeWidth = 5.4;
+      const maxAllowedWidth = vwInitial * 0.88;
+      const scaleFactor = winW < 640 
+        ? Math.min(1.0, maxAllowedWidth / textNativeWidth) 
+        : Math.min(1.0, (vwInitial * 0.86) / textNativeWidth);
 
-      const scale = (3.3 * mobileScale) / H;
+      const scale = (5.4 * scaleFactor) / W;
 
       const target = new Float32Array(N * 3);
       const rnd = new Float32Array(N * 3);
       const seed = new Float32Array(N);
 
       for (let i = 0; i < N; i++) {
-        target[i * 3] = (pts[i][0] - W / 2) * scale + (Math.random() - 0.5) * 0.02;
-        target[i * 3 + 1] = -(pts[i][1] - H / 2) * scale + (Math.random() - 0.5) * 0.02;
-        target[i * 3 + 2] = (Math.random() - 0.5) * 0.25;
+        target[i * 3] = (pts[i][0] - W / 2) * scale + (Math.random() - 0.5) * 0.015;
+        target[i * 3 + 1] = -(pts[i][1] - H / 2) * scale + (Math.random() - 0.5) * 0.015;
+        target[i * 3 + 2] = (Math.random() - 0.5) * 0.18;
 
         const r = 2.5 + Math.random() * 3.5;
         const th = Math.random() * Math.PI * 2;
@@ -112,7 +120,7 @@ export default function ParticleMarkSection() {
             p.xy += normalize(dm + 1e-4) * (1. - smoothstep(0., .85, dist)) * .38;
             p += normalize(aRandom) * uScatter * (1.5 + aSeed * 2.5);
             vec4 mv = modelViewMatrix * vec4(p, 1.);
-            gl_PointSize = (2.2 + aSeed * 2.6) * uPix * (5.5 / -mv.z) * uPtScale;
+            gl_PointSize = (1.8 + aSeed * 2.2) * uPix * (5.5 / -mv.z) * uPtScale;
             gl_Position = projectionMatrix * mv;
             vA = (.35 + .65 * d) * (1. - uScatter * .6) * uFade;
             float g = clamp(position.y * .22 + .55, 0., 1.);
@@ -289,6 +297,14 @@ export default function ParticleMarkSection() {
       };
     };
 
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!isCancelled) initParticles();
+      });
+    } else {
+      initParticles();
+    }
+
     return () => {
       isCancelled = true;
     };
@@ -321,7 +337,7 @@ export default function ParticleMarkSection() {
           {/* Bottom Badge */}
           <div className="absolute bottom-3 left-3.5 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-mono text-zinc-400">
             <span className="w-2 h-2 rounded-full bg-[#ff9d31] animate-pulse" />
-            <span>6,778 Particles • Interactive WebGL Shader</span>
+            <span>Prince Kumar Patel • Interactive 3D Particle Shader</span>
           </div>
         </div>
 
