@@ -145,13 +145,13 @@ function CategoryIcon({ name, selected }) {
 }
 
 const navItems = [
-  { label: "Services", panelId: "services" },
-  { label: "Solutions", panelId: "solutions" },
-  { label: "Industries", panelId: "industries" },
-  { label: "Hire developers", panelId: "developers" },
-  { label: "Resources", panelId: "resources" },
-  { label: "Work", href: "#", page: "work" },
-  { label: "About", href: "#", page: "about" },
+  { label: "Home", href: "#home", sectionId: "home" },
+  { label: "About", href: "#about", sectionId: "about" },
+  { label: "Experience", href: "#experience", sectionId: "experience" },
+  { label: "Projects", href: "#projects", sectionId: "projects" },
+  { label: "Skills", href: "#skills", sectionId: "skills" },
+  { label: "Services", href: "#services", sectionId: "services" },
+  { label: "Contact", href: "#contact", sectionId: "contact" },
 ];
 
 const menuPanels = [
