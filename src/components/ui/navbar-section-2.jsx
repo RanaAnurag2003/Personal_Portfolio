@@ -243,10 +243,10 @@ function ProbesoftLogo({ className = "" }) {
         PKP
       </div>
       <div className="flex flex-col">
-        <span className="text-white font-bold text-base sm:text-lg tracking-tight leading-tight">
+        <span className="text-zinc-950 font-bold text-base sm:text-lg tracking-tight leading-tight">
           Prince Kumar Patel
         </span>
-        <span className="text-[10px] sm:text-[11px] font-medium text-zinc-400 leading-none tracking-wide uppercase">
+        <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-600 leading-none tracking-wide uppercase">
           Personal Portfolio
         </span>
       </div>
@@ -1564,8 +1564,14 @@ export default function NavbarTwo({ onNavigate, currentPage }) {
                       href={item.href || "#"} 
                       onMouseEnter={() => setActiveMenu(null)}
                       onClick={(e) => {
-                        if (item.page && onNavigate) {
-                          e.preventDefault();
+                        e.preventDefault();
+                        if (item.sectionId) {
+                          const el = document.getElementById(item.sectionId);
+                          if (el) {
+                            if (window.__lenis) window.__lenis.scrollTo(el, { offset: -80 });
+                            else el.scrollIntoView({ behavior: "smooth" });
+                          }
+                        } else if (item.page && onNavigate) {
                           onNavigate(item.page);
                         }
                       }}
