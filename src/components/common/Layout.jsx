@@ -63,7 +63,7 @@ export default function Layout() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#09090b] text-white">
       <SiteLoader />
       <ScrollToTop />
       <Navbar onNavigate={onNavigate} currentPage={pageForPath(pathname)} />

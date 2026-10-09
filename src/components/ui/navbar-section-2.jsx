@@ -238,12 +238,19 @@ function getPanel(panelId) {
 
 function ProbesoftLogo({ className = "" }) {
   return (
-    <img 
-      data-logo="true"
-      src="/logo/logo.webp" 
-      alt="Probesoft Logo" 
-      className={`h-11 sm:h-9 md:h-10 lg:h-11 w-auto object-contain ${className}`} 
-    />
+    <div className={`flex items-center gap-3 ${className}`}>
+      <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br from-[#E5871F] via-[#F27A45] to-[#B8441A] flex items-center justify-center font-extrabold text-white text-sm sm:text-base tracking-wider shadow-lg border border-white/20 shrink-0">
+        PKP
+      </div>
+      <div className="flex flex-col">
+        <span className="text-white font-bold text-base sm:text-lg tracking-tight leading-tight">
+          Prince Kumar Patel
+        </span>
+        <span className="text-[10px] sm:text-[11px] font-medium text-zinc-400 leading-none tracking-wide uppercase">
+          Personal Portfolio
+        </span>
+      </div>
+    </div>
   );
 }
 
