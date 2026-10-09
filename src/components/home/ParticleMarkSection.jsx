@@ -79,12 +79,12 @@ export default function ParticleMarkSection() {
       geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
 
       const uniforms = {
-        uP: { value: 1.0 }, // Fully assembled in section
+        uP: { value: 0.0 },
         uT: { value: 0 },
         uMouse: { value: new THREE.Vector2(9, 9) },
-        uScatter: { value: 0 },
+        uScatter: { value: 1.5 },
         uPix: { value: Math.min(window.devicePixelRatio || 1, 2) },
-        uFade: { value: 1.0 },
+        uFade: { value: 0.0 },
         uPtScale: { value: 1.0 },
       };
 
@@ -183,6 +183,45 @@ export default function ParticleMarkSection() {
       handleResize();
       window.addEventListener("resize", handleResize);
 
+      // Scroll-triggered assemble and scatter animation
+      let targetP = 0;
+      let targetFade = 0;
+      let targetScatter = 1.5;
+      let currentP = 0;
+      let currentFade = 0;
+      let currentScatter = 1.5;
+
+      const handleScroll = () => {
+        if (!containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const windowH = window.innerHeight;
+
+        const containerCenter = rect.top + rect.height / 2;
+        const entryStart = windowH + rect.height * 0.3;
+        const entryEnd = windowH * 0.6;
+        const exitStart = windowH * 0.4;
+        const exitEnd = -rect.height * 0.3;
+
+        if (containerCenter > entryEnd) {
+          const t = Math.max(0, Math.min(1, (entryStart - containerCenter) / (entryStart - entryEnd)));
+          targetP = t;
+          targetFade = t;
+          targetScatter = (1 - t) * 1.5;
+        } else if (containerCenter >= exitStart) {
+          targetP = 1.0;
+          targetFade = 1.0;
+          targetScatter = 0.0;
+        } else {
+          const t = Math.max(0, Math.min(1, (containerCenter - exitEnd) / (exitStart - exitEnd)));
+          targetP = t;
+          targetFade = t;
+          targetScatter = (1 - t) * 1.5;
+        }
+      };
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      handleScroll();
+
       const handlePointerMove = (e) => {
         if (!containerRef.current) return;
         const rect = containerRef.current.getBoundingClientRect();
@@ -217,6 +256,15 @@ export default function ParticleMarkSection() {
         const t = clock.getElapsedTime();
         uniforms.uT.value = t;
 
+        // Smooth 60fps lerp for scroll loading & disappearing transition
+        currentP += (targetP - currentP) * 0.08;
+        currentFade += (targetFade - currentFade) * 0.08;
+        currentScatter += (targetScatter - currentScatter) * 0.08;
+
+        uniforms.uP.value = currentP;
+        uniforms.uFade.value = currentFade;
+        uniforms.uScatter.value = currentScatter;
+
         // Slow rotation of particles
         points.rotation.y = Math.sin(t * 0.15) * 0.08;
         dust.rotation.y = t * 0.02;
@@ -229,6 +277,7 @@ export default function ParticleMarkSection() {
       return () => {
         isCancelled = true;
         window.removeEventListener("resize", handleResize);
+        window.removeEventListener("scroll", handleScroll);
         if (contEl) {
           contEl.removeEventListener("mousemove", handlePointerMove);
           contEl.removeEventListener("mouseleave", handlePointerLeave);
@@ -246,7 +295,7 @@ export default function ParticleMarkSection() {
   }, []);
 
   return (
-    <section className="relative bg-[#05070f] text-white py-20 sm:py-24 overflow-hidden border-t border-white/10">
+    <section className="relative bg-[#05070f] text-white py-8 sm:py-12 overflow-hidden border-t border-white/10">
       
       {/* Background Decorative Radial Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,157,49,0.14),transparent_60%)] pointer-events-none" />
@@ -262,51 +311,15 @@ export default function ParticleMarkSection() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center">
         
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-6">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-1.5 mb-4 shadow-sm"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#ff9d31]" />
-            <span className="text-xs font-semibold tracking-wider text-zinc-200 uppercase">
-              Interactive Particle Mark
-            </span>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight"
-          >
-            6,778 Particles <span className="brand-gradient-text">Constellation</span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-3 text-xs sm:text-sm text-zinc-400 font-normal flex items-center justify-center gap-1.5"
-          >
-            <MousePointer className="w-3.5 h-3.5 text-[#ff9d31] animate-bounce" />
-            <span>Move your cursor or touch over the mark to interact with the particles</span>
-          </motion.p>
-        </div>
-
-        {/* 3D Particle Canvas Container */}
+        {/* 3D Particle Canvas Container (Reduced Size) */}
         <div 
           ref={containerRef}
-          className="w-full max-w-4xl h-[380px] sm:h-[480px] lg:h-[540px] relative rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden flex items-center justify-center cursor-crosshair"
+          className="w-full max-w-xl sm:max-w-2xl h-[240px] sm:h-[300px] lg:h-[360px] relative rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden flex items-center justify-center cursor-crosshair"
         >
           <canvas ref={canvasRef} className="w-full h-full block relative z-10" />
 
           {/* Bottom Badge */}
-          <div className="absolute bottom-4 left-4 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-mono text-zinc-400">
+          <div className="absolute bottom-3 left-3.5 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-mono text-zinc-400">
             <span className="w-2 h-2 rounded-full bg-[#ff9d31] animate-pulse" />
             <span>6,778 Particles • Interactive WebGL Shader</span>
           </div>
