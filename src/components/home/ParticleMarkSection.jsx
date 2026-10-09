@@ -13,11 +13,11 @@ export default function ParticleMarkSection() {
       if (isCancelled || !canvasRef.current || !containerRef.current) return;
 
       const winW = containerRef.current.clientWidth || window.innerWidth;
-      const winH = containerRef.current.clientHeight || 400;
+      const winH = containerRef.current.clientHeight || 420;
 
       const textToRender = "Prince Kumar Patel";
-      const W = winW < 640 ? 800 : 1400;
-      const H = winW < 640 ? 180 : 240;
+      const W = winW < 640 ? 900 : 1600;
+      const H = winW < 640 ? 240 : 360;
 
       const sampleCanvas = document.createElement("canvas");
       sampleCanvas.width = W;
@@ -26,11 +26,11 @@ export default function ParticleMarkSection() {
 
       ctx.fillStyle = "#ffffff";
       if ("letterSpacing" in ctx) {
-        ctx.letterSpacing = winW < 640 ? "10px" : "20px";
+        ctx.letterSpacing = winW < 640 ? "24px" : "48px";
       }
       ctx.font = winW < 640 
-        ? "900 64px Montserrat, 'Inter Tight', sans-serif" 
-        : "900 92px Montserrat, 'Inter Tight', sans-serif";
+        ? "900 86px Montserrat, 'Inter Tight', sans-serif" 
+        : "900 140px Montserrat, 'Inter Tight', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(textToRender, W / 2, H / 2);
@@ -38,11 +38,17 @@ export default function ParticleMarkSection() {
       const imgData = ctx.getImageData(0, 0, W, H).data;
 
       const pts = [];
-      const density = winW < 640 ? 0.65 : 0.55;
+      const density = winW < 640 ? 0.65 : 0.58;
+      let minX = W, maxX = 0, minY = H, maxY = 0;
+
       for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
           if (imgData[(y * W + x) * 4 + 3] > 100 && Math.random() < density) {
             pts.push([x, y]);
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
           }
         }
       }
@@ -54,17 +60,26 @@ export default function ParticleMarkSection() {
       const vhInitial = 2 * Math.tan(fovRad) * cameraZ;
       const vwInitial = vhInitial * aspect;
 
-      // Expand to 86% of the visible stage width (matching prototype proportions)
-      const targetSpatialWidth = vwInitial * 0.86;
-      const scale = targetSpatialWidth / W;
+      // Fit text bounding box to ~85% of visible viewport width & ~70% of visible viewport height
+      const textW = Math.max(1, maxX - minX);
+      const textH = Math.max(1, maxY - minY);
+      const textCenterX = (minX + maxX) / 2;
+      const textCenterY = (minY + maxY) / 2;
+
+      const targetWidth = vwInitial * 0.85;
+      const targetHeight = vhInitial * 0.70;
+
+      const scaleX = targetWidth / textW;
+      const scaleY = targetHeight / textH;
+      const scale = Math.min(scaleX, scaleY);
 
       const target = new Float32Array(N * 3);
       const rnd = new Float32Array(N * 3);
       const seed = new Float32Array(N);
 
       for (let i = 0; i < N; i++) {
-        target[i * 3] = (pts[i][0] - W / 2) * scale + (Math.random() - 0.5) * 0.015;
-        target[i * 3 + 1] = -(pts[i][1] - H / 2) * scale + (Math.random() - 0.5) * 0.015;
+        target[i * 3] = (pts[i][0] - textCenterX) * scale + (Math.random() - 0.5) * 0.012;
+        target[i * 3 + 1] = -(pts[i][1] - textCenterY) * scale + (Math.random() - 0.5) * 0.012;
         target[i * 3 + 2] = (Math.random() - 0.5) * 0.18;
 
         const r = 2.5 + Math.random() * 3.5;
@@ -117,7 +132,7 @@ export default function ParticleMarkSection() {
             p.xy += normalize(dm + 1e-4) * (1. - smoothstep(0., .85, dist)) * .38;
             p += normalize(aRandom) * uScatter * (1.5 + aSeed * 2.5);
             vec4 mv = modelViewMatrix * vec4(p, 1.);
-            gl_PointSize = (2.2 + aSeed * 2.6) * uPix * (5.5 / -mv.z) * uPtScale;
+            gl_PointSize = (2.4 + aSeed * 2.6) * uPix * (5.5 / -mv.z) * uPtScale;
             gl_Position = projectionMatrix * mv;
             vA = (.35 + .65 * d) * (1. - uScatter * .6) * uFade;
             float g = clamp(position.y * .22 + .55, 0., 1.);
