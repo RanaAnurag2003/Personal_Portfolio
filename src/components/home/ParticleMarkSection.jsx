@@ -1,7 +1,5 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { motion } from "motion/react";
-import { Sparkles, MousePointer, Cpu } from "lucide-react";
 
 export default function ParticleMarkSection() {
   const containerRef = useRef(null);
@@ -15,11 +13,11 @@ export default function ParticleMarkSection() {
       if (isCancelled || !canvasRef.current || !containerRef.current) return;
 
       const winW = containerRef.current.clientWidth || window.innerWidth;
-      const winH = containerRef.current.clientHeight || 380;
+      const winH = containerRef.current.clientHeight || 400;
 
       const textToRender = "Prince Kumar Patel";
       const W = winW < 640 ? 800 : 1400;
-      const H = winW < 640 ? 160 : 220;
+      const H = winW < 640 ? 180 : 240;
 
       const sampleCanvas = document.createElement("canvas");
       sampleCanvas.width = W;
@@ -28,11 +26,11 @@ export default function ParticleMarkSection() {
 
       ctx.fillStyle = "#ffffff";
       if ("letterSpacing" in ctx) {
-        ctx.letterSpacing = winW < 640 ? "10px" : "22px";
+        ctx.letterSpacing = winW < 640 ? "10px" : "20px";
       }
       ctx.font = winW < 640 
-        ? "900 68px Montserrat, 'Inter Tight', sans-serif" 
-        : "900 96px Montserrat, 'Inter Tight', sans-serif";
+        ? "900 64px Montserrat, 'Inter Tight', sans-serif" 
+        : "900 92px Montserrat, 'Inter Tight', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(textToRender, W / 2, H / 2);
@@ -40,7 +38,7 @@ export default function ParticleMarkSection() {
       const imgData = ctx.getImageData(0, 0, W, H).data;
 
       const pts = [];
-      const density = winW < 640 ? 0.65 : 0.58;
+      const density = winW < 640 ? 0.65 : 0.55;
       for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
           if (imgData[(y * W + x) * 4 + 3] > 100 && Math.random() < density) {
@@ -56,8 +54,8 @@ export default function ParticleMarkSection() {
       const vhInitial = 2 * Math.tan(fovRad) * cameraZ;
       const vwInitial = vhInitial * aspect;
 
-      // Expand to 90% of the visible container viewport width
-      const targetSpatialWidth = vwInitial * 0.90;
+      // Expand to 86% of the visible stage width (matching prototype proportions)
+      const targetSpatialWidth = vwInitial * 0.86;
       const scale = targetSpatialWidth / W;
 
       const target = new Float32Array(N * 3);
@@ -119,7 +117,7 @@ export default function ParticleMarkSection() {
             p.xy += normalize(dm + 1e-4) * (1. - smoothstep(0., .85, dist)) * .38;
             p += normalize(aRandom) * uScatter * (1.5 + aSeed * 2.5);
             vec4 mv = modelViewMatrix * vec4(p, 1.);
-            gl_PointSize = (2.4 + aSeed * 2.6) * uPix * (5.5 / -mv.z) * uPtScale;
+            gl_PointSize = (2.2 + aSeed * 2.6) * uPix * (5.5 / -mv.z) * uPtScale;
             gl_Position = projectionMatrix * mv;
             vA = (.35 + .65 * d) * (1. - uScatter * .6) * uFade;
             float g = clamp(position.y * .22 + .55, 0., 1.);
@@ -136,14 +134,14 @@ export default function ParticleMarkSection() {
             float r = length(c);
             if (r > .5) discard;
             float a = smoothstep(.5, .0, r);
-            gl_FragColor = vec4(vC, a * vA * .95);
+            gl_FragColor = vec4(vC, a * vA * .9);
           }
         `,
       });
 
       const points = new THREE.Points(geo, mat);
 
-      // Ambient background dust particles
+      // Ambient background dust particles (prototype style)
       const dn = 500;
       const dpos = new Float32Array(dn * 3);
       for (let j = 0; j < dn; j++) {
@@ -204,10 +202,10 @@ export default function ParticleMarkSection() {
         const windowH = window.innerHeight;
 
         const containerCenter = rect.top + rect.height / 2;
-        const entryStart = windowH + rect.height * 0.3;
+        const entryStart = windowH + rect.height * 0.35;
         const entryEnd = windowH * 0.6;
         const exitStart = windowH * 0.4;
-        const exitEnd = -rect.height * 0.3;
+        const exitEnd = -rect.height * 0.35;
 
         if (containerCenter > entryEnd) {
           const t = Math.max(0, Math.min(1, (entryStart - containerCenter) / (entryStart - entryEnd)));
@@ -264,9 +262,9 @@ export default function ParticleMarkSection() {
         uniforms.uT.value = t;
 
         // Smooth 60fps lerp for scroll loading & disappearing transition
-        currentP += (targetP - currentP) * 0.08;
-        currentFade += (targetFade - currentFade) * 0.08;
-        currentScatter += (targetScatter - currentScatter) * 0.08;
+        currentP += (targetP - currentP) * 0.07;
+        currentFade += (targetFade - currentFade) * 0.07;
+        currentScatter += (targetScatter - currentScatter) * 0.07;
 
         uniforms.uP.value = currentP;
         uniforms.uFade.value = currentFade;
@@ -310,10 +308,10 @@ export default function ParticleMarkSection() {
   }, []);
 
   return (
-    <section className="relative bg-[#05070f] text-white py-8 sm:py-12 overflow-hidden border-t border-white/10">
+    <section className="relative bg-[#05070f] text-white py-12 sm:py-16 overflow-hidden border-t border-b border-white/10">
       
-      {/* Background Decorative Radial Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,157,49,0.14),transparent_60%)] pointer-events-none" />
+      {/* Background Decorative Radial Glow (matching prototype ag-hero bg) */}
+      <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_50%,rgba(255,157,49,0.15),transparent_70%)] pointer-events-none" />
 
       {/* Grid Pattern Overlay */}
       <div 
@@ -324,19 +322,19 @@ export default function ParticleMarkSection() {
         }}
       />
 
-      <div className="w-full px-2 sm:px-4 lg:px-6 relative z-10 flex flex-col items-center">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center">
         
-        {/* 3D Particle Canvas Container (Expanding to ~90vw) */}
+        {/* Full-width borderless particle stage (exactly like prototype heroStage) */}
         <div 
           ref={containerRef}
-          className="w-full max-w-[94vw] lg:max-w-[90vw] h-[280px] sm:h-[360px] lg:h-[420px] relative rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden flex items-center justify-center cursor-crosshair"
+          className="w-full h-[320px] sm:h-[400px] lg:h-[460px] relative overflow-hidden flex items-center justify-center cursor-crosshair"
         >
           <canvas ref={canvasRef} className="w-full h-full block relative z-10" />
 
-          {/* Bottom Badge */}
-          <div className="absolute bottom-3 left-3.5 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-mono text-zinc-400">
-            <span className="w-2 h-2 rounded-full bg-[#ff9d31] animate-pulse" />
-            <span>Prince Kumar Patel • Interactive 3D Particle Shader</span>
+          {/* Prototype Stage Label */}
+          <div className="absolute left-4 sm:left-6 bottom-4 z-20 hidden sm:grid gap-1 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+            <span>Move the cursor</span>
+            <b className="text-zinc-200 font-medium">Prince Kumar Patel • 3D Particles</b>
           </div>
         </div>
 
