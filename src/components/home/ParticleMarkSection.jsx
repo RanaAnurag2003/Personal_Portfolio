@@ -1,64 +1,95 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export default function ParticleMarkSection() {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
-  const [particleCountText, setParticleCountText] = useState("6,778 particles • one mark");
+  const [particleCountText, setParticleCountText] = useState("6,778 particles • Prince Kumar Patel");
 
   useEffect(() => {
     let animationFrameId;
     let isCancelled = false;
-    let ctxScrollTrigger;
 
     const stage = containerRef.current;
     const canvas = canvasRef.current;
     if (!stage || !canvas || !window.THREE) return;
 
-    const img = new Image();
-    img.src = "/mark-white.png";
+    const initParticles = () => {
+      if (isCancelled || !containerRef.current || !canvasRef.current) return;
 
-    img.onload = () => {
-      if (isCancelled || !canvasRef.current || !containerRef.current) return;
+      const winW = containerRef.current.clientWidth || window.innerWidth;
+      const winH = containerRef.current.clientHeight || 400;
 
-      const W = 150;
-      const H = Math.round((img.height * W) / img.width);
+      const textToRender = "Prince Kumar Patel";
+      const W = winW < 640 ? 1000 : 1600;
+      const H = winW < 640 ? 250 : 360;
 
       const c2 = document.createElement("canvas");
       c2.width = W;
       c2.height = H;
       const ctx = c2.getContext("2d");
-      ctx.drawImage(img, 0, 0, W, H);
+
+      ctx.fillStyle = "#ffffff";
+      if ("letterSpacing" in ctx) {
+        ctx.letterSpacing = winW < 640 ? "16px" : "32px";
+      }
+      ctx.font = winW < 640 
+        ? "bold 800 76px Montserrat, 'Inter Tight', sans-serif" 
+        : "bold 800 110px Montserrat, 'Inter Tight', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(textToRender, W / 2, H / 2);
 
       const data = ctx.getImageData(0, 0, W, H).data;
       const pts = [];
+      const step = 3;
+      let minX = W, maxX = 0, minY = H, maxY = 0;
 
-      for (let y = 0; y < H; y += 1) {
-        for (let x = 0; x < W; x += 1) {
-          if (data[(y * W + x) * 4 + 3] > 140 && Math.random() < 0.42) {
-            pts.push([x, y]);
+      for (let y = 0; y < H; y += step) {
+        for (let x = 0; x < W; x += step) {
+          if (data[(y * W + x) * 4 + 3] > 120 && Math.random() < 0.58) {
+            pts.push([
+              x + (Math.random() - 0.5) * 0.8,
+              y + (Math.random() - 0.5) * 0.8
+            ]);
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
           }
         }
       }
 
       const N = pts.length;
-      const scale = 3.3 / H;
-      setParticleCountText(`${N.toLocaleString("en-IN")} particles • one mark`);
+      setParticleCountText(`${N.toLocaleString("en-IN")} particles • Prince Kumar Patel`);
+
+      const aspect = winW / winH;
+      const fovRad = (35 * Math.PI) / 360;
+      const cameraZ = 6.4;
+      const vhInitial = 2 * Math.tan(fovRad) * cameraZ;
+      const vwInitial = vhInitial * aspect;
+
+      const textW = Math.max(1, maxX - minX);
+      const textH = Math.max(1, maxY - minY);
+      const textCenterX = (minX + maxX) / 2;
+      const textCenterY = (minY + maxY) / 2;
+
+      const targetWidth = vwInitial * 0.84;
+      const targetHeight = vhInitial * 0.68;
+
+      const scaleX = targetWidth / textW;
+      const scaleY = targetHeight / textH;
+      const scale = Math.min(scaleX, scaleY);
 
       const target = new Float32Array(N * 3);
       const rnd = new Float32Array(N * 3);
       const seed = new Float32Array(N);
 
       for (let i = 0; i < N; i++) {
-        target[i * 3] = (pts[i][0] - W / 2) * scale + (Math.random() - 0.5) * 0.02;
-        target[i * 3 + 1] = -(pts[i][1] - H / 2) * scale + (Math.random() - 0.5) * 0.02;
-        target[i * 3 + 2] = (Math.random() - 0.5) * 0.25;
+        target[i * 3] = (pts[i][0] - textCenterX) * scale + (Math.random() - 0.5) * 0.012;
+        target[i * 3 + 1] = -(pts[i][1] - textCenterY) * scale + (Math.random() - 0.5) * 0.012;
+        target[i * 3 + 2] = (Math.random() - 0.5) * 0.18;
 
         const r = 2.5 + Math.random() * 3.5;
         const th = Math.random() * Math.PI * 2;
@@ -77,7 +108,7 @@ export default function ParticleMarkSection() {
       geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
 
       const uniforms = {
-        uP: { value: 0 },
+        uP: { value: 1 },
         uT: { value: 0 },
         uMouse: { value: new THREE.Vector2(9, 9) },
         uScatter: { value: 0 },
@@ -108,7 +139,7 @@ export default function ParticleMarkSection() {
             p.xy += normalize(dm + 1e-4) * (1. - smoothstep(0., .85, dist)) * .38;
             p += normalize(aRandom) * uScatter * (1.5 + aSeed * 2.5);
             vec4 mv = modelViewMatrix * vec4(p, 1.);
-            gl_PointSize = (2.2 + aSeed * 2.6) * uPix * (5.5 / -mv.z);
+            gl_PointSize = (2.2 + aSeed * 2.4) * uPix * (5.5 / -mv.z);
             gl_Position = projectionMatrix * mv;
             vA = (.35 + .65 * d) * (1. - uScatter * .6);
             float g = clamp(position.y * .22 + .55, 0., 1.);
@@ -197,35 +228,35 @@ export default function ParticleMarkSection() {
       stage.addEventListener("pointermove", handlePointerMove);
       stage.addEventListener("pointerleave", handlePointerLeave);
 
-      ctxScrollTrigger = gsap.context(() => {
-        gsap.to(uniforms.uP, {
-          value: 1,
-          duration: 2.2,
-          ease: "power3.inOut",
-          scrollTrigger: {
-            trigger: stage,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        });
+      let animatedIn = false;
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !animatedIn) {
+          animatedIn = true;
+          if (window.gsap) {
+            gsap.to(uniforms.uP, {
+              value: 1,
+              duration: 2.0,
+              ease: "power3.inOut",
+            });
+          } else {
+            uniforms.uP.value = 1;
+          }
+        }
+      }, { threshold: 0.05 });
+      observer.observe(stage);
 
-        gsap.to(uniforms.uScatter, {
-          value: 1.2,
-          ease: "none",
-          scrollTrigger: {
-            trigger: stage,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }, stage);
+      // Fallback: Ensure particles are visible after 500ms
+      setTimeout(() => {
+        if (uniforms.uP.value === 0) {
+          uniforms.uP.value = 1;
+        }
+      }, 500);
 
       let visible = true;
-      const observer = new IntersectionObserver((entries) => {
+      const visibilityObserver = new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
       });
-      observer.observe(stage);
+      visibilityObserver.observe(stage);
 
       const clock = new THREE.Clock();
 
@@ -254,11 +285,19 @@ export default function ParticleMarkSection() {
         stage.removeEventListener("pointermove", handlePointerMove);
         stage.removeEventListener("pointerleave", handlePointerLeave);
         observer.disconnect();
-        if (ctxScrollTrigger) ctxScrollTrigger.revert();
+        visibilityObserver.disconnect();
         cancelAnimationFrame(animationFrameId);
         renderer.dispose();
       };
     };
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!isCancelled) initParticles();
+      });
+    } else {
+      initParticles();
+    }
 
     return () => {
       isCancelled = true;
