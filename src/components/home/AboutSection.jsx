@@ -27,7 +27,7 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="relative bg-[#09090b] text-white py-20 sm:py-28 border-t border-white/10">
+    <section id="about" className="relative bg-[#09090b] text-white py-20 sm:py-28">
       
       {/* Background Decorative Radial Glows */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(229,135,31,0.08),transparent_50%)] pointer-events-none" />

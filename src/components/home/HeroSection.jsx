@@ -1,8 +1,6 @@
 import React from "react";
 import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import { motion } from "motion/react";
-import Earth3D from "./Earth3D";
-import { toRunningCase } from "../../utils/titleUtils";
 
 const ClutchLogo = ({ className = "w-4.5 h-5.5 sm:w-5.5 sm:h-6.5" }) => (
   <svg
@@ -100,10 +98,9 @@ export default function HeroSection({ onNavigate, sectionData }) {
   const d = sectionData || {};
 
   return (
-    <div data-hero="true" className="w-full px-3 sm:px-4 lg:px-4 pt-4 pb-2 sm:pb-3 bg-white">
+    <div data-hero="true" className="w-full px-0 pt-0 pb-0 bg-[#030712]">
       <section
-        className="relative w-full min-h-[calc(100vh-76px)] sm:min-h-0 lg:min-h-[calc(100vh-28px)] bg-[#030712] text-white overflow-hidden flex flex-col justify-center py-3 lg:py-4"
-        style={{ borderRadius: "24px" }}
+        className="relative w-full min-h-[calc(100vh-76px)] sm:min-h-0 lg:min-h-[calc(100vh-28px)] bg-[#030712] text-white overflow-hidden flex flex-col justify-center py-3 lg:py-4 rounded-none"
       >
         {/* ── Deep Space Ambient Background Layers ── */}
         <div className="absolute inset-0 pointer-events-none">
@@ -128,7 +125,7 @@ export default function HeroSection({ onNavigate, sectionData }) {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left gap-5 sm:gap-5 max-w-2xl lg:max-w-3xl py-0 z-20 mx-auto lg:mx-0 w-full"
             >
-              {/* Eyebrow Label (Geist Mono with orange bullet) */}
+              {/* Eyebrow Label */}
               <motion.p 
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -136,10 +133,10 @@ export default function HeroSection({ onNavigate, sectionData }) {
                 className="eyebrow flex items-center gap-2 text-zinc-400 text-[12.5px] sm:text-[13.5px] tracking-[0.06em] font-medium font-mono uppercase"
               >
                 <span className="w-2.5 h-2.5 rounded-[2px] bg-[#ff9d31] shrink-0" />
-                {d.eyebrow || "PERSONAL PORTFOLIO · PRINCE KUMAR PATEL"}
+                {d.eyebrow || "FULL-STACK ENGINEER & AI ARCHITECT"}
               </motion.p>
 
-              {/* Main Headline (Refined Inter Tight size & tracking) */}
+              {/* Main Headline */}
               <motion.h1 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -151,7 +148,7 @@ export default function HeroSection({ onNavigate, sectionData }) {
                 ) : (
                   <>
                     Prince Kumar Patel <br className="hidden sm:inline" />
-                    Building <span className="brand-gradient-text">Digital Experiences.</span>
+                    Crafting Scalable <span className="brand-gradient-text">Web Systems & AI.</span>
                   </>
                 )}
               </motion.h1>
@@ -171,17 +168,17 @@ export default function HeroSection({ onNavigate, sectionData }) {
                 </div>
               </div>
 
-              {/* Supporting Paragraph (Hidden on Mobile, Visible on Tablet & Desktop) */}
+              {/* Supporting Paragraph */}
               <motion.p 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35, duration: 0.8 }}
                 className="hidden sm:block text-zinc-300 max-w-xl font-normal text-sm sm:text-base lg:text-lg leading-relaxed px-1 sm:px-0 tracking-[-0.01em]"
               >
-                {d.description || 'Explore my professional journey, technical expertise, selected projects, and the digital solutions I create.'}
+                {d.description || 'Senior Full-Stack Developer specializing in high-throughput React & Next.js applications, robust cloud backend architectures, and modern AI integrations built for performance.'}
               </motion.p>
 
-              {/* CTA Buttons (Order 2 on Mobile: Below Review Badges) */}
+              {/* CTA Buttons */}
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -205,83 +202,47 @@ export default function HeroSection({ onNavigate, sectionData }) {
                 </button>
               </motion.div>
 
-              {/* Review Trust Badges: 3-Line Cards on Mobile (<640px), Original 1-Row Layout on Tablet/Desktop (>=640px) */}
+              {/* Developer Portfolio Metrics Badges */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.65, duration: 0.8 }}
                 className="order-1 sm:order-none w-full pt-4 sm:pt-4 my-1 sm:my-0 grid grid-cols-3 sm:flex sm:flex-nowrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2.5 lg:gap-3 max-w-full"
               >
-                {REVIEW_BADGES.map((review) => {
-                  const Logo = review.Logo;
-                  return (
-                    <div
-                      key={review.name}
-                      className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-xl sm:rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 px-1.5 py-2.5 sm:px-3 sm:py-2 shadow-[0_8px_24px_rgba(0,0,0,0.25)] hover:bg-white/15 hover:border-white/25 active:scale-[0.98] transition-all duration-200 cursor-default select-none min-w-0 shrink-0"
-                    >
-                      {/* Desktop Original Left Score (5.0) */}
-                      <span className="hidden sm:inline-block font-urbanist text-lg sm:text-xl lg:text-2xl font-bold text-[#ff9d31] leading-none shrink-0">
-                        5.0
-                      </span>
-
-                      {/* Desktop Original Right Column (Logo+Name, Count) */}
-                      <div className="hidden sm:flex flex-col items-start text-left shrink-0">
-                        <div className="flex items-center gap-1.5">
-                          {Logo && <Logo className="h-3.5 sm:h-4 lg:h-4.5 w-auto shrink-0" />}
-                          <p className="text-white text-[11px] sm:text-xs font-semibold leading-tight whitespace-nowrap">
-                            {review.name}
-                          </p>
-                        </div>
-                        <p className="mt-0.5 text-[9.5px] sm:text-[10.5px] text-white/60 font-medium leading-tight whitespace-nowrap">
-                          {review.count}
-                        </p>
-                      </div>
-
-                      {/* Mobile Only: 3-Line Stacked Card Content */}
-                      <div className="flex sm:hidden flex-col items-center justify-center gap-1.5 my-0.5 w-full min-w-0">
-                        {/* Mobile Line 1: Logo & Name */}
-                        <div className="flex items-center justify-center gap-1 w-full">
-                          {Logo && <Logo className="h-3 w-auto shrink-0" />}
-                          <p className="text-white text-[9.5px] font-bold leading-tight whitespace-nowrap">
-                            {review.name}
-                          </p>
-                        </div>
-
-                        {/* Mobile Line 2: 5.0 + 5 Stars */}
-                        <div className="flex items-center justify-center gap-0.5 w-full min-w-0">
-                          <span className="font-urbanist text-[9.5px] font-bold text-[#ff9d31] leading-none shrink-0">
-                            5.0
-                          </span>
-                          <div className="flex items-center gap-[0.5px] shrink-0">
-                            {[...Array(5)].map((_, i) => (
-                              <Star
-                                key={i}
-                                className="w-1.5 h-1.5 fill-[#ff9d31] text-[#ff9d31] shrink-0"
-                              />
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Mobile Line 3: Count */}
-                        <p className="text-[8px] text-white/60 font-medium leading-tight whitespace-nowrap text-center w-full">
-                          {review.count}
-                        </p>
-                      </div>
+                {[
+                  { value: "4+", label: "Years Experience", sub: "Full-Stack Mastery" },
+                  { value: "30+", label: "Production Apps", sub: "Shipped Systems" },
+                  { value: "100%", label: "Code Ownership", sub: "Quality & Security" },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-xl sm:rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 px-2 py-2.5 sm:px-3.5 sm:py-2 shadow-[0_8px_24px_rgba(0,0,0,0.25)] hover:bg-white/15 hover:border-white/25 transition-all duration-200 cursor-default select-none shrink-0"
+                  >
+                    <span className="font-urbanist text-lg sm:text-xl lg:text-2xl font-bold text-[#ff9d31] leading-none shrink-0">
+                      {stat.value}
+                    </span>
+                    <div className="flex flex-col items-center sm:items-start text-center sm:text-left shrink-0">
+                      <p className="text-white text-[11px] sm:text-xs font-semibold leading-tight whitespace-nowrap">
+                        {stat.label}
+                      </p>
+                      <p className="text-[9.5px] sm:text-[10.5px] text-white/60 font-medium leading-tight whitespace-nowrap">
+                        {stat.sub}
+                      </p>
                     </div>
-                  );
-                })}
+                  </div>
+                ))}
               </motion.div>
 
             </motion.div>
 
-            {/* ── DESKTOP ONLY: Spherical Half-Circle Video Player (Exact Earth3D Layout & Position) ── */}
+            {/* ── DESKTOP ONLY: Spherical Half-Circle Video Player ── */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="hidden lg:block absolute -right-[190px] xl:-right-[240px] 2xl:-right-[280px] top-1/2 -translate-y-1/2 w-[700px] h-[700px] xl:w-[840px] xl:h-[840px] 2xl:w-[960px] 2xl:h-[960px] pointer-events-auto z-10"
             >
-              <div className="w-full h-full rounded-full overflow-hidden relative border-2 border-white/20 shadow-[0_0_90px_rgba(242,122,69,0.3)] bg-black/60 backdrop-blur-xl group">
+              <div className="w-full h-full rounded-full overflow-hidden relative border border-white/15 shadow-[0_0_90px_rgba(242,122,69,0.3)] bg-black/60 backdrop-blur-xl group">
                 <video
                   src="/Hero Video/Hero_Video.mp4"
                   autoPlay
@@ -291,12 +252,15 @@ export default function HeroSection({ onNavigate, sectionData }) {
                   className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 {/* Spherical Gradient Overlay & Atmosphere Ring */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#030712]/60 via-transparent to-cyan-400/20 pointer-events-none ring-1 ring-white/30" />
+                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#030712]/60 via-transparent to-cyan-400/20 pointer-events-none ring-1 ring-white/15" />
               </div>
             </motion.div>
 
           </div>
         </div>
+
+        {/* Seamless Bottom Gradient Blend into Particle Section */}
+        <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-b from-transparent via-[#030712]/60 to-[#030712] pointer-events-none z-20" />
       </section>
     </div>
   );

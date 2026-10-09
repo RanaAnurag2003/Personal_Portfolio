@@ -1,11 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
 
 export default function ParticleMarkSection() {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
-  const [particleCountText, setParticleCountText] = useState("6,778 particles • Prince Kumar Patel");
 
   useEffect(() => {
     let animationFrameId;
@@ -13,46 +12,63 @@ export default function ParticleMarkSection() {
 
     const stage = containerRef.current;
     const canvas = canvasRef.current;
-    if (!stage || !canvas || !window.THREE) return;
+    if (!stage || !canvas) return;
 
-    const initParticles = () => {
+    const build = (im) => {
       if (isCancelled || !containerRef.current || !canvasRef.current) return;
 
       const winW = containerRef.current.clientWidth || window.innerWidth;
       const winH = containerRef.current.clientHeight || 400;
+      const isMobile = winW < 640;
 
-      const textToRender = "Prince Kumar Patel";
-      const W = winW < 640 ? 1000 : 1600;
-      const H = winW < 640 ? 250 : 360;
+      const W = isMobile ? 1400 : 2200;
+      const H = isMobile ? 380 : 480;
 
       const c2 = document.createElement("canvas");
       c2.width = W;
       c2.height = H;
       const ctx = c2.getContext("2d");
 
+      // Sampling canvas dimensions
+      const markH = isMobile ? 210 : 290;
+      const markW = Math.round((im.width * markH) / im.height);
+
+      // Taller 132px font design for "rince Kumar Patel"
+      const fontSize = isMobile ? 86 : 132;
       ctx.fillStyle = "#ffffff";
       if ("letterSpacing" in ctx) {
-        ctx.letterSpacing = winW < 640 ? "16px" : "32px";
+        ctx.letterSpacing = isMobile ? "2px" : "4px";
       }
-      ctx.font = winW < 640 
-        ? "bold 800 76px Montserrat, 'Inter Tight', sans-serif" 
-        : "bold 800 110px Montserrat, 'Inter Tight', sans-serif";
-      ctx.textAlign = "center";
+      ctx.font = `900 ${fontSize}px Montserrat, 'Inter Tight', sans-serif`;
+      ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText(textToRender, W / 2, H / 2);
+
+      const textToRender = "rince Kumar Patel";
+      const textMetrics = ctx.measureText(textToRender);
+      const textW = textMetrics.width;
+
+      const gap = isMobile ? -8 : -6;
+      const totalW = markW + gap + textW;
+      const startX = (W - totalW) / 2;
+      const markY = (H - markH) / 2;
+      const textY = H / 2 + (isMobile ? 8 : 12);
+
+      // 1. Draw Logo Mark ("P")
+      ctx.drawImage(im, startX, markY, markW, markH);
+
+      // 2. Draw Text ("rince Kumar Patel")
+      ctx.fillText(textToRender, startX + markW + gap, textY);
 
       const data = ctx.getImageData(0, 0, W, H).data;
       const pts = [];
-      const step = 3;
+      const step = 1; // High sampling resolution for ultra-sharp clarity
       let minX = W, maxX = 0, minY = H, maxY = 0;
 
       for (let y = 0; y < H; y += step) {
         for (let x = 0; x < W; x += step) {
-          if (data[(y * W + x) * 4 + 3] > 120 && Math.random() < 0.58) {
-            pts.push([
-              x + (Math.random() - 0.5) * 0.8,
-              y + (Math.random() - 0.5) * 0.8
-            ]);
+          const alpha = data[(y * W + x) * 4 + 3];
+          if (alpha > 75 && Math.random() < 0.65) {
+            pts.push([x, y]);
             if (x < minX) minX = x;
             if (x > maxX) maxX = x;
             if (y < minY) minY = y;
@@ -62,7 +78,6 @@ export default function ParticleMarkSection() {
       }
 
       const N = pts.length;
-      setParticleCountText(`${N.toLocaleString("en-IN")} particles • Prince Kumar Patel`);
 
       const aspect = winW / winH;
       const fovRad = (35 * Math.PI) / 360;
@@ -70,26 +85,28 @@ export default function ParticleMarkSection() {
       const vhInitial = 2 * Math.tan(fovRad) * cameraZ;
       const vwInitial = vhInitial * aspect;
 
-      const textW = Math.max(1, maxX - minX);
-      const textH = Math.max(1, maxY - minY);
-      const textCenterX = (minX + maxX) / 2;
-      const textCenterY = (minY + maxY) / 2;
+      const shapeW = Math.max(1, maxX - minX);
+      const shapeH = Math.max(1, maxY - minY);
+      const centerX = (minX + maxX) / 2;
+      const centerY = (minY + maxY) / 2;
 
-      const targetWidth = vwInitial * 0.84;
-      const targetHeight = vhInitial * 0.68;
+      // Fit composition to 90% of viewport width with 45% increased vertical letter height
+      const maxAllowedScaleW = (vwInitial * 0.90) / shapeW;
+      const maxAllowedScaleH = (vhInitial * 0.88) / shapeH;
+      const scale = Math.min(maxAllowedScaleW, maxAllowedScaleH);
 
-      const scaleX = targetWidth / textW;
-      const scaleY = targetHeight / textH;
-      const scale = Math.min(scaleX, scaleY);
+      // Dedicated vertical height multiplier to make letters substantially taller
+      const verticalStretch = 1.45;
+      const scaleY = scale * verticalStretch;
 
       const target = new Float32Array(N * 3);
       const rnd = new Float32Array(N * 3);
       const seed = new Float32Array(N);
 
       for (let i = 0; i < N; i++) {
-        target[i * 3] = (pts[i][0] - textCenterX) * scale + (Math.random() - 0.5) * 0.012;
-        target[i * 3 + 1] = -(pts[i][1] - textCenterY) * scale + (Math.random() - 0.5) * 0.012;
-        target[i * 3 + 2] = (Math.random() - 0.5) * 0.18;
+        target[i * 3] = (pts[i][0] - centerX) * scale;
+        target[i * 3 + 1] = -(pts[i][1] - centerY) * scaleY;
+        target[i * 3 + 2] = (Math.random() - 0.5) * 0.05;
 
         const r = 2.5 + Math.random() * 3.5;
         const th = Math.random() * Math.PI * 2;
@@ -108,10 +125,11 @@ export default function ParticleMarkSection() {
       geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
 
       const uniforms = {
-        uP: { value: 1 },
+        uP: { value: 0 },
+        uFade: { value: 0 },
+        uScatter: { value: 1.5 },
         uT: { value: 0 },
         uMouse: { value: new THREE.Vector2(9, 9) },
-        uScatter: { value: 0 },
         uPix: { value: Math.min(window.devicePixelRatio || 1, 2) },
       };
 
@@ -123,7 +141,7 @@ export default function ParticleMarkSection() {
         vertexShader: `
           attribute vec3 aRandom;
           attribute float aSeed;
-          uniform float uP, uT, uScatter, uPix;
+          uniform float uP, uFade, uScatter, uPix, uT;
           uniform vec2 uMouse;
           varying float vA;
           varying vec3 vC;
@@ -132,16 +150,16 @@ export default function ParticleMarkSection() {
             float d = clamp((uP - aSeed * .35) / .65, 0., 1.);
             d = d * d * (3. - 2. * d);
             vec3 p = mix(aRandom, position, d);
-            p.x += sin(uT * .9 + aSeed * 40.) * .012;
-            p.y += cos(uT * .7 + aSeed * 30.) * .012;
+            p.x += sin(uT * .9 + aSeed * 40.) * .005;
+            p.y += cos(uT * .7 + aSeed * 30.) * .005;
             vec2 dm = p.xy - uMouse;
             float dist = length(dm);
-            p.xy += normalize(dm + 1e-4) * (1. - smoothstep(0., .85, dist)) * .38;
+            p.xy += normalize(dm + 1e-4) * (1. - smoothstep(0., .85, dist)) * .35;
             p += normalize(aRandom) * uScatter * (1.5 + aSeed * 2.5);
             vec4 mv = modelViewMatrix * vec4(p, 1.);
-            gl_PointSize = (2.2 + aSeed * 2.4) * uPix * (5.5 / -mv.z);
+            gl_PointSize = (2.6 + aSeed * 2.4) * uPix * (5.5 / -mv.z);
             gl_Position = projectionMatrix * mv;
-            vA = (.35 + .65 * d) * (1. - uScatter * .6);
+            vA = (.45 + .55 * d) * uFade * (1. - clamp(uScatter * .6, 0., .9));
             float g = clamp(position.y * .22 + .55, 0., 1.);
             vC = mix(vec3(1., .47, .29), vec3(1., .82, .55), g);
             vC = mix(vC, vec3(1.), step(.86, aSeed) * .7);
@@ -155,8 +173,8 @@ export default function ParticleMarkSection() {
             vec2 c = gl_PointCoord - .5;
             float r = length(c);
             if (r > .5) discard;
-            float a = smoothstep(.5, .0, r);
-            gl_FragColor = vec4(vC, a * vA * .9);
+            float a = smoothstep(.5, .08, r);
+            gl_FragColor = vec4(vC, a * vA * .98);
           }
         `,
       });
@@ -205,6 +223,44 @@ export default function ParticleMarkSection() {
       handleResize();
       window.addEventListener("resize", handleResize);
 
+      let targetP = 0;
+      let targetFade = 0;
+      let targetScatter = 1.5;
+      let currentP = 0;
+      let currentFade = 0;
+      let currentScatter = 1.5;
+
+      const handleScroll = () => {
+        if (!containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const windowH = window.innerHeight;
+
+        const containerCenter = rect.top + rect.height / 2;
+        const entryStart = windowH + rect.height * 0.35;
+        const entryEnd = windowH * 0.6;
+        const exitStart = windowH * 0.4;
+        const exitEnd = -rect.height * 0.35;
+
+        if (containerCenter > entryEnd) {
+          const t = Math.max(0, Math.min(1, (entryStart - containerCenter) / (entryStart - entryEnd)));
+          targetP = t;
+          targetFade = t;
+          targetScatter = (1 - t) * 1.5;
+        } else if (containerCenter >= exitStart) {
+          targetP = 1.0;
+          targetFade = 1.0;
+          targetScatter = 0.0;
+        } else {
+          const t = Math.max(0, Math.min(1, (containerCenter - exitEnd) / (exitStart - exitEnd)));
+          targetP = t;
+          targetFade = t;
+          targetScatter = (1 - t) * 1.5;
+        }
+      };
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      handleScroll();
+
       let mx = 0, my = 0, tmx = 0, tmy = 0;
 
       const handlePointerMove = (e) => {
@@ -228,30 +284,6 @@ export default function ParticleMarkSection() {
       stage.addEventListener("pointermove", handlePointerMove);
       stage.addEventListener("pointerleave", handlePointerLeave);
 
-      let animatedIn = false;
-      const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !animatedIn) {
-          animatedIn = true;
-          if (window.gsap) {
-            gsap.to(uniforms.uP, {
-              value: 1,
-              duration: 2.0,
-              ease: "power3.inOut",
-            });
-          } else {
-            uniforms.uP.value = 1;
-          }
-        }
-      }, { threshold: 0.05 });
-      observer.observe(stage);
-
-      // Fallback: Ensure particles are visible after 500ms
-      setTimeout(() => {
-        if (uniforms.uP.value === 0) {
-          uniforms.uP.value = 1;
-        }
-      }, 500);
-
       let visible = true;
       const visibilityObserver = new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
@@ -267,11 +299,20 @@ export default function ParticleMarkSection() {
         const t = clock.getElapsedTime();
         uniforms.uT.value = t;
 
+        currentP += (targetP - currentP) * 0.08;
+        currentFade += (targetFade - currentFade) * 0.08;
+        currentScatter += (targetScatter - currentScatter) * 0.08;
+
+        uniforms.uP.value = currentP;
+        uniforms.uFade.value = currentFade;
+        uniforms.uScatter.value = currentScatter;
+
         mx += (tmx - mx) * 0.05;
         my += (tmy - my) * 0.05;
 
-        points.rotation.y = mx * 0.35 + Math.sin(t * 0.3) * 0.08;
-        points.rotation.x = -my * 0.2;
+        // Smooth controlled rotation range preventing clipping on mouse hover
+        points.rotation.y = mx * 0.14 + Math.sin(t * 0.3) * 0.04;
+        points.rotation.x = -my * 0.09;
         dust.rotation.y = t * 0.02;
 
         renderer.render(scene, camera);
@@ -282,21 +323,35 @@ export default function ParticleMarkSection() {
       return () => {
         isCancelled = true;
         window.removeEventListener("resize", handleResize);
+        window.removeEventListener("scroll", handleScroll);
         stage.removeEventListener("pointermove", handlePointerMove);
         stage.removeEventListener("pointerleave", handlePointerLeave);
-        observer.disconnect();
         visibilityObserver.disconnect();
         cancelAnimationFrame(animationFrameId);
         renderer.dispose();
       };
     };
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        if (!isCancelled) initParticles();
-      });
-    } else {
-      initParticles();
+    const startBuild = (img) => {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (!isCancelled) build(img);
+        });
+      } else {
+        if (!isCancelled) build(img);
+      }
+    };
+
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => startBuild(img);
+    img.onerror = () => {
+      console.error("Failed to load /mark-white.png");
+    };
+    img.src = "/mark-white.png";
+
+    if (img.complete && img.naturalWidth !== 0) {
+      startBuild(img);
     }
 
     return () => {
@@ -305,34 +360,37 @@ export default function ParticleMarkSection() {
   }, []);
 
   return (
-    <section className="relative bg-[#05070f] text-white py-12 sm:py-16 overflow-hidden border-t border-b border-white/10">
+    <section className="relative w-full bg-gradient-to-b from-[#030712] via-[#090e1d] to-[#09090b] text-white py-0 overflow-hidden">
       
-      {/* Background Decorative Radial Glow (matching prototype ag-hero bg) */}
-      <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_50%,rgba(255,157,49,0.15),transparent_70%)] pointer-events-none" />
+      {/* Seamless Top Gradient Blend from Hero Section */}
+      <div className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-[#030712] to-transparent pointer-events-none z-15" />
 
-      {/* Grid Pattern Overlay */}
+      {/* Seamless Bottom Gradient Blend into About Section */}
+      <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-b from-transparent to-[#09090b] pointer-events-none z-15" />
+      
+      {/* Primary Warm Amber Glow Aura */}
+      <div className="absolute inset-0 bg-[radial-gradient(60%_65%_at_50%_50%,rgba(255,157,49,0.18),transparent_75%)] pointer-events-none" />
+
+      {/* Secondary Soft Indigo Accent Ambient Light */}
+      <div className="absolute inset-0 bg-[radial-gradient(45%_55%_at_25%_35%,rgba(99,102,241,0.10),transparent_70%)] pointer-events-none" />
+
+      {/* Lightweight Blueprint Dot Matrix Pattern */}
       <div 
-        className="absolute inset-0 opacity-[0.04] pointer-events-none"
+        className="absolute inset-0 opacity-[0.06] pointer-events-none"
         style={{
-          backgroundImage: `linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)`,
-          backgroundSize: '40px 40px'
+          backgroundImage: `radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px)`,
+          backgroundSize: '32px 32px'
         }}
       />
 
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center">
+      <div className="w-full relative z-10 flex flex-col items-center">
         
-        {/* Full-width borderless particle stage (exactly like prototype heroStage) */}
+        {/* Full 100% viewport width particle stage */}
         <div 
           ref={containerRef}
-          className="w-full aspect-[1/0.85] sm:aspect-[16/10] max-h-[500px] min-h-[380px] relative overflow-hidden flex items-center justify-center cursor-crosshair"
+          className="w-full h-[460px] sm:h-[560px] lg:h-[640px] relative overflow-hidden flex items-center justify-center cursor-crosshair"
         >
           <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block z-10" />
-
-          {/* Prototype Stage Label */}
-          <div className="absolute left-4 sm:left-6 bottom-4 z-20 hidden sm:grid gap-1 font-mono text-[11px] uppercase tracking-wider text-zinc-500 pointer-events-none">
-            <span>Move the cursor</span>
-            <b className="text-zinc-200 font-medium">{particleCountText}</b>
-          </div>
         </div>
 
       </div>
