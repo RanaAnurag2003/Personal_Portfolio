@@ -15,11 +15,11 @@ export default function ParticleMarkSection() {
       if (isCancelled || !canvasRef.current || !containerRef.current) return;
 
       const winW = containerRef.current.clientWidth || window.innerWidth;
-      const winH = containerRef.current.clientHeight || 360;
+      const winH = containerRef.current.clientHeight || 380;
 
       const textToRender = "Prince Kumar Patel";
-      const W = winW < 640 ? 640 : 1000;
-      const H = winW < 640 ? 140 : 180;
+      const W = winW < 640 ? 800 : 1400;
+      const H = winW < 640 ? 160 : 220;
 
       const sampleCanvas = document.createElement("canvas");
       sampleCanvas.width = W;
@@ -27,9 +27,12 @@ export default function ParticleMarkSection() {
       const ctx = sampleCanvas.getContext("2d");
 
       ctx.fillStyle = "#ffffff";
+      if ("letterSpacing" in ctx) {
+        ctx.letterSpacing = winW < 640 ? "10px" : "22px";
+      }
       ctx.font = winW < 640 
-        ? "900 64px Montserrat, 'Inter Tight', sans-serif" 
-        : "900 84px Montserrat, 'Inter Tight', sans-serif";
+        ? "900 68px Montserrat, 'Inter Tight', sans-serif" 
+        : "900 96px Montserrat, 'Inter Tight', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(textToRender, W / 2, H / 2);
@@ -37,7 +40,7 @@ export default function ParticleMarkSection() {
       const imgData = ctx.getImageData(0, 0, W, H).data;
 
       const pts = [];
-      const density = winW < 640 ? 0.65 : 0.55;
+      const density = winW < 640 ? 0.65 : 0.58;
       for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
           if (imgData[(y * W + x) * 4 + 3] > 100 && Math.random() < density) {
@@ -53,13 +56,9 @@ export default function ParticleMarkSection() {
       const vhInitial = 2 * Math.tan(fovRad) * cameraZ;
       const vwInitial = vhInitial * aspect;
 
-      const textNativeWidth = 6.8;
-      const maxAllowedWidth = vwInitial * 0.94;
-      const scaleFactor = winW < 640 
-        ? Math.min(1.0, maxAllowedWidth / textNativeWidth) 
-        : Math.min(1.0, (vwInitial * 0.92) / textNativeWidth);
-
-      const scale = (6.8 * scaleFactor) / W;
+      // Expand to 90% of the visible container viewport width
+      const targetSpatialWidth = vwInitial * 0.90;
+      const scale = targetSpatialWidth / W;
 
       const target = new Float32Array(N * 3);
       const rnd = new Float32Array(N * 3);
@@ -120,7 +119,7 @@ export default function ParticleMarkSection() {
             p.xy += normalize(dm + 1e-4) * (1. - smoothstep(0., .85, dist)) * .38;
             p += normalize(aRandom) * uScatter * (1.5 + aSeed * 2.5);
             vec4 mv = modelViewMatrix * vec4(p, 1.);
-            gl_PointSize = (2.2 + aSeed * 2.5) * uPix * (5.5 / -mv.z) * uPtScale;
+            gl_PointSize = (2.4 + aSeed * 2.6) * uPix * (5.5 / -mv.z) * uPtScale;
             gl_Position = projectionMatrix * mv;
             vA = (.35 + .65 * d) * (1. - uScatter * .6) * uFade;
             float g = clamp(position.y * .22 + .55, 0., 1.);
@@ -325,12 +324,12 @@ export default function ParticleMarkSection() {
         }}
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center">
+      <div className="w-full px-2 sm:px-4 lg:px-6 relative z-10 flex flex-col items-center">
         
-        {/* 3D Particle Canvas Container (Reduced Size) */}
+        {/* 3D Particle Canvas Container (Expanding to ~90vw) */}
         <div 
           ref={containerRef}
-          className="w-full max-w-2xl sm:max-w-4xl lg:max-w-5xl h-[260px] sm:h-[340px] lg:h-[400px] relative rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden flex items-center justify-center cursor-crosshair"
+          className="w-full max-w-[94vw] lg:max-w-[90vw] h-[280px] sm:h-[360px] lg:h-[420px] relative rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden flex items-center justify-center cursor-crosshair"
         >
           <canvas ref={canvasRef} className="w-full h-full block relative z-10" />
 
