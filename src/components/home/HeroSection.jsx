@@ -156,10 +156,18 @@ export default function HeroSection({ onNavigate, sectionData }) {
                 )}
               </motion.h1>
 
-              {/* ── TABLET ONLY: 3D Earth between Headline and Paragraph (Hidden on Mobile) ── */}
-              <div className="w-full hidden sm:block lg:hidden my-1 z-10">
-                <div className="relative h-[260px] sm:h-[380px] w-full flex items-center justify-center overflow-hidden rounded-2xl">
-                  <Earth3D />
+              {/* ── TABLET ONLY: Circular Sphere Video player ── */}
+              <div className="w-full hidden sm:flex lg:hidden justify-center my-4 z-10">
+                <div className="relative w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_60px_rgba(242,122,69,0.3)] bg-black/60 backdrop-blur-md group">
+                  <video
+                    src="/Hero Video/Hero_Video.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover rounded-full"
+                  />
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#030712]/50 via-transparent to-cyan-400/20 pointer-events-none ring-1 ring-white/30" />
                 </div>
               </div>
 
@@ -266,14 +274,25 @@ export default function HeroSection({ onNavigate, sectionData }) {
 
             </motion.div>
 
-            {/* ── DESKTOP ONLY: 3D Realistic Earth Canvas (Fine-tuned right offset to cover corners perfectly) ── */}
+            {/* ── DESKTOP ONLY: Spherical Half-Circle Video Player (Exact Earth3D Layout & Position) ── */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="hidden lg:block absolute -right-[190px] xl:-right-[240px] 2xl:-right-[280px] top-1/2 -translate-y-1/2 w-[700px] h-[700px] xl:w-[840px] xl:h-[840px] 2xl:w-[960px] 2xl:h-[960px] pointer-events-auto z-10"
             >
-              <Earth3D />
+              <div className="w-full h-full rounded-full overflow-hidden relative border-2 border-white/20 shadow-[0_0_90px_rgba(242,122,69,0.3)] bg-black/60 backdrop-blur-xl group">
+                <video
+                  src="/Hero Video/Hero_Video.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                {/* Spherical Gradient Overlay & Atmosphere Ring */}
+                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#030712]/60 via-transparent to-cyan-400/20 pointer-events-none ring-1 ring-white/30" />
+              </div>
             </motion.div>
 
           </div>
