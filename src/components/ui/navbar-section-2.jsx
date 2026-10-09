@@ -1512,13 +1512,10 @@ export default function NavbarTwo({ onNavigate, currentPage }) {
 
   return (
     <header
-      className={`${
-        isSolutionPage
-          ? "fixed top-0 left-0 w-full z-[100] font-montserrat transition-all duration-300 ease-in-out " +
-            (isScrolled
-              ? "bg-white/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_1px_20px_rgba(0,0,0,0.06)]"
-              : "bg-transparent backdrop-blur-none shadow-none")
-          : "sticky top-0 z-[100] w-full relative font-montserrat bg-white/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_1px_20px_rgba(0,0,0,0.06)]"
+      className={`sticky top-0 z-[100] w-full relative font-montserrat transition-all duration-300 ease-in-out ${
+        isScrolled
+          ? "bg-white/85 backdrop-blur-xl backdrop-saturate-150 shadow-[0_4px_25px_rgba(0,0,0,0.08)] border-b border-zinc-200/80"
+          : "bg-white border-b border-zinc-200/60 shadow-[0_1px_15px_rgba(0,0,0,0.04)]"
       } transition-transform duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
     >
       {/* ── Main Navbar Row ── */}
