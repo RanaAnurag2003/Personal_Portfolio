@@ -26,11 +26,11 @@ export default function ParticleMarkSection() {
 
       ctx.fillStyle = "#ffffff";
       if ("letterSpacing" in ctx) {
-        ctx.letterSpacing = winW < 640 ? "24px" : "48px";
+        ctx.letterSpacing = winW < 640 ? "20px" : "40px";
       }
       ctx.font = winW < 640 
-        ? "900 86px Montserrat, 'Inter Tight', sans-serif" 
-        : "900 140px Montserrat, 'Inter Tight', sans-serif";
+        ? "800 72px Montserrat, 'Inter Tight', sans-serif" 
+        : "800 110px Montserrat, 'Inter Tight', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(textToRender, W / 2, H / 2);
@@ -38,12 +38,13 @@ export default function ParticleMarkSection() {
       const imgData = ctx.getImageData(0, 0, W, H).data;
 
       const pts = [];
-      const density = winW < 640 ? 0.65 : 0.58;
+      const step = 2;
+      const density = winW < 640 ? 0.55 : 0.45;
       let minX = W, maxX = 0, minY = H, maxY = 0;
 
-      for (let y = 0; y < H; y++) {
-        for (let x = 0; x < W; x++) {
-          if (imgData[(y * W + x) * 4 + 3] > 100 && Math.random() < density) {
+      for (let y = 0; y < H; y += step) {
+        for (let x = 0; x < W; x += step) {
+          if (imgData[(y * W + x) * 4 + 3] > 120 && Math.random() < density) {
             pts.push([x, y]);
             if (x < minX) minX = x;
             if (x > maxX) maxX = x;
@@ -132,7 +133,7 @@ export default function ParticleMarkSection() {
             p.xy += normalize(dm + 1e-4) * (1. - smoothstep(0., .85, dist)) * .38;
             p += normalize(aRandom) * uScatter * (1.5 + aSeed * 2.5);
             vec4 mv = modelViewMatrix * vec4(p, 1.);
-            gl_PointSize = (2.4 + aSeed * 2.6) * uPix * (5.5 / -mv.z) * uPtScale;
+            gl_PointSize = (2.0 + aSeed * 2.2) * uPix * (5.5 / -mv.z) * uPtScale;
             gl_Position = projectionMatrix * mv;
             vA = (.35 + .65 * d) * (1. - uScatter * .6) * uFade;
             float g = clamp(position.y * .22 + .55, 0., 1.);
