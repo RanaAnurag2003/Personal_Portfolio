@@ -151,7 +151,6 @@ const navItems = [
   { label: "Projects", href: "#projects", sectionId: "projects" },
   { label: "Skills", href: "#skills", sectionId: "skills" },
   { label: "Services", href: "#services", sectionId: "services" },
-  { label: "Contact", href: "#contact", sectionId: "contact" },
 ];
 
 const menuPanels = [
@@ -1419,23 +1418,12 @@ function DropdownPanel({ panel, onNavigate }) {
   );
 }
 
-const TOP_BAR_FLAGS = [
-  { code: "in", name: "India" },
-  { code: "gb", name: "UK" },
-  { code: "us", name: "US" },
-  { code: "np", name: "Nepal" },
-  { code: "lk", name: "Sri Lanka" },
-  { code: "bd", name: "Bangladesh" },
-];
-
 export default function NavbarTwo({ onNavigate, currentPage }) {
   const location = useLocation();
   const [activeMenu, setActiveMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileActiveMenu, setMobileActiveMenu] = useState(null);
   const [isVisible, setIsVisible] = useState(true);
-  const [selectedCountry, setSelectedCountry] = useState(TOP_BAR_FLAGS[0]); // Default India
-  const [flagDropdownOpen, setFlagDropdownOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const activePanel = getPanel(activeMenu);
 
@@ -1453,7 +1441,6 @@ export default function NavbarTwo({ onNavigate, currentPage }) {
   useEffect(() => {
     setIsVisible(true);
     setActiveMenu(null);
-    setFlagDropdownOpen(false);
   }, [location.pathname, currentPage]);
 
   useEffect(() => {
@@ -1486,7 +1473,6 @@ export default function NavbarTwo({ onNavigate, currentPage }) {
         // Scrolling DOWN past the hero section -> Hide navbar
         setIsVisible(false);
         setActiveMenu(null);
-        setFlagDropdownOpen(false);
         lastScrollY = currentScrollY;
       } else if (diff < -1) {
         // Scrolling UP anywhere (even very slowly!) -> Show navbar immediately
@@ -1612,63 +1598,8 @@ export default function NavbarTwo({ onNavigate, currentPage }) {
             </div>
           </div>
 
-          {/* CTA Button & Flag Selector Dropdown (Desktop >= 1024px) */}
+          {/* CTA Button (Desktop >= 1024px) */}
           <div className="hidden lg:flex items-center gap-3 z-10 shrink-0 ml-auto translate-x-2 xl:translate-x-4">
-            {/* Flag Selector Dropdown (Hover-triggered) */}
-            <div 
-              className="relative py-2"
-              onMouseEnter={() => setFlagDropdownOpen(true)}
-              onMouseLeave={() => setFlagDropdownOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => setFlagDropdownOpen((open) => !open)}
-                className="group flex items-center gap-1.5 p-1 transition-all cursor-pointer outline-none bg-transparent hover:opacity-85"
-                title={`Selected country: ${selectedCountry.name}`}
-              >
-                <img
-                  src={`https://flagcdn.com/w80/${selectedCountry.code}.png`}
-                  alt={selectedCountry.name}
-                  className="w-7.5 h-5 sm:w-8.5 sm:h-5.5 object-cover rounded-[3px] shadow-2xs shrink-0 border border-zinc-200/80 group-hover:scale-105 transition-transform"
-                />
-                <ChevronDown className={`w-4 h-4 text-zinc-700 group-hover:text-black transition-transform duration-200 ${flagDropdownOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              {/* Country Dropdown Menu */}
-              <AnimatePresence>
-                {flagDropdownOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 4, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 4, scale: 0.96 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute right-0 top-full mt-0 w-36 bg-white rounded-xl shadow-xl border border-zinc-200/80 py-1.5 z-50 overflow-hidden"
-                  >
-                    {TOP_BAR_FLAGS.map((country) => (
-                      <button
-                        key={country.code}
-                        type="button"
-                        onClick={() => {
-                          setSelectedCountry(country);
-                          setFlagDropdownOpen(false);
-                        }}
-                        className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-xs font-medium text-left hover:bg-zinc-100 transition-colors cursor-pointer ${
-                          selectedCountry.code === country.code ? "bg-orange-50/80 text-orange-600 font-semibold" : "text-zinc-700"
-                        }`}
-                      >
-                        <img
-                          src={`https://flagcdn.com/w80/${country.code}.png`}
-                          alt={country.name}
-                          className="w-5.5 h-3.5 object-cover rounded-[2px] shadow-2xs shrink-0"
-                        />
-                        <span>{country.name}</span>
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
             <button 
               onClick={() => onNavigate && onNavigate("contact")}
               className="btn-skew-fill btn-skew-fill-dark group !py-1.5 xl:!py-2 !px-3.5 xl:!px-4.5 text-xs xl:text-sm whitespace-nowrap cursor-pointer shadow-xs"
@@ -1803,36 +1734,6 @@ export default function NavbarTwo({ onNavigate, currentPage }) {
                 );
               })}
 
-              {/* Country / Flag Selector Section at Bottom of Mobile Hamburger Menu */}
-              <div className="mt-4 pt-4 border-t border-zinc-800 px-2 flex flex-col gap-2.5">
-                <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider px-1">
-                  Select Region / Country
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {TOP_BAR_FLAGS.map((country) => (
-                    <button
-                      key={country.code}
-                      type="button"
-                      onClick={() => {
-                        setSelectedCountry(country);
-                        setMobileOpen(false);
-                      }}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
-                        selectedCountry.code === country.code
-                          ? "bg-white/15 border-orange-500 text-white font-semibold shadow-xs"
-                          : "bg-zinc-900/90 border-zinc-800 text-zinc-400 hover:bg-white/10 hover:text-zinc-200"
-                      }`}
-                    >
-                      <img
-                        src={`https://flagcdn.com/w80/${country.code}.png`}
-                        alt={country.name}
-                        className="w-5 h-3.5 object-cover rounded-[2px] shrink-0"
-                      />
-                      <span className="truncate">{country.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
             </div>
           </motion.div>
         )}
