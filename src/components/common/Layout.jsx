@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import Navbar from "./Navbar";
-import Footer from "./Footer";
 import { pageForPath, useAppNavigate } from "../../navigation";
 
 /** Restores the scroll position on navigation, honouring "/path#anchor" links with Lenis support. */
@@ -66,7 +65,6 @@ export default function Layout() {
       <ScrollToTop />
       <Navbar onNavigate={onNavigate} currentPage={pageForPath(pathname)} />
       <Outlet context={{ onNavigate }} />
-      <Footer onNavigate={onNavigate} />
     </div>
   );
 }

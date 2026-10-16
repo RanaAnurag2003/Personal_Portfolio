@@ -1,267 +1,328 @@
-import React from "react";
-import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
-import { motion } from "motion/react";
+import React, { useRef, useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { motion, useScroll, useTransform, useSpring, useMotionValue } from "motion/react";
 
-const ClutchLogo = ({ className = "w-4.5 h-5.5 sm:w-5.5 sm:h-6.5" }) => (
-  <svg
-    viewBox="0 0 95 115"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="Clutch"
-  >
-    <path
-      fill="#FFFFFF"
-      d="M79.5 86.3A36.7 36.7 0 0 1 53 97.4c-20.5 0-35.4-16.1-35.4-38.2C17.6 37 32.5 20.9 53 20.9c9.9 0 19.3 3.9 26.4 11l2.8 2.8 12.3-12.3-2.7-2.8A54.2 54.2 0 0 0 52.9 3.4C22.8 3.4 0 27.4 0 59.3 0 91 22.8 115 52.9 115c14.9 0 28.7-5.8 38.9-16.3l2.7-2.8-12.2-12.5z"
-    />
-    <circle cx="53" cy="59.3" r="13.3" fill="#e62415" />
+const DribbbleIcon = ({ className = "w-4 h-4" }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
+    <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
+    <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
   </svg>
 );
 
-const DesignRushLogo = ({ className = "w-4 h-5.5 sm:w-5 sm:h-7" }) => (
-  <svg
-    viewBox="0 0 21 36"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="DesignRush"
-  >
-    <g fill="#A78BFA">
-      <path d="M10.3108 22.4674C10.2479 22.4017 10.2479 22.4674 10.3108 22.4674L9.99646 22.2703L9.93359 22.2046L2.51483 16.6864C2.51483 16.6864 2.45196 16.6864 2.45196 16.6207L2.32622 16.4893L2.26335 16.4236H2.13761L0 14.8469L4.21235 15.5039C4.40096 15.5039 4.46383 15.5696 4.65244 15.6353C4.71531 15.6353 4.84105 15.7009 4.84105 15.7009C5.02967 15.7666 5.09254 15.8323 5.21828 15.898C5.34402 15.9637 5.40689 16.0294 5.53263 16.0951C5.59551 16.1608 5.72125 16.2265 5.72125 16.2922C5.78412 16.3579 5.84699 16.3579 5.90986 16.4236C6.0356 16.4893 6.09847 16.555 6.09847 16.6207C6.28708 16.8177 6.41283 17.0148 6.60144 17.1462L9.93359 22.0733L9.99646 22.1389L10.3108 22.4674Z" />
-      <path d="M10.3104 30.0879L9.99607 29.5623L9.9332 29.4966L0.0625 14.8469L2.2001 16.4236L2.57733 16.6864L9.99607 22.2046H10.0589L10.3104 22.4017C10.3104 22.4017 10.3733 22.4017 10.3733 22.4674L10.6877 22.2046L20.6841 14.8469L10.6248 29.5623L10.5619 29.628L10.3104 30.0879Z" />
-      <path d="M10.3136 19.9709L9.9992 19.4453L9.93633 19.3796L7.48438 15.8322L9.93633 16.3577H9.9992L10.3136 16.4234L10.6279 16.3577L13.017 15.7665L10.6279 19.4453V19.511L10.3136 19.9709Z" />
-      <path d="M20.749 14.7811L17.6055 15.241L16.411 15.4381C15.4679 15.5695 14.5877 16.095 14.0219 16.949L10.6897 21.9417L10.6269 22.0074L10.3125 22.4673L10.6897 22.0731L10.7526 22.0074L10.3125 22.4673L18.8 16.1607L20.749 14.7811Z" />
-      <path d="M11.8801 4.40148C11.8801 7.29201 7.10191 8.80297 7.10191 11.8906C7.03904 12.6132 7.22765 13.3358 7.542 13.9928C7.542 13.9928 5.71875 12.1533 5.71875 10.1825C5.71875 8.21172 7.47913 5.2555 7.47913 5.2555C7.47913 6.56938 7.9821 6.96354 8.48507 7.02923H8.54794C9.11378 7.02923 9.42813 6.56938 9.42813 5.91244C9.42813 5.2555 8.73655 4.59857 8.73655 3.28469C8.73655 2.03651 10.2455 0 10.2455 0C11.3143 1.31388 11.8801 2.82483 11.8801 4.40148Z" />
-      <path d="M10.5624 14.9125C9.05355 14.9125 7.92188 13.6643 7.92188 12.1534V12.0877C7.92188 8.73731 12.3857 8.40884 12.3857 3.87598C12.5114 4.07306 13.706 5.78109 13.706 7.62052C13.706 9.9198 11.6312 10.511 11.6312 11.6278C11.6312 12.0877 11.8199 12.4162 12.4486 12.4162C12.5114 12.4162 12.5743 12.4162 12.6372 12.3505C13.8317 11.8249 14.649 10.6424 14.7119 9.26286C14.7119 9.32856 15.3406 14.9125 10.5624 14.9125Z" />
-      <path d="M12.5124 12.4162C12.5753 12.4162 12.6381 12.4162 12.701 12.3505C12.0723 12.5476 9.74609 13.1388 9.74609 11.4308C9.74609 9.32856 13.204 8.86871 13.204 7.09497C13.204 5.97818 12.9525 4.86138 12.3867 3.87598C12.5124 4.07306 13.7069 5.7811 13.7069 7.62053C13.7069 9.91981 11.6322 10.5111 11.6322 11.6279C11.6951 12.0877 11.9466 12.4162 12.5124 12.4162Z" />
-      <path d="M10.6259 5.58398C10.6259 7.22633 8.61402 7.09494 8.48828 7.02924H8.67689C9.24273 7.02924 9.55708 6.56939 9.55708 5.91245C9.55708 5.25551 8.86551 4.59857 8.86551 3.28469C8.86551 2.03651 10.3744 0 10.3744 0C9.87144 0.85402 9.61996 1.77373 9.55708 2.69345C9.55708 4.20441 10.6259 4.3358 10.6259 5.58398Z" />
-      <path d="M9.36753 34.292L7.98438 33.3066H9.68188L10.2477 31.5328L10.7507 33.3066H12.4482L11.065 34.292L11.568 36L10.1848 34.9489L8.73882 36L9.36753 34.292Z" />
-      <path d="M16.598 34.292L15.2148 33.3066H16.9124L17.4782 31.5328L17.9812 33.3066H19.6787L18.2955 34.292L18.7985 36L17.4153 34.9489L15.9693 36L16.598 34.292Z" />
-    </g>
+const InstagramIcon = ({ className = "w-4 h-4" }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
   </svg>
 );
 
-const GoodFirmsLogo = ({ className = "w-4.5 h-5.5 sm:w-5.5 sm:h-7" }) => (
-  <svg
-    viewBox="0 0 27 30"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="GoodFirms"
-  >
-    <path
-      d="M0 7.356h13.179 13.179V2.817c0-1.555-1.259-2.814-2.814-2.814L13.179.257C10.591.257 2.814.003 2.814.003 1.259.003 0 1.261 0 2.817v4.539z"
-      fill="#dbb879"
-    />
-    <path
-      d="M3.493 25.654l4.681 3.422a8.51 8.51 0 0 0 10.026 0l4.681-3.422c2.192-1.598 3.493-4.143 3.493-6.858V2.704c0-1.555-1.273-2.772-2.814-2.701l-2.107.24c-5.487.622-11.03.622-16.516 0L2.814.003A2.7 2.7 0 0 0 0 2.704v16.078c0 2.715 1.301 5.274 3.493 6.872z"
-      fill="url(#goodfirms_gold_grad)"
-    />
-    <g opacity=".2">
-      <path
-        d="M18.684 12.645l-2.446 2.39.58 3.365c.028.141-.042.297-.156.382-.071.057-.155.071-.226.071-.057 0-.127-.014-.184-.042l-3.026-1.584-3.04 1.584a.39.39 0 0 1-.41-.028c-.127-.085-.184-.24-.156-.382l.58-3.365-2.446-2.39c-.113-.099-.141-.255-.099-.396s.17-.24.311-.269l3.38-.495 1.513-3.069c.127-.269.566-.269.707 0l1.513 3.069 3.38.495c.141.028.269.127.311.269a.37.37 0 0 1-.085.396z"
-        fill="#000"
-      />
-    </g>
-    <path
-      d="M18.684 12.079l-2.446 2.39.58 3.365c.028.141-.042.297-.156.382-.071.057-.155.071-.226.071-.057 0-.127-.014-.184-.042l-3.026-1.584-3.04 1.584a.39.39 0 0 1-.41-.028c-.127-.085-.184-.24-.156-.382l.58-3.365-2.446-2.39c-.113-.099-.141-.255-.099-.396s.17-.24.311-.269l3.38-.495 1.513-3.068c.127-.269.566-.269.707 0l1.513 3.068 3.38.495c.141.028.269.127.311.269a.37.37 0 0 1-.085.396z"
-      fill="#fff"
-    />
-    <defs>
-      <linearGradient
-        id="goodfirms_gold_grad"
-        x1="0"
-        y1="15.353"
-        x2="26.366"
-        y2="15.353"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop stopColor="#dcb45a" />
-        <stop offset=".15" stopColor="#cfa84f" />
-        <stop offset=".426" stopColor="#ad8733" />
-        <stop offset=".5" stopColor="#a37d2b" />
-        <stop offset=".583" stopColor="#ad8634" />
-        <stop offset=".844" stopColor="#c69f4a" />
-        <stop offset="1" stopColor="#d0a853" />
-      </linearGradient>
-    </defs>
+const LinkedinIcon = ({ className = "w-4 h-4" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.47 1.47 0 1 0 0 2.94 1.47 1.47 0 0 0 0-2.94z" />
   </svg>
 );
 
-const REVIEW_BADGES = [
-  { name: "Clutch", count: "80+ reviews", Logo: ClutchLogo },
-  { name: "DesignRush", count: "110+ reviews", Logo: DesignRushLogo },
-  { name: "GoodFirms", count: "120+ reviews", Logo: GoodFirmsLogo },
-];
+const BehanceIcon = ({ className = "w-4 h-4" }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M8.228 15.01c.42 0 .77-.07.98-.22.2-.14.33-.35.33-.65 0-.25-.1-.47-.28-.62-.19-.15-.47-.22-.84-.22H5.978v1.71h2.25zm-.21-3.27c.33 0 .6-.06.77-.18.17-.12.27-.3.27-.54 0-.25-.09-.44-.26-.55-.17-.12-.41-.18-.73-.18H5.978v1.45h2.04zM22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10zm-11.83-1.02c.57-.36.93-.93.93-1.74 0-.82-.3-1.44-.88-1.82-.57-.38-1.4-.57-2.47-.57H4.378v7.91h3.69c1.15 0 2.05-.22 2.67-.67.62-.45.96-1.16.96-2.07 0-.9-.5-1.58-1.52-2.04zm7.33 2.14h-3.69c.04.48.21.84.5 1.08.3.24.71.36 1.23.36.42 0 .78-.07 1.09-.2.31-.13.56-.3.74-.52l1.09 1.05c-.38.48-.86.85-1.45 1.11-.59.26-1.3.39-2.12.39-1.22 0-2.18-.38-2.88-1.14-.7-.76-1.05-1.8-1.05-3.13 0-1.35.34-2.42 1.02-3.2.68-.78 1.6-1.17 2.76-1.17 1.14 0 2.03.38 2.67 1.14.64.76.96 1.8.96 3.12 0 .39-.03.74-.08 1.11zm-1.37-1.19c-.03-.43-.19-.77-.47-1.01-.28-.24-.66-.36-1.15-.36-.46 0-.84.12-1.13.36-.29.24-.46.58-.51 1.01h3.26zm-.64-3.52h-2.28V7.51h2.28v.91z" />
+  </svg>
+);
 
-export default function HeroSection({ onNavigate, sectionData }) {
-  const d = sectionData || {};
+export default function HeroSection({ onNavigate }) {
+  const sectionRef = useRef(null);
+
+  // Mouse 3D perspective tracking
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  // Fluid spring physics for mouse orientation
+  const springMouseX = useSpring(mouseX, { stiffness: 100, damping: 22 });
+  const springMouseY = useSpring(mouseY, { stiffness: 100, damping: 22 });
+
+  // 3D rotations based on mouse cursor (gives living 3D character feel)
+  const mouseRotateY = useTransform(springMouseX, [-0.5, 0.5], [-8, 8]);
+  const mouseRotateX = useTransform(springMouseY, [-0.5, 0.5], [6, -6]);
+  const mouseTranslateX = useTransform(springMouseX, [-0.5, 0.5], [-14, 14]);
+
+  // Scroll tracking with spring smoothing
+  const { scrollY } = useScroll();
+  const smoothScrollY = useSpring(scrollY, { stiffness: 85, damping: 26, restDelta: 0.001 });
+
+  // Forward head tilt on scroll (Cyberfiction second image perspective)
+  const scrollRotateX = useTransform(smoothScrollY, [0, 600], [0, 14]);
+  // Smooth dynamic zoom on scroll
+  const scrollScale = useTransform(smoothScrollY, [0, 600], [1, 1.06]);
+  // Parallax vertical depth motion
+  const scrollYParallax = useTransform(smoothScrollY, [0, 600], [0, 110]);
+  // Background typography subtle parallax
+  const bgTextY = useTransform(smoothScrollY, [0, 600], [0, -35]);
+
+  // Interactive color spotlight on avatar hover
+  const imgWrapperRef = useRef(null);
+  const [isImgHovered, setIsImgHovered] = useState(false);
+
+  const handleAvatarMouseMove = (e) => {
+    if (!imgWrapperRef.current) return;
+    const rect = imgWrapperRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    imgWrapperRef.current.style.setProperty("--cursor-x", `${x}px`);
+    imgWrapperRef.current.style.setProperty("--cursor-y", `${y}px`);
+    if (!isImgHovered) setIsImgHovered(true);
+  };
+
+  const handleAvatarMouseLeave = () => {
+    setIsImgHovered(false);
+  };
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      const { innerWidth, innerHeight } = window;
+      const x = (e.clientX / innerWidth) - 0.5;
+      const y = (e.clientY / innerHeight) - 0.5;
+      mouseX.set(x);
+      mouseY.set(y);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, [mouseX, mouseY]);
+
+  const scrollTo = (id) => {
+    if (onNavigate) {
+      onNavigate(id);
+    } else {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
-    <div data-hero="true" className="w-full px-0 pt-0 pb-0 bg-[#030712]">
-      <section
-        className="relative w-full min-h-[calc(100vh-76px)] sm:min-h-0 lg:min-h-[calc(100vh-28px)] bg-[#030712] text-white overflow-hidden flex flex-col justify-center py-3 lg:py-4 rounded-none"
+    <section 
+      ref={sectionRef} 
+      className="relative w-full h-full min-h-[calc(100vh-85px)] bg-white text-zinc-950 overflow-hidden select-none flex flex-col justify-between pt-1 sm:pt-2"
+    >
+      
+      {/* ── 1. Background Typography: PRINCE (Top), KUMAR (Left), PATEL (Right) with Scroll Parallax ── */}
+      
+      {/* Top: PRINCE - Positioned above the person's head */}
+      <motion.div 
+        style={{ y: bgTextY }}
+        className="w-full relative z-0 flex justify-center items-center pointer-events-none px-4 pt-0 -translate-y-2 sm:-translate-y-3 md:-translate-y-4 lg:-translate-y-5 translate-x-1.5 sm:translate-x-2"
       >
-        {/* ── Deep Space Ambient Background Layers ── */}
-        <div className="absolute inset-0 pointer-events-none">
-          {/* Soft Radial Cyan Glow behind Earth (Right Side) */}
-          <div className="absolute top-1/2 right-[10%] -translate-y-1/2 w-[650px] h-[650px] bg-cyan-500/10 rounded-full blur-[140px]" />
-          
-          {/* Subtle Blue Depth Glow (Center/Left) */}
-          <div className="absolute bottom-10 left-[15%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[160px]" />
+        <motion.h1 
+          initial={{ opacity: 0, y: -100 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="uppercase font-black tracking-tight leading-none text-7xl sm:text-8xl md:text-9xl lg:text-[14vw] xl:text-[13.5vw] font-montserrat select-none text-center will-change-transform"
+        >
+          <span
+            style={{
+              WebkitTextStroke: "2.5px #111111",
+              color: "transparent",
+            }}
+            className="transition-all inline-block"
+          >
+            PRINCE
+          </span>
+        </motion.h1>
+      </motion.div>
 
-          {/* Faint Horizontal Light Streak in Space */}
-          <div className="absolute top-1/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/15 to-transparent" />
-        </div>
+      {/* Middle Flanks: KUMAR on the left & PATEL on the right */}
+      <motion.div 
+        style={{ y: bgTextY }}
+        className="absolute top-[40%] sm:top-[38%] md:top-[36%] lg:top-[35%] inset-x-0 z-0 flex justify-between items-center pointer-events-none px-4 sm:px-8 md:px-12 lg:px-16 select-none"
+      >
+        {/* KUMAR: Left side with crisp outline */}
+        <motion.span
+          initial={{ opacity: 0, x: -180 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.85, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            WebkitTextStroke: "2px #111111",
+            color: "transparent",
+          }}
+          className="uppercase font-black tracking-tight leading-none text-[46px] sm:text-[58px] md:text-[70px] lg:text-[calc(8.5vw+10px)] xl:text-[calc(8vw+10px)] font-montserrat transition-all inline-block will-change-transform"
+        >
+          KUMAR
+        </motion.span>
 
-        {/* ── Main Container: Split Layout ── */}
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-14 flex-1 flex flex-col justify-center pt-4 sm:pt-8 lg:pt-0">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        {/* PATEL: Right side with solid black fill */}
+        <motion.span
+          initial={{ opacity: 0, x: 180 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.85, delay: 1.0, ease: [0.16, 1, 0.3, 1] }}
+          className="uppercase font-black tracking-tight leading-none text-[46px] sm:text-[58px] md:text-[70px] lg:text-[calc(8.5vw+10px)] xl:text-[calc(8vw+10px)] font-montserrat text-[#111111] transition-all inline-block will-change-transform"
+        >
+          PATEL
+        </motion.span>
+      </motion.div>
 
-            {/* ── LEFT ~45% (Cols 1-6): Content Column ── */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left gap-5 sm:gap-5 max-w-2xl lg:max-w-3xl py-0 z-20 mx-auto lg:mx-0 w-full"
+      {/* ── 2. Center Person Photo (Cinematic Scroll & Interactive 3D Motion) ── */}
+      <div 
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 flex justify-center items-end pointer-events-none w-full max-w-4xl"
+        style={{ perspective: 1200 }}
+      >
+        {/* Scroll Motion Container (Scroll Parallax + Forward Tilt like Cyberfiction) */}
+        <motion.div
+          style={{
+            y: scrollYParallax,
+            scale: scrollScale,
+            rotateX: scrollRotateX,
+            transformOrigin: "center bottom",
+          }}
+          className="flex justify-center items-end will-change-transform"
+        >
+          {/* Interactive Mouse 3D Tracking Layer */}
+          <motion.div
+            style={{
+              rotateY: mouseRotateY,
+              rotateX: mouseRotateX,
+              x: mouseTranslateX,
+              transformOrigin: "center bottom",
+            }}
+            className="flex justify-center items-end will-change-transform"
+          >
+            {/* Ambient Idle Breathing / Floating Layer */}
+            <motion.div
+              animate={{
+                y: [0, -6, 0],
+                rotateZ: [0, 0.35, -0.35, 0],
+              }}
+              transition={{
+                repeat: Infinity,
+                duration: 5,
+                ease: "easeInOut",
+              }}
+              className="flex justify-center items-end"
             >
-              {/* Eyebrow Label */}
-              <motion.p 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1, duration: 0.6 }}
-                className="eyebrow flex items-center gap-2 text-zinc-400 text-[12.5px] sm:text-[13.5px] tracking-[0.06em] font-medium font-mono uppercase"
-              >
-                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#ff9d31] shrink-0" />
-                {d.eyebrow || "FULL-STACK ENGINEER & AI ARCHITECT"}
-              </motion.p>
-
-              {/* Main Headline */}
-              <motion.h1 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.8 }}
-                className="max-w-5xl text-white text-3xl sm:text-5xl lg:text-[64px] xl:text-[72px] font-medium leading-[1.02] tracking-[-0.04em] sm:tracking-[-0.045em]"
-              >
-                {d.title ? (
-                  <>{d.highlight ? <span className="brand-gradient-text">{d.highlight}</span> : null}{d.highlight ? ' ' + d.title : <><span className="brand-gradient-text">{d.title.split(' ').slice(0, 4).join(' ')}</span>{' '}{d.title.split(' ').slice(4).join(' ')}</>}</>
-                ) : (
-                  <>
-                    Prince Kumar Patel <br className="hidden sm:inline" />
-                    Crafting Scalable <span className="brand-gradient-text">Web Systems & AI.</span>
-                  </>
-                )}
-              </motion.h1>
-
-              {/* ── TABLET ONLY: Circular Sphere Video player ── */}
-              <div className="w-full hidden sm:flex lg:hidden justify-center my-4 z-10">
-                <div className="relative w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] rounded-full overflow-hidden border-2 border-white/20 shadow-[0_0_60px_rgba(242,122,69,0.3)] bg-black/60 backdrop-blur-md group">
-                  <video
-                    src="/Hero Video/Hero_Video.mp4"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover rounded-full"
-                  />
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#030712]/50 via-transparent to-cyan-400/20 pointer-events-none ring-1 ring-white/30" />
-                </div>
-              </div>
-
-              {/* Supporting Paragraph */}
-              <motion.p 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35, duration: 0.8 }}
-                className="hidden sm:block text-zinc-300 max-w-xl font-normal text-sm sm:text-base lg:text-lg leading-relaxed px-1 sm:px-0 tracking-[-0.01em]"
-              >
-                {d.description || 'Senior Full-Stack Developer specializing in high-throughput React & Next.js applications, robust cloud backend architectures, and modern AI integrations built for performance.'}
-              </motion.p>
-
-              {/* CTA Buttons */}
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.8 }}
-                className="order-2 sm:order-none flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-3 sm:pt-4 mt-1 sm:mt-0 w-full sm:w-auto"
-              >
-                <button
-                  onClick={() => onNavigate && onNavigate("work")}
-                  className="btn-skew-fill btn-skew-fill-white group !py-2.5 sm:!py-3 !px-5 sm:!px-6 text-xs sm:text-sm font-semibold w-full sm:w-auto cursor-pointer shadow-lg"
-                >
-                  <span>{d.primaryCta?.label || 'Explore My Work'}</span>
-                  <ArrowUpRight className="btn-arrow w-3.5 h-3.5" />
-                </button>
-
-                <button
-                  onClick={() => onNavigate && onNavigate("contact")}
-                  className="btn-skew-fill btn-skew-fill-dark group !py-2.5 sm:!py-3 !px-5 sm:!px-6 text-xs sm:text-sm font-semibold w-full sm:w-auto cursor-pointer"
-                >
-                  <span>Let's Connect</span>
-                  <ArrowUpRight className="btn-arrow w-3.5 h-3.5" />
-                </button>
-              </motion.div>
-
-              {/* Developer Portfolio Metrics Badges */}
+              {/* Entrance Animation on Load & Interactive Color Spotlight Wrapper */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.65, duration: 0.8 }}
-                className="order-1 sm:order-none w-full pt-4 sm:pt-4 my-1 sm:my-0 grid grid-cols-3 sm:flex sm:flex-nowrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2.5 lg:gap-3 max-w-full"
+                initial={{ opacity: 0, y: -140, scale: 0.95, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                transition={{ duration: 1.15, delay: 1.45, ease: [0.16, 1, 0.3, 1] }}
+                ref={imgWrapperRef}
+                onMouseEnter={() => setIsImgHovered(true)}
+                onMouseMove={handleAvatarMouseMove}
+                onMouseLeave={handleAvatarMouseLeave}
+                className="relative flex justify-center items-end pointer-events-auto select-none cursor-pointer"
               >
-                {[
-                  { value: "4+", label: "Years Experience", sub: "Full-Stack Mastery" },
-                  { value: "30+", label: "Production Apps", sub: "Shipped Systems" },
-                  { value: "100%", label: "Code Ownership", sub: "Quality & Security" },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-xl sm:rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 px-2 py-2.5 sm:px-3.5 sm:py-2 shadow-[0_8px_24px_rgba(0,0,0,0.25)] hover:bg-white/15 hover:border-white/25 transition-all duration-200 cursor-default select-none shrink-0"
-                  >
-                    <span className="font-urbanist text-lg sm:text-xl lg:text-2xl font-bold text-[#ff9d31] leading-none shrink-0">
-                      {stat.value}
-                    </span>
-                    <div className="flex flex-col items-center sm:items-start text-center sm:text-left shrink-0">
-                      <p className="text-white text-[11px] sm:text-xs font-semibold leading-tight whitespace-nowrap">
-                        {stat.label}
-                      </p>
-                      <p className="text-[9.5px] sm:text-[10.5px] text-white/60 font-medium leading-tight whitespace-nowrap">
-                        {stat.sub}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-
-            </motion.div>
-
-            {/* ── DESKTOP ONLY: Spherical Half-Circle Video Player ── */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:block absolute -right-[190px] xl:-right-[240px] 2xl:-right-[280px] top-1/2 -translate-y-1/2 w-[700px] h-[700px] xl:w-[840px] xl:h-[840px] 2xl:w-[960px] 2xl:h-[960px] pointer-events-auto z-10"
-            >
-              <div className="w-full h-full rounded-full overflow-hidden relative border border-white/15 shadow-[0_0_90px_rgba(242,122,69,0.3)] bg-black/60 backdrop-blur-xl group">
-                <video
-                  src="/Hero Video/Hero_Video.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-700 ease-out"
+                {/* 1. Base Black & White Image */}
+                <img
+                  src="/Friendly Bearded Professional with Headphones.png"
+                  alt="Prince Kumar Patel"
+                  className="h-[400px] sm:h-[480px] md:h-[550px] lg:h-[620px] xl:h-[680px] max-h-[76vh] w-auto object-contain object-bottom grayscale contrast-105 drop-shadow-2xl select-none pointer-events-auto pb-1"
                 />
-                {/* Spherical Gradient Overlay & Atmosphere Ring */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#030712]/60 via-transparent to-cyan-400/20 pointer-events-none ring-1 ring-white/15" />
-              </div>
+
+                {/* 2. Full Color Spotlight Overlay (Reveals color strictly at mouse cursor) */}
+                <div
+                  style={{
+                    maskImage: isImgHovered
+                      ? "radial-gradient(circle 160px at var(--cursor-x, 50%) var(--cursor-y, 50%), black 0%, black 50%, transparent 100%)"
+                      : "radial-gradient(circle 0px at var(--cursor-x, 50%) var(--cursor-y, 50%), black 0%, transparent 100%)",
+                    WebkitMaskImage: isImgHovered
+                      ? "radial-gradient(circle 160px at var(--cursor-x, 50%) var(--cursor-y, 50%), black 0%, black 50%, transparent 100%)"
+                      : "radial-gradient(circle 0px at var(--cursor-x, 50%) var(--cursor-y, 50%), black 0%, transparent 100%)",
+                    opacity: isImgHovered ? 1 : 0,
+                    transition: "opacity 0.25s ease-out",
+                  }}
+                  className="absolute inset-0 flex justify-center items-end pointer-events-none select-none"
+                >
+                  <img
+                    src="/Friendly Bearded Professional with Headphones.png"
+                    alt="Prince Kumar Patel (Color)"
+                    className="h-[400px] sm:h-[480px] md:h-[550px] lg:h-[620px] xl:h-[680px] max-h-[76vh] w-auto object-contain object-bottom contrast-105 drop-shadow-2xl select-none pointer-events-none pb-1"
+                  />
+                </div>
+              </motion.div>
             </motion.div>
+          </motion.div>
+        </motion.div>
+      </div>
 
-          </div>
-        </div>
+      {/* ── 3. Bottom Row: Left Info Column & Right Social Pills ── */}
+      <div className="relative z-20 w-full max-w-[1550px] mx-auto px-6 sm:px-10 lg:px-14 pb-8 sm:pb-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-8 mt-auto pointer-events-none">
+        
+        {/* Left Side: Role, Description & CTA */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, delay: 1.6, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-xs sm:max-w-sm pointer-events-auto"
+        >
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111111] tracking-tight font-montserrat leading-tight">
+            UI/UX Designer
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-zinc-600 font-normal leading-relaxed">
+            Designing digital products that are clear, usable, and conversion focused.
+          </p>
 
-        {/* Seamless Bottom Gradient Blend into Particle Section */}
-        <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-b from-transparent via-[#030712]/60 to-[#030712] pointer-events-none z-20" />
-      </section>
-    </div>
+          <button
+            onClick={() => scrollTo("contact")}
+            className="mt-6 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-medium flex items-center gap-2 shadow-[0_4px_16px_rgba(0,0,0,0.15)] transition-all active:scale-95 group cursor-pointer border-none"
+          >
+            <span>Let's collaborate</span>
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
+        </motion.div>
+
+        {/* Right Side: Social Link Pills Stack */}
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, delay: 1.75, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-start md:items-end gap-2.5 sm:gap-3 pointer-events-auto self-end"
+        >
+          {/* Dribbble */}
+          <a
+            href="https://dribbble.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-400 text-zinc-800 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-sm transition-all hover:bg-zinc-50"
+          >
+            <DribbbleIcon className="w-4 h-4 text-zinc-800" />
+            <span>Dribbble</span>
+          </a>
+
+          {/* Intagram (matching original image spelling) */}
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-400 text-zinc-800 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-sm transition-all hover:bg-zinc-50"
+          >
+            <InstagramIcon className="w-4 h-4 text-zinc-800" />
+            <span>Intagram</span>
+          </a>
+
+          {/* LinkedIn */}
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-400 text-zinc-800 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-sm transition-all hover:bg-zinc-50"
+          >
+            <LinkedinIcon className="w-4 h-4 text-zinc-800" />
+            <span>LinkedIn</span>
+          </a>
+
+          {/* Behance */}
+          <a
+            href="https://behance.net"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-400 text-zinc-800 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-sm transition-all hover:bg-zinc-50"
+          >
+            <BehanceIcon className="w-4 h-4 text-zinc-800" />
+            <span>Behance</span>
+          </a>
+        </motion.div>
+
+      </div>
+
+    </section>
   );
 }

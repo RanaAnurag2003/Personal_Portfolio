@@ -1,32 +1,51 @@
 import React, { useState } from "react";
-import { motion } from "motion/react";
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowUpRight, X, Send, CheckCircle2 } from "lucide-react";
 
-const GithubIcon = (props) => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" {...props}>
-    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-  </svg>
-);
+// Crisp SVG Icons matching exact visual style
+function DribbbleIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
+      <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
+      <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
+    </svg>
+  );
+}
 
-const LinkedinIcon = (props) => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" {...props}>
-    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.47 1.47 0 1 0 0 2.94 1.47 1.47 0 0 0 0-2.94z" />
-  </svg>
-);
+function InstagramIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedInIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.47 1.47 0 1 0 0 2.94 1.47 1.47 0 0 0 0-2.94z" />
+    </svg>
+  );
+}
+
+function BehanceIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M22 7h-7v2h7V7zm-7.7 5.7c0-2.6 1.9-4.7 4.6-4.7 2.8 0 4.6 2.1 4.6 4.7 0 .3 0 .7-.1 1h-7.2c.2 1.4 1.2 2.3 2.7 2.3 1.1 0 2-.5 2.4-1.3l1.8.8c-.8 1.5-2.3 2.3-4.2 2.3-2.9 0-4.6-2.2-4.6-5.1zm4.6-3c-1.4 0-2.4.9-2.6 2.1h5.1c-.1-1.2-1.1-2.1-2.5-2.1zM2 6h5.8c2.4 0 4.1 1.2 4.1 3.2 0 1.2-.6 2.2-1.7 2.7 1.4.5 2.2 1.6 2.2 3.1 0 2.3-1.9 3.6-4.5 3.6H2V6zm2.4 5.3h3.2c1.2 0 2-.6 2-1.6 0-1.1-.8-1.6-2-1.6H4.4v3.2zm0 5h3.4c1.3 0 2.2-.6 2.2-1.8 0-1.2-.9-1.8-2.2-1.8H4.4v3.6z" />
+    </svg>
+  );
+}
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: ""
-  });
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState({ submitting: false, submitted: false, error: null });
 
-  const [status, setStatus] = useState({
-    submitting: false,
-    submitted: false,
-    error: null
-  });
+  const contactEmail = "rana.anurag2003@gmail.com";
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -34,260 +53,283 @@ export default function ContactSection() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    // Client-side validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus({ submitting: false, submitted: false, error: "Please fill in all required fields." });
       return;
     }
 
-    if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      setStatus({ submitting: false, submitted: false, error: "Please enter a valid email address." });
-      return;
-    }
-
     setStatus({ submitting: true, submitted: false, error: null });
-
-    // Simulate submission state safely
     setTimeout(() => {
-      setStatus({
-        submitting: false,
-        submitted: true,
-        error: null
-      });
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setStatus({ submitting: false, submitted: true, error: null });
+      setFormData({ name: "", email: "", message: "" });
+      setTimeout(() => {
+        setIsModalOpen(false);
+        setStatus({ submitting: false, submitted: false, error: null });
+      }, 2000);
     }, 800);
   };
 
   return (
-    <section id="contact" className="relative bg-[#09090b] text-white py-20 sm:py-28 border-t border-white/10">
-      
-      {/* Background Decorative Radial */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(229,135,31,0.08),transparent_50%)] pointer-events-none" />
+    <section
+      id="contact"
+      className="relative w-full text-zinc-950 pt-28 sm:pt-36 md:pt-44 pb-24 sm:pb-36 min-h-[90vh] flex flex-col justify-center px-6 sm:px-10 overflow-hidden rounded-t-[44px] sm:rounded-t-[60px] shadow-[0_-35px_90px_rgba(0,0,0,0.22)] border-t border-zinc-200/80 z-40 bg-[#f4f5f8]"
+    >
+      {/* ── Realistic Ethereal Cloud Texture Background ── */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+        {/* Soft Organic Cloud Shapes */}
+        <div className="absolute -top-[15%] left-[5%] w-[60vw] h-[60vw] rounded-full bg-white blur-[90px] opacity-95" />
+        <div className="absolute top-[20%] right-[0%] w-[50vw] h-[50vw] rounded-full bg-white blur-[110px] opacity-90" />
+        <div className="absolute bottom-[0%] left-[25%] w-[65vw] h-[45vw] rounded-full bg-white blur-[100px] opacity-95" />
+        <div className="absolute -bottom-[10%] right-[10%] w-[55vw] h-[55vw] rounded-full bg-[#f8f9fc] blur-[90px] opacity-90" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Ambient Cloud Mist Vector Matrix */}
+        <svg className="absolute inset-0 w-full h-full opacity-[0.20] mix-blend-overlay">
+          <filter id="contactCloudFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" stitchTiles="stitch" />
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.85 0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#contactCloudFilter)" fill="#9498a4" />
+        </svg>
+
+        {/* Soft Radial Vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.75)_0%,rgba(244,245,248,0.4)_50%,rgba(230,234,242,0.6)_100%)]" />
+      </div>
+
+      <div className="max-w-[1350px] mx-auto relative z-10 flex flex-col items-center justify-center text-center">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-1.5 mb-4 shadow-sm"
+        {/* ── 1. Top Badge: Available for New Project ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 shadow-[0_4px_16px_rgba(0,0,0,0.06)] mb-8 sm:mb-10 cursor-default select-none"
+        >
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+          </span>
+          <span className="text-xs sm:text-sm font-medium text-zinc-800 tracking-tight">
+            Available for New Project
+          </span>
+        </motion.div>
+
+        {/* ── 2. Massive Headline: HAVE A PROJECT IN MIND? ── */}
+        <motion.h2
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-black text-[#111111] uppercase tracking-tight font-montserrat text-center leading-[1.05] max-w-5xl select-none"
+        >
+          HAVE A PROJECT IN MIND?
+        </motion.h2>
+
+        {/* ── 3. Subtitle Description ── */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="text-zinc-600 text-sm sm:text-base md:text-lg max-w-2xl sm:max-w-3xl text-center font-normal leading-relaxed mt-4 sm:mt-6 select-none"
+        >
+          Together, we can create something clear and impactful. Let&apos;s collaborate to bring our ideas to life in a way that resonates with everyone.
+        </motion.p>
+
+        {/* ── 4. Center CTA Button: Contact Me ↗ ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-8 sm:mt-10"
+        >
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="group relative inline-flex items-center gap-2.5 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full bg-[#161618] hover:bg-black text-white font-medium text-sm sm:text-base tracking-wide shadow-[0_12px_32px_rgba(0,0,0,0.22)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.32)] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer border-none"
           >
-            <span className="text-xs font-semibold tracking-wider text-[#ff9d31] uppercase">
-              Get In Touch
+            <span>Contact Me</span>
+            <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
+        </motion.div>
+
+        {/* ── 5. Bottom Social Navigation Pills Dock ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-20 sm:mt-28 md:mt-32 w-full flex flex-wrap items-center justify-center gap-3 sm:gap-4 select-none"
+        >
+          {/* Avatar Pill */}
+          <div className="flex items-center gap-2.5 pl-1.5 pr-4 sm:pr-5 py-1.5 rounded-full bg-[#18181a] text-white shadow-[0_6px_20px_rgba(0,0,0,0.18)] hover:scale-105 transition-all duration-300 cursor-pointer">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-white/20 bg-zinc-800">
+              <img
+                src="/Friendly Bearded Professional with Headphones.png"
+                alt="Prince Patel"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <span className="text-xs sm:text-sm font-medium tracking-tight">
+              Prince Patel
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight"
+          {/* Dribbble Pill */}
+          <a
+            href="https://dribbble.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 text-zinc-800 text-xs sm:text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 hover:text-black transition-all duration-200"
           >
-            Let's <span className="brand-gradient-text">Connect</span>
-          </motion.h2>
+            <DribbbleIcon className="w-4 h-4 text-zinc-700" />
+            <span>Dribbble</span>
+          </a>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-4 text-sm sm:text-base text-zinc-400 font-normal leading-relaxed"
+          {/* Instagram Pill */}
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 text-zinc-800 text-xs sm:text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 hover:text-black transition-all duration-200"
           >
-            Have an upcoming project, freelance inquiry, or technical leadership role? Send a message and let's start a conversation.
-          </motion.p>
-        </div>
+            <InstagramIcon className="w-4 h-4 text-zinc-700" />
+            <span>Instagram</span>
+          </a>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* Left Column: Direct Contact Info & Socials */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-white/5 border border-white/10 p-7 sm:p-9 backdrop-blur-xl shadow-2xl"
+          {/* LinkedIn Pill */}
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 text-zinc-800 text-xs sm:text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 hover:text-black transition-all duration-200"
           >
-            <div>
-              <h3 className="text-2xl font-bold text-white tracking-tight mb-3">
-                Prince Kumar Patel
-              </h3>
-              <p className="text-sm text-zinc-300 leading-relaxed mb-8">
-                Full-Stack Developer & Digital Solutions Expert available for select opportunities, enterprise engineering, and custom web application development.
-              </p>
+            <LinkedInIcon className="w-4 h-4 text-zinc-700" />
+            <span>LinkedIn</span>
+          </a>
 
-              <div className="space-y-6">
-                
-                <div className="flex items-start gap-4">
-                  <div className="h-10 w-10 rounded-2xl bg-[#ff9d31]/20 border border-[#ff9d31]/30 flex items-center justify-center text-[#ff9d31] shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-semibold text-zinc-400 block uppercase tracking-wider">Email</span>
-                    <a href="mailto:prince.patel@example.com" className="text-sm font-semibold text-white hover:text-[#ff9d31] transition-colors">
-                      prince.patel@example.com
-                    </a>
-                  </div>
+          {/* Behance Pill */}
+          <a
+            href="https://behance.net"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 text-zinc-800 text-xs sm:text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 hover:text-black transition-all duration-200"
+          >
+            <BehanceIcon className="w-4 h-4 text-zinc-700" />
+            <span>Behance</span>
+          </a>
+        </motion.div>
+
+      </div>
+
+      {/* ── 6. Interactive Contact Modal Popup ── */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsModalOpen(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+            />
+
+            {/* Modal Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 20 }}
+              transition={{ type: "spring", stiffness: 350, damping: 28 }}
+              className="relative w-full max-w-lg bg-[#141416] text-white rounded-3xl p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.5)] border border-white/10 z-10"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold font-montserrat">Let&apos;s Connect</h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                    Direct Email: <span className="text-white font-mono">{contactEmail}</span>
+                  </p>
                 </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="h-10 w-10 rounded-2xl bg-[#ff9d31]/20 border border-[#ff9d31]/30 flex items-center justify-center text-[#ff9d31] shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-semibold text-zinc-400 block uppercase tracking-wider">Location</span>
-                    <span className="text-sm font-semibold text-white">
-                      India / Remote Worldwide
-                    </span>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div className="mt-10 pt-6 border-t border-white/10">
-              <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider block mb-3">
-                Social Links
-              </span>
-              <div className="flex items-center gap-3">
-                <a
-                  href="https://github.com/IMPRINCE09"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-all border border-white/10"
-                >
-                  <GithubIcon className="w-4 h-4 text-[#ff9d31]" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href="https://linkedin.com/in/princekumarpatel"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-all border border-white/10"
-                >
-                  <LinkedinIcon className="w-4 h-4 text-[#ff9d31]" />
-                  <span>LinkedIn</span>
-                </a>
-              </div>
-            </div>
-
-          </motion.div>
-
-          {/* Right Column: Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-7 rounded-3xl bg-white/5 border border-white/10 p-7 sm:p-9 backdrop-blur-xl shadow-2xl"
-          >
-            <h3 className="text-2xl font-bold text-white tracking-tight mb-6">
-              Send a Message
-            </h3>
-
-            {status.error && (
-              <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
-                <span>{status.error}</span>
-              </div>
-            )}
-
-            {status.submitted ? (
-              <div className="p-8 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
-                <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto mb-3" />
-                <h4 className="text-lg font-bold text-white">Message Sent Successfully!</h4>
-                <p className="text-xs text-zinc-300 mt-2">
-                  Thank you for reaching out. Prince will review your message and reply back shortly.
-                </p>
                 <button
-                  onClick={() => setStatus({ submitting: false, submitted: false, error: null })}
-                  className="mt-5 btn-skew-fill btn-skew-fill-white text-xs font-semibold uppercase px-5 py-2"
+                  onClick={() => setIsModalOpen(false)}
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors border-none cursor-pointer"
                 >
-                  <span>Send Another Message</span>
+                  <X className="w-5 h-5" />
                 </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="e.g. John Doe"
-                      className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-[#ff9d31] transition-colors"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="john@example.com"
-                      className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-[#ff9d31] transition-colors"
-                      required
-                    />
-                  </div>
-                </div>
 
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                    Subject
+                  <label className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
+                    Your Name
                   </label>
                   <input
                     type="text"
-                    name="subject"
-                    value={formData.subject}
+                    name="name"
+                    value={formData.name}
                     onChange={handleChange}
-                    placeholder="Project Inquiry / Frontend Development"
-                    className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-[#ff9d31] transition-colors"
+                    placeholder="Alex Morgan"
+                    required
+                    className="w-full px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-white/30 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                    Message *
+                  <label className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
+                    Your Email
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="alex@company.com"
+                    required
+                    className="w-full px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-white/30 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
+                    Project Details
                   </label>
                   <textarea
                     name="message"
-                    rows="4"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Tell me about your project requirements or how I can help..."
-                    className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-[#ff9d31] transition-colors resize-none"
+                    rows={3}
+                    placeholder="Tell me about your project, timeline, and goals..."
                     required
+                    className="w-full px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-white/30 transition-colors resize-none"
                   />
                 </div>
+
+                {status.error && (
+                  <div className="text-rose-400 text-xs font-mono bg-rose-500/10 border border-rose-500/20 p-3 rounded-xl">
+                    {status.error}
+                  </div>
+                )}
+
+                {status.submitted && (
+                  <div className="text-emerald-400 text-xs font-mono bg-emerald-500/10 border border-emerald-500/20 p-3 rounded-xl flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>Thank you! Your message has been sent successfully.</span>
+                  </div>
+                )}
 
                 <button
                   type="submit"
                   disabled={status.submitting}
-                  className="btn-skew-fill btn-skew-fill-white group w-full py-3 text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                  className="w-full mt-2 py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-sm tracking-wide transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border-none"
                 >
-                  <span>{status.submitting ? "Sending..." : "Submit Message"}</span>
-                  <Send className="w-4 h-4 text-black group-hover:text-white transition-colors" />
+                  <span>{status.submitting ? "Sending..." : "Send Message"}</span>
+                  <Send className="w-4 h-4" />
                 </button>
               </form>
-            )}
-
-          </motion.div>
-
-        </div>
-
-      </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

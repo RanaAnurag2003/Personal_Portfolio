@@ -1,139 +1,212 @@
-import React from "react";
-import { motion } from "motion/react";
-import { Globe, Layout, Server, Zap, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import React, { useState, useRef } from "react";
+import { ArrowUpRight, X } from "lucide-react";
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
 
-export default function ServicesSection() {
-  const SERVICES = [
-    {
-      icon: Globe,
-      title: "Custom Web Application Development",
-      description: "End-to-end engineering of modern web applications using React, Next.js, and Node.js. Built for speed, security, and effortless user interaction.",
-      deliverables: ["Single-Page Apps & Portals", "Headless E-Commerce Integration", "Modular State Management", "Clean Code Architecture"]
-    },
-    {
-      icon: Layout,
-      title: "UI/UX & Design Systems",
-      description: "Designing pixel-perfect responsive user interfaces, reusable component libraries, and engaging micro-animations that wows users on every device.",
-      deliverables: ["Tailwind CSS & Utility Systems", "Framer Motion & GSAP Animations", "Dark / Light Mode Support", "Mobile-First Accessibility"]
-    },
-    {
-      icon: Server,
-      title: "Backend Engineering & API Design",
-      description: "Architecting high-throughput RESTful APIs, WebSockets, and database structures powering resilient digital platforms and SaaS products.",
-      deliverables: ["Node.js / Express Microservices", "PostgreSQL & MongoDB Schemas", "OAuth2 & JWT Auth Systems", "Cloud Deployment Pipelines"]
-    },
-    {
-      icon: Zap,
-      title: "Performance & Code Auditing",
-      description: "Optimizing existing web applications for maximum lighthouse scores, sub-second load times, SEO visibility, and strict security compliance.",
-      deliverables: ["Lighthouse Score 90+ Audits", "Asset & Bundle Compression", "Core Web Vitals Remediation", "SEO Meta & Schema Setup"]
-    }
-  ];
+const SERVICES_DATA = [
+  {
+    id: "uiux",
+    title: "UIUX DESIGN",
+    description: "Designing clear and scalable interfaces for dashboards, mobile apps, and websites.",
+    image: "/services/uiux.jpg",
+  },
+  {
+    id: "webdev",
+    title: "WEB DESIGN & DEV",
+    description: "Building ultra-fast modern web experiences with kinetic interactions and clean code.",
+    image: "/services/webdev.jpg",
+  },
+  {
+    id: "branding",
+    title: "BRANDING",
+    description: "Crafting memorable visual identities, typography guidelines, and brand systems.",
+    image: "/services/branding.jpg",
+  },
+  {
+    id: "motion",
+    title: "MOTION & 3D",
+    description: "Elevating interfaces with immersive 3D canvas visuals and fluid micro-interactions.",
+    image: "/services/motion.jpg",
+  },
+];
+
+export default function ServicesSection({ onNavigate: _onNavigate }) {
+  const [activeId, setActiveId] = useState(null);
+  const sectionRef = useRef(null);
+
+  // Modern scroll parallax on background watermark text
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
+  const watermarkX = useTransform(smoothProgress, [0, 1], ["4%", "-4%"]);
 
   return (
-    <section id="services" className="relative bg-[#09090b] text-white py-20 sm:py-28 border-t border-white/10">
-      
-      {/* Background Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(242,122,69,0.08),transparent_50%)] pointer-events-none" />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      ref={sectionRef}
+      id="services"
+      className="relative w-full bg-white text-zinc-950 pt-20 sm:pt-28 pb-44 sm:pb-60 md:pb-72 px-6 sm:px-10 lg:px-14 overflow-visible rounded-t-[44px] sm:rounded-t-[60px] shadow-[0_-35px_90px_rgba(0,0,0,0.20)] border-t border-zinc-200/80 z-20"
+    >
+      <div className="max-w-[1450px] mx-auto relative overflow-visible">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-1.5 mb-4 shadow-sm"
+        {/* ── 1. Giant Background Watermark Text: SERVICE ── */}
+        <div className="w-full relative flex justify-start items-center pointer-events-none select-none overflow-hidden -ml-2 sm:-ml-4">
+          <motion.span
+            style={{ x: watermarkX }}
+            className="uppercase font-black tracking-tight leading-none text-[17vw] lg:text-[15vw] text-zinc-100/90 font-montserrat select-none whitespace-nowrap will-change-transform"
           >
-            <span className="text-xs font-semibold tracking-wider text-[#ff9d31] uppercase">
-              What I Offer
-            </span>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight"
-          >
-            Professional <span className="brand-gradient-text">Services</span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-4 text-sm sm:text-base text-zinc-400 font-normal leading-relaxed"
-          >
-            Delivering end-to-end digital solutions tailored to founders, agencies, and businesses aiming for high-impact web presence.
-          </motion.p>
+            SERVICE
+          </motion.span>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {SERVICES.map((srv, idx) => {
-            const Icon = srv.icon;
+        {/* ── 2. Foreground Section Title: /SERVICE ── */}
+        <div className="relative -mt-10 sm:-mt-14 md:-mt-20 lg:-mt-24 z-10 text-left mb-12 sm:mb-16">
+          <motion.h2
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#111111] uppercase tracking-tight font-montserrat"
+          >
+            /SERVICE
+          </motion.h2>
+        </div>
+
+        {/* ── 3. Interactive Services Rows with Floating Tilted Preview ── */}
+        <div
+          onMouseLeave={() => setActiveId(null)}
+          className="relative z-10 flex flex-col overflow-visible"
+        >
+          {SERVICES_DATA.map((srv, idx) => {
+            const isHovered = activeId === srv.id;
+
             return (
               <motion.div
-                key={srv.title}
-                initial={{ opacity: 0, y: 30 }}
+                key={srv.id}
+                layout
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.15 * idx, duration: 0.6 }}
-                className="group rounded-3xl bg-white/5 border border-white/10 p-8 backdrop-blur-xl hover:border-white/25 transition-all duration-300 flex flex-col justify-between shadow-xl hover:-translate-y-1"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  layout: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+                  opacity: { duration: 0.5, delay: idx * 0.08 },
+                }}
+                onMouseEnter={() => setActiveId(srv.id)}
+                onClick={() => setActiveId((prev) => (prev === srv.id ? null : srv.id))}
+                className="relative w-full cursor-pointer select-none py-7 sm:py-8 px-6 sm:px-10 my-1 sm:my-1.5 rounded-[20px] sm:rounded-[24px]"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#E5871F]/20 to-[#B8441A]/20 border border-[#ff9d31]/30 flex items-center justify-center text-[#ff9d31] group-hover:scale-110 transition-transform">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest">
-                      0{idx + 1}
-                    </span>
+                {/* ── Smooth Charcoal Background Card ── */}
+                <AnimatePresence>
+                  {isHovered && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute inset-0 bg-[#333333] rounded-[20px] sm:rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] -z-0 pointer-events-none will-change-transform"
+                    />
+                  )}
+                </AnimatePresence>
+
+                {/* ── Inactive Divider Line ── */}
+                <div
+                  className={`absolute -bottom-1 sm:-bottom-1.5 left-6 sm:left-10 right-6 sm:right-10 h-px bg-zinc-200/80 transition-opacity duration-200 pointer-events-none ${
+                    isHovered || activeId === SERVICES_DATA[idx + 1]?.id || idx === SERVICES_DATA.length - 1
+                      ? "opacity-0"
+                      : "opacity-100"
+                  }`}
+                />
+
+                {/* ── Row Content ── */}
+                <div className="relative z-10 flex items-center justify-between w-full">
+                  {/* Title & Description Container */}
+                  <div className="flex flex-col pr-6 sm:pr-8">
+                    <motion.h3
+                      animate={{
+                        color: isHovered ? "#ffffff" : "#111111",
+                      }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      className="uppercase font-bold tracking-tight text-2xl sm:text-4xl md:text-5xl font-montserrat select-none"
+                    >
+                      {srv.title}
+                    </motion.h3>
+
+                    {/* Smooth Accordion Description */}
+                    <AnimatePresence initial={false}>
+                      {isHovered && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{
+                            height: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+                            opacity: { duration: 0.25, ease: "linear" },
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <p className="text-zinc-300 text-xs sm:text-sm md:text-[15px] font-normal pt-2.5 leading-relaxed max-w-md sm:max-w-lg select-none">
+                            {srv.description}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-white tracking-tight group-hover:text-[#ff9d31] transition-colors">
-                    {srv.title}
-                  </h3>
+                  {/* Right Icon: Morphing Arrow ↗ / Close ✕ */}
+                  <div className="relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center shrink-0">
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        opacity: isHovered ? 0 : 1,
+                        rotate: isHovered ? 45 : 0,
+                        scale: isHovered ? 0.7 : 1,
+                      }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute text-[#111111] flex items-center justify-center pointer-events-none"
+                    >
+                      <ArrowUpRight className="w-6 h-6 sm:w-8 sm:h-8 stroke-[2]" />
+                    </motion.div>
 
-                  <p className="mt-3 text-sm text-zinc-300 leading-relaxed">
-                    {srv.description}
-                  </p>
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        opacity: isHovered ? 1 : 0,
+                        rotate: isHovered ? 0 : -45,
+                        scale: isHovered ? 1 : 0.7,
+                      }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute text-white flex items-center justify-center pointer-events-none"
+                    >
+                      <X className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2]" />
+                    </motion.div>
+                  </div>
+                </div>
 
-                  <div className="mt-6 pt-5 border-t border-white/10 space-y-2">
-                    <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider block mb-2">
-                      Key Deliverables:
-                    </span>
-                    {srv.deliverables.map((item, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-zinc-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#ff9d31] shrink-0" />
-                        <span>{item}</span>
+                {/* ── Floating Tilted Mockup Preview Card ── */}
+                <AnimatePresence>
+                  {isHovered && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.88, y: 18, rotate: 2 }}
+                      animate={{ opacity: 1, scale: 1, y: 0, rotate: 7 }}
+                      exit={{ opacity: 0, scale: 0.88, y: 12, rotate: 2 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 280,
+                        damping: 24,
+                        mass: 0.65,
+                      }}
+                      className="absolute right-14 sm:right-20 md:right-28 lg:right-32 -top-12 sm:-top-16 md:-top-20 z-40 pointer-events-none hidden sm:block will-change-transform"
+                    >
+                      <div className="w-56 sm:w-68 md:w-76 lg:w-84 aspect-[16/10] rounded-[18px] sm:rounded-[22px] overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.45)] border-4 sm:border-[6px] border-white bg-white">
+                        <img
+                          src={srv.image}
+                          alt={`${srv.title} Preview`}
+                          className="w-full h-full object-cover object-center select-none"
+                        />
                       </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-4">
-                  <a
-                    href="#contact"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const el = document.getElementById("contact");
-                      if (el) {
-                        if (window.__lenis) window.__lenis.scrollTo(el, { offset: -80 });
-                        else el.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }}
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#ff9d31] hover:text-white transition-colors"
-                  >
-                    <span>Inquire About This Service</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
-                </div>
-
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.div>
             );
           })}

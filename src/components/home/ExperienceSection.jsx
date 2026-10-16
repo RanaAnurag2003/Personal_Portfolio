@@ -1,151 +1,164 @@
-import React from "react";
-import { motion } from "motion/react";
-import { Briefcase, Calendar, CheckCircle2, Building2, ChevronRight } from "lucide-react";
+import React, { useState, useRef } from "react";
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
+
+const EXPERIENCES_DATA = [
+  {
+    id: "kumpin",
+    company: "Kumpin Studio",
+    role: "UI/UX & Product Designer",
+    date: "Nov 2025 - Now",
+    image: "/experience/kumpin.jpg",
+  },
+  {
+    id: "mikan",
+    company: "Mikan Team",
+    role: "Creative Director",
+    date: "Aug 2025 - Now",
+    image: "/experience/mikan.jpg",
+  },
+  {
+    id: "microsoft",
+    company: "Microsoft",
+    role: "Interaction Designer",
+    date: "Jan 2022 - Aug 2025",
+    image: "/experience/microsoft.jpg",
+  },
+  {
+    id: "facebook",
+    company: "Facebook",
+    role: "Visual Designer",
+    date: "Mar 2019 - Dec 2021",
+    image: "/experience/facebook.jpg",
+  },
+  {
+    id: "apple",
+    company: "Apple",
+    role: "Experience Designer",
+    date: "Feb 2017 - Feb 2019",
+    image: "/experience/apple.jpg",
+  },
+];
 
 export default function ExperienceSection() {
-  const EXPERIENCES = [
-    {
-      role: "Senior Full-Stack Developer & Tech Lead",
-      company: "Digital Solutions & Tech Enterprise",
-      period: "2023 - Present",
-      location: "India / Remote",
-      highlights: [
-        "Architected scalable web applications, microservices, and interactive client dashboards using React, Next.js, and Node.js.",
-        "Improved page speed index by 45% through aggressive asset compression, SSR/SSG caching, and code splitting.",
-        "Mentored junior engineers and instituted clean code standards, automated testing, and CI/CD deployment pipelines."
-      ],
-      skills: ["React", "Next.js", "Node.js", "TypeScript", "Tailwind CSS", "REST APIs", "AWS"]
-    },
-    {
-      role: "Full-Stack Software Engineer",
-      company: "Innovation Systems Studio",
-      period: "2021 - 2023",
-      location: "Full-Time",
-      highlights: [
-        "Engineered custom e-commerce stores, AI workflow portals, and real-time operational analytics interfaces.",
-        "Integrated secure payment gateways (Stripe, Razorpay), OAuth 2.0 authentication, and WebSocket streams.",
-        "Collaborated with product designers to establish modular design systems used across 10+ client products."
-      ],
-      skills: ["React.js", "Express.js", "MongoDB", "PostgreSQL", "Tailwind CSS", "Framer Motion"]
-    },
-    {
-      role: "Frontend Developer & UI Specialist",
-      company: "Web Experience Agency",
-      period: "2019 - 2021",
-      location: "Full-Time",
-      highlights: [
-        "Created pixel-perfect responsive user interfaces from high-fidelity Figma mockups.",
-        "Optimized web animations (GSAP, CSS3) to achieve smooth 60fps performance across desktop and mobile devices.",
-        "Ensured strict WCAG accessibility guidelines and full cross-browser compatibility."
-      ],
-      skills: ["JavaScript", "HTML5", "CSS3/Sass", "React", "Redux", "Git/GitHub"]
-    }
-  ];
+  const [activeId, setActiveId] = useState(null);
+  const sectionRef = useRef(null);
+
+  // Smooth scroll parallax for the background watermark text
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
+  const watermarkX = useTransform(smoothProgress, [0, 1], ["4%", "-4%"]);
 
   return (
-    <section id="experience" className="relative bg-[#09090b] text-white py-20 sm:py-28 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      ref={sectionRef}
+      id="experience"
+      className="relative w-full bg-[#18181a] text-white pt-20 sm:pt-28 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-14 overflow-visible rounded-t-[44px] sm:rounded-t-[60px] shadow-none border-t border-white/10 z-30"
+    >
+      <div className="max-w-[1450px] mx-auto relative overflow-visible">
         
-        {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-1.5 mb-4 shadow-sm"
+        {/* ── 1. Giant Background Watermark Text: EXPERIENCE ── */}
+        <div className="w-full relative flex justify-start items-center pointer-events-none select-none overflow-hidden -ml-2 sm:-ml-4">
+          <motion.span
+            style={{ x: watermarkX }}
+            className="uppercase font-black tracking-tight leading-none text-[16vw] lg:text-[14vw] text-white/[0.03] font-montserrat select-none whitespace-nowrap will-change-transform"
           >
-            <span className="text-xs font-semibold tracking-wider text-[#ff9d31] uppercase">
-              Career Timeline
-            </span>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight"
-          >
-            Professional <span className="brand-gradient-text">Experience</span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-4 text-sm sm:text-base text-zinc-400 font-normal leading-relaxed"
-          >
-            A history of building impactful web solutions, leading engineering teams, and shipping production code.
-          </motion.p>
+            EXPERIENCE
+          </motion.span>
         </div>
 
-        {/* Timeline Stack */}
-        <div className="max-w-4xl mx-auto space-y-8 relative before:absolute before:inset-0 before:left-4 sm:before:left-1/2 before:-translate-x-px before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/15 before:to-transparent">
-          {EXPERIENCES.map((exp, idx) => (
-            <motion.div
-              key={exp.role}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.15 * idx, duration: 0.6 }}
-              className="relative flex flex-col sm:flex-row items-start group"
-            >
-              
-              {/* Timeline Center Dot */}
-              <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 top-6 h-5 w-5 rounded-full bg-[#09090b] border-2 border-[#ff9d31] z-20 group-hover:scale-125 group-hover:bg-[#ff9d31] transition-all shadow-lg" />
+        {/* ── 2. Foreground Section Header: /EXPERIENCE + Years Tag ── */}
+        <div className="relative -mt-10 sm:-mt-14 md:-mt-20 lg:-mt-24 z-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 mb-12 sm:mb-16">
+          <motion.h2
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white uppercase tracking-tight font-montserrat"
+          >
+            /EXPERIENCE
+          </motion.h2>
 
-              {/* Card Container */}
-              <div className="w-full pl-12 sm:pl-0 sm:pr-8 sm:w-1/2 sm:text-right group-even:sm:pl-8 group-even:sm:pr-0 group-even:sm:text-left group-even:sm:ml-auto">
-                <div className="rounded-3xl bg-white/5 border border-white/10 p-6 sm:p-7 backdrop-blur-xl hover:border-white/20 transition-all shadow-xl hover:shadow-2xl">
-                  
-                  {/* Period Badge & Company */}
-                  <div className="flex flex-wrap items-center gap-2 mb-3 justify-start sm:justify-start group-even:sm:justify-start">
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-[#ff9d31]/20 text-[#ff9d31] border border-[#ff9d31]/30">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {exp.period}
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="text-zinc-400 font-medium text-sm sm:text-base md:text-lg select-none"
+          >
+            9+ years of experience
+          </motion.span>
+        </div>
+
+        {/* ── 3. Interactive Experience Timeline Rows ── */}
+        <div
+          onMouseLeave={() => setActiveId(null)}
+          className="relative z-10 flex flex-col border-t border-white/10 overflow-visible"
+        >
+          {EXPERIENCES_DATA.map((item, idx) => {
+            const isHovered = activeId === item.id;
+
+            return (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                onMouseEnter={() => setActiveId(item.id)}
+                onClick={() => setActiveId((prev) => (prev === item.id ? null : item.id))}
+                className="relative w-full cursor-pointer select-none py-7 sm:py-9 px-2 sm:px-4 border-b border-white/10 group transition-colors duration-200"
+              >
+                {/* Row Content */}
+                <div className="relative z-10 flex items-center justify-between w-full">
+                  {/* Left: Company & Role */}
+                  <div className="flex flex-col pr-6 sm:pr-8">
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-white transition-colors duration-200">
+                      {item.company}
+                    </h3>
+                    <p className="text-zinc-400 text-sm sm:text-base md:text-lg font-normal mt-1 sm:mt-1.5 transition-colors duration-200 group-hover:text-zinc-300">
+                      {item.role}
+                    </p>
+                  </div>
+
+                  {/* Right: Date */}
+                  <div className="shrink-0">
+                    <span className="text-zinc-400 text-sm sm:text-base md:text-lg font-normal tracking-wide whitespace-nowrap transition-colors duration-200 group-hover:text-zinc-200">
+                      {item.date}
                     </span>
-                    <span className="text-xs font-medium text-zinc-400">
-                      {exp.location}
-                    </span>
                   </div>
-
-                  <h3 className="text-xl font-bold text-white tracking-tight">
-                    {exp.role}
-                  </h3>
-
-                  <div className="flex items-center gap-1.5 text-zinc-300 text-sm font-semibold mt-1">
-                    <Building2 className="w-4 h-4 text-[#ff9d31]" />
-                    <span>{exp.company}</span>
-                  </div>
-
-                  {/* Highlights List */}
-                  <ul className="mt-4 space-y-2 text-xs sm:text-sm text-zinc-300 text-left">
-                    {exp.highlights.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#ff9d31] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Tech Badges */}
-                  <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
-                    {exp.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="text-[11px] font-medium text-zinc-300 bg-white/10 px-2.5 py-0.5 rounded-md border border-white/10"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-
                 </div>
-              </div>
 
-            </motion.div>
-          ))}
+                {/* ── Floating Tilted Mockup Preview Card ── */}
+                <AnimatePresence>
+                  {isHovered && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.88, y: 18, rotate: 2 }}
+                      animate={{ opacity: 1, scale: 1, y: 0, rotate: 7 }}
+                      exit={{ opacity: 0, scale: 0.88, y: 12, rotate: 2 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 280,
+                        damping: 24,
+                        mass: 0.65,
+                      }}
+                      className="absolute right-12 sm:right-24 md:right-36 lg:right-48 -top-12 sm:-top-16 md:-top-20 z-40 pointer-events-none hidden sm:block will-change-transform"
+                    >
+                      <div className="w-56 sm:w-68 md:w-76 lg:w-88 aspect-[16/10] rounded-[18px] sm:rounded-[22px] overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.65)] border-4 sm:border-[6px] border-white bg-[#111111]">
+                        <img
+                          src={item.image}
+                          alt={`${item.company} Work Preview`}
+                          className="w-full h-full object-cover object-center select-none"
+                        />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
 
       </div>
