@@ -6,6 +6,7 @@ import { initTextReveals, destroyTextReveals } from "./textReveal";
 import { initHeroMotion, destroyHeroMotion } from "./heroMotion";
 import { initCardReveals, destroyCardReveals } from "./cardReveals";
 import { initPinnedStory, destroyPinnedStory } from "./pinnedStory";
+import { initClientsMotion, destroyClientsMotion } from "./clientsMotion";
 import { initMarquees, destroyMarquees } from "./marqueeMotion";
 import { initStatsCounters, destroyStatsCounters } from "./statsCounter";
 import { initAwardsMotion, destroyAwardsMotion } from "./awardsMotion";
@@ -60,11 +61,13 @@ export function initMotion() {
       if (isDesktop && !shouldReduce) {
         // Desktop exclusive full agency motion layers
         initPinnedStory(false);
+        initClientsMotion(false);
         initTestimonialsSlider(false);
         initRevealFooter(false);
       } else {
         // Mobile / Reduced motion fallback
         initPinnedStory(true);
+        initClientsMotion(true);
         initTestimonialsSlider(true);
         initRevealFooter(true);
       }
@@ -118,6 +121,7 @@ export function destroyMotion() {
   destroyHeroMotion();
   destroyCardReveals();
   destroyPinnedStory();
+  destroyClientsMotion();
   destroyMarquees();
   destroyStatsCounters();
   destroyAwardsMotion();

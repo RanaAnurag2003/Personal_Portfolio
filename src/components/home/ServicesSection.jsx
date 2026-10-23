@@ -28,22 +28,40 @@ const SERVICES_DATA = [
     image: "/services/webdev.jpg",
   },
   {
-    id: "branding",
+    id: "backend",
     num: "03",
-    title: "BRAND IDENTITY & SYSTEM",
-    role: "Visual Identity & Design Tokens",
-    badge: "BRAND ARCHITECTURE",
-    desc: "Crafting distinct visual identities, mathematical typography hierarchies, and cohesive design tokens that elevate brand equity.",
+    title: "BACKEND & CLOUD ARCHITECTURE",
+    role: "Distributed Services & High-Concurrency APIs",
+    badge: "NODE.JS & REST/GRAPHQL",
+    desc: "Architecting resilient serverless endpoints, streaming event pipelines, and secure microservices with zero downtime tolerance.",
     image: "/services/branding.jpg",
   },
   {
-    id: "motion",
+    id: "database",
     num: "04",
-    title: "MOTION DESIGN & 3D",
-    role: "WebGL Shaders & Kinetic Momentum",
-    badge: "3D & VISCERAL UX",
-    desc: "Infusing web applications with living 3D canvas visuals, custom shaders, and visceral kinetic momentum that keeps users captivated.",
+    title: "DATABASES & DEVOPS INFRASTRUCTURE",
+    role: "Database Modeling & CI/CD Pipelines",
+    badge: "POSTGRESQL & DOCKER/AWS",
+    desc: "Structuring relational databases, Redis caching layers, Docker containerization, and automated cloud deployment workflows.",
     image: "/services/motion.jpg",
+  },
+  {
+    id: "motion",
+    num: "05",
+    title: "3D WEBGL & CREATIVE COMPUTING",
+    role: "Custom Shaders & Real-time Canvas",
+    badge: "THREE.JS & SHADERS",
+    desc: "Infusing web applications with living 3D canvas visuals, procedural noise deformation, and visceral kinetic momentum.",
+    image: "/services/motion.jpg",
+  },
+  {
+    id: "tokens",
+    num: "06",
+    title: "PERFORMANCE & DESIGN SYSTEMS",
+    role: "Mathematical Tokens & Web Vitals",
+    badge: "TAILWIND & 100/100 AUDIT",
+    desc: "Engineering atomic design tokens, sub-second First Contentful Paint, tree-shaken bundles, and fully accessible WCAG AA interfaces.",
+    image: "/services/branding.jpg",
   },
 ];
 
@@ -76,7 +94,7 @@ export default function ServicesSection({ onNavigate }) {
             <div className="mt-4">
               <BuzzworthyTextReveal as="div">
                 <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight font-montserrat">
-                  SERVICES<span className="text-zinc-400 font-mono text-2xl sm:text-4xl ml-3">[04]</span>
+                  SERVICES<span className="text-zinc-400 font-mono text-2xl sm:text-4xl ml-3">[06]</span>
                 </h2>
               </BuzzworthyTextReveal>
             </div>

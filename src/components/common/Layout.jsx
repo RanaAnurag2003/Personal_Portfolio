@@ -46,7 +46,7 @@ export default function Layout() {
   }, [location.pathname]);
 
   return (
-    <div className="relative min-h-screen bg-[#09090b] text-white selection:bg-white selection:text-black overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#09090b] text-white selection:bg-white selection:text-black overflow-x-clip">
       {/* Buzzworthy Custom Follower Cursor */}
       <BuzzworthyCursor />
 

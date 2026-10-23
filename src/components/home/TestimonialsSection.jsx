@@ -1,148 +1,140 @@
-import React from "react";
-import {
-  BuzzworthySectionTag,
-  BuzzworthyLineAnim,
-  BuzzworthyTextReveal,
-} from "../common/BuzzworthyElements";
+import React, { useRef, useState } from "react";
+import { motion } from "motion/react";
+import { BuzzworthySectionTag } from "../common/BuzzworthyElements";
 
 const TESTIMONIALS = [
   {
-    num: "01",
+    id: 1,
     name: "LEWIS HERRIN",
     role: "CEO / SSI",
-    quote: "They are friendly, engaging and extraordinary at what they do. Outstanding ideas and a profound interpretation of our strategic vision.",
-    stat: "+340% User Growth",
+    quote: "They are friendly, engaging and excellent at what they do. Great ideas and a great interpretation of our strategic needs.",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80",
   },
   {
-    num: "02",
+    id: 2,
     name: "JULIANNE HOUGH",
     role: "FOUNDER / KINRGY",
-    quote: "Among the plethora of design partners we evaluated, they stood out decisively. The work not only exceeded our expectations, but breathed life into our vision with unprecedented finesse.",
-    stat: "10x Influx Requests",
+    quote: "Among the plethora of agencies we spoke with, Probey stood out significantly. Their work not only exceeded our expectations, but what truly set them apart was the sheer talent. They breathed life into our vision with finesse and expertise.",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80",
   },
   {
-    num: "03",
+    id: 3,
     name: "RICHARD VEVERS",
     role: "CEO / OCEAN AGENCY",
-    quote: "Our platform unveiled to worldwide acclaim, and qualified inbound requests soared to 10x compared to our previous site. They catapulted us beyond expectations, creating a masterpiece.",
-    stat: "+1000% YOY Traffic",
+    quote: "Our site was unveiled in September, and the influx of requests has soared to 10x compared to our previous website. Probey met our stringent deadlines, but also catapulted us beyond our expectations, designing an absolute masterpiece.",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80",
   },
   {
-    num: "04",
+    id: 4,
     name: "ROB D’AMBROSIO",
     role: "FOUNDER / HELIAS",
-    quote: "Our website received international recognition and garnered traffic growth exceeding +1000% YOY. Extremely impressed by their relentless drive to turn ambitious ideas into reality.",
-    stat: "Awwwards Featured",
+    quote: "Our website has received numerous design awards and garnered us traffic growth +1000% YOY. I was also very impressed by and appreciative of how the team made anything we asked possible.",
+    avatar: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=120&auto=format&fit=crop&q=80",
   },
   {
-    num: "05",
+    id: 5,
     name: "DAVID MARCY",
     role: "COO / AWESTRUCK",
-    quote: "Their design sensibilities and technical execution are uncanny. They crafted a top-tier, custom work of digital art that has converted at triple our historical rate.",
-    stat: "+37% Conversion",
+    quote: "Their design skills were uncanny. They produced a top-tier, custom work of art that continues to convert beyond benchmark forecasts.",
+    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=120&auto=format&fit=crop&q=80",
+  },
+  {
+    id: 6,
+    name: "TYLER BARNET",
+    role: "FOUNDER / GRAPESEED MEDIA",
+    quote: "Beyond technical skill, they operated like an intrinsic partner. The attention to motion typography and micro-interactions was world class.",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&auto=format&fit=crop&q=80",
   },
 ];
 
+/**
+ * Buzzworthy Studio Exact Re-creation: #testimonials (We Keep Our Promise)
+ * Horizontal draggable carousel with client quotes, avatar thumbnails,
+ * drag progress track, and cursor interactions.
+ */
 export default function TestimonialsSection() {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const sliderRef = useRef(null);
+
+  const handleScroll = (e) => {
+    const el = e.currentTarget;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll > 0) {
+      setScrollProgress((el.scrollLeft / maxScroll) * 100);
+    }
+  };
+
   return (
-    <div
-      data-pinned-testimonials
-      className="relative w-full h-screen min-h-[620px] bg-[#09090b] text-white select-none border-t border-zinc-800 flex flex-col justify-between pt-6 sm:pt-10 pb-5 sm:pb-7 px-6 sm:px-12 lg:px-16 overflow-hidden"
+    <section
+      id="testimonials"
+      className="relative w-full bg-[#09090b] text-white pt-24 sm:pt-36 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-16 overflow-hidden select-none border-t border-white/10"
     >
-      {/* ── 1. Top Header & Section Tag ── */}
-      <div className="max-w-[1450px] w-full mx-auto relative z-10 shrink-0">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <BuzzworthySectionTag label="TESTIMONIALS & PARTNERSHIPS" />
-            <span className="text-white/40 text-xs font-mono hidden sm:inline">/</span>
-            <span className="text-white/80 text-xs font-mono uppercase tracking-widest hidden sm:inline font-bold">
-              BUZZWORTHY PROMISE
-            </span>
+      <div className="max-w-[1440px] mx-auto">
+        
+        {/* ── Header: Left Section Tag + Right Giant Headline ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start mb-16 sm:mb-20">
+          <div className="lg:col-span-5">
+            <BuzzworthySectionTag label="Testimonials" />
           </div>
-
-          <div className="flex items-center gap-3 text-xs font-mono text-white/90 font-bold">
-            <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span>[ 05 VERIFIED CLIENT STORIES ]</span>
+          <div className="lg:col-span-7">
+            <h3 className="font-buzzworthy text-5xl sm:text-7xl md:text-8xl lg:text-[6.5vw] uppercase tracking-tight text-white leading-none">
+              We keep our promise
+              <span className="w-3 h-3 rounded-full bg-white inline-block ml-3 mb-1" />
+            </h3>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <BuzzworthyTextReveal as="div">
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white uppercase tracking-tight font-montserrat leading-none">
-              WE KEEP OUR PROMISE
-            </h2>
-          </BuzzworthyTextReveal>
-        </div>
-
-        <BuzzworthyLineAnim className="py-3 sm:py-4" />
-      </div>
-
-      {/* ── 2. Massive Background Translucent Watermark ── */}
-      <div className="absolute inset-0 flex items-center justify-start pointer-events-none select-none overflow-hidden pl-4 sm:pl-8 md:pl-12 z-0">
-        <span
-          data-testimonials-marquee
-          className="uppercase font-black tracking-tight leading-[1.08] text-[16vw] lg:text-[13.5vw] text-[#222226] font-montserrat whitespace-nowrap will-change-transform"
-        >
-          TESTIMONIALS REVIEWS
-        </span>
-      </div>
-
-      {/* ── 3. Center: Horizontal Sliding Cards Rail (Pinned and controlled by GSAP) ── */}
-      <div className="relative z-10 w-full overflow-hidden my-auto py-2">
+        {/* ── Draggable Horizontal Carousel ── */}
         <div
-          data-testimonials-rail
-          className="flex items-stretch gap-6 sm:gap-8 lg:gap-10 will-change-transform cursor-grab active:cursor-grabbing pl-2 sm:pl-4"
+          ref={sliderRef}
+          onScroll={handleScroll}
+          className="flex items-stretch gap-6 sm:gap-8 overflow-x-auto pb-6 cursor-grab active:cursor-grabbing no-scrollbar scroll-smooth"
+          style={{ scrollbarWidth: "none" }}
           data-cursor="drag"
         >
-          {TESTIMONIALS.map((t, idx) => (
+          {TESTIMONIALS.map((t) => (
             <article
-              key={idx}
-              data-testimonial-slide
-              className="shrink-0 w-[85vw] sm:w-[480px] lg:w-[520px] rounded-[28px] sm:rounded-[34px] p-6 sm:p-9 lg:p-10 bg-[#16161a] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col justify-between relative overflow-hidden group hover:border-white/25 hover:shadow-[0_25px_60px_rgba(0,0,0,0.8)] transition-all duration-300"
+              key={t.id}
+              className="shrink-0 w-[85vw] sm:w-[480px] md:w-[540px] rounded-[18px] sm:rounded-[22px] p-7 sm:p-9 lg:p-10 bg-[#141418] border border-white/10 flex flex-col justify-between hover:border-white/25 transition-all shadow-xl"
             >
-              {/* Card Top: Client Identity & Impact Metric */}
-              <div className="flex items-center justify-between pb-5 sm:pb-6 border-b border-white/10 relative z-10">
-                <div>
-                  <h4 data-testimonial-author className="text-base sm:text-lg font-bold font-mono tracking-wider text-white uppercase">
-                    {t.name}
-                  </h4>
-                  <p className="text-xs font-mono text-zinc-400 uppercase tracking-widest mt-0.5 font-bold">
-                    {t.role}
+              <div>
+                <div className="mb-6 flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full border border-white inline-block" />
+                  <span className="w-2 h-2 rounded-full bg-white inline-block" />
+                  <span className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-white">
+                    {t.name}, {t.role}
+                  </span>
+                </div>
+
+                <div className="flex gap-5 items-start">
+                  <img
+                    src={t.avatar}
+                    alt={t.name}
+                    className="w-12 h-12 rounded-full object-cover shrink-0 grayscale contrast-125 border border-white/20"
+                  />
+                  <p className="text-zinc-300 text-sm sm:text-base leading-relaxed font-normal">
+                    "{t.quote}"
                   </p>
                 </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white text-xs font-mono tracking-wider font-bold shadow-sm">
-                    {t.stat}
-                  </span>
-                  <span className="text-xs font-mono text-zinc-400 font-bold tracking-wider">
-                    {t.num} / 05
-                  </span>
-                </div>
               </div>
 
-              {/* Card Center: Quote Body */}
-              <div className="py-6 sm:py-8 relative z-10">
-                <p data-testimonial-quote className="text-zinc-200 text-base sm:text-lg lg:text-xl leading-relaxed font-normal italic font-sans">
-                  "{t.quote}"
-                </p>
-              </div>
-
-              {/* Card Bottom: Five Star Feedback Signature */}
-              <div className="pt-5 sm:pt-6 border-t border-white/10 flex items-center justify-between relative z-10">
-                <span className="text-xs font-mono text-zinc-400 font-bold uppercase tracking-wider">
-                  VERIFIED PARTNER FEEDBACK
-                </span>
-                <div className="flex items-center gap-1 text-white text-base">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i}>★</span>
-                  ))}
-                </div>
+              <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-zinc-500 uppercase tracking-widest">
+                <span>Verified Endorsement</span>
+                <span>[0{t.id} / 0{TESTIMONIALS.length}]</span>
               </div>
             </article>
           ))}
         </div>
+
+        {/* ── Bottom Drag Progress Bar ── */}
+        <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden mt-8 sm:mt-12">
+          <div
+            style={{ width: `${Math.max(16, scrollProgress)}%` }}
+            className="h-full bg-white transition-all duration-150"
+          />
+        </div>
+
       </div>
-    </div>
+    </section>
   );
 }

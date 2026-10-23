@@ -102,8 +102,9 @@ export default function HeroSection({ onNavigate }) {
 
   return (
     <section 
+      id="hero"
       ref={sectionRef} 
-      className="relative w-full h-full min-h-[calc(100vh-85px)] bg-white text-zinc-950 overflow-hidden select-none flex flex-col justify-between pt-1 sm:pt-2"
+      className="relative w-full h-full min-h-[calc(100vh-8px)] sm:min-h-[calc(100vh-12px)] md:min-h-[calc(100vh-16px)] lg:min-h-[calc(100vh-20px)] bg-[#09090b] text-white overflow-hidden select-none flex flex-col justify-between pt-3 sm:pt-4 md:pt-5"
     >
       
       {/* ── 1. Background Typography: PRINCE (Top), KUMAR (Left), PATEL (Right) with Scroll Parallax ── */}
@@ -111,7 +112,7 @@ export default function HeroSection({ onNavigate }) {
       {/* Top: PRINCE - Positioned above the person's head */}
       <motion.div 
         style={{ y: bgTextY }}
-        className="w-full relative z-0 flex justify-center items-center pointer-events-none px-4 pt-0 -translate-y-2 sm:-translate-y-3 md:-translate-y-4 lg:-translate-y-5 translate-x-1.5 sm:translate-x-2"
+        className="w-full relative z-0 flex justify-center items-center pointer-events-none px-4 pt-1 sm:pt-2 md:pt-2.5 translate-y-[1px] sm:translate-y-[0px] md:translate-y-[-2px] translate-x-1.5 sm:translate-x-2"
       >
         <motion.h1 
           initial={{ opacity: 0, y: -100 }}
@@ -121,7 +122,7 @@ export default function HeroSection({ onNavigate }) {
         >
           <span
             style={{
-              WebkitTextStroke: "2.5px #111111",
+              WebkitTextStroke: "2.5px rgba(255, 255, 255, 0.9)",
               color: "transparent",
             }}
             className="transition-all inline-block"
@@ -134,15 +135,15 @@ export default function HeroSection({ onNavigate }) {
       {/* Middle Flanks: KUMAR on the left & PATEL on the right */}
       <motion.div 
         style={{ y: bgTextY }}
-        className="absolute top-[40%] sm:top-[38%] md:top-[36%] lg:top-[35%] inset-x-0 z-0 flex justify-between items-center pointer-events-none px-4 sm:px-8 md:px-12 lg:px-16 select-none"
+        className="absolute top-[41%] sm:top-[39%] md:top-[37%] lg:top-[37%] inset-x-0 z-0 flex justify-between items-center pointer-events-none px-4 sm:px-8 md:px-12 lg:px-16 select-none"
       >
-        {/* KUMAR: Left side with crisp outline */}
+        {/* KUMAR: Left side with crisp white outline */}
         <motion.span
           initial={{ opacity: 0, x: -180 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.85, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
           style={{
-            WebkitTextStroke: "2px #111111",
+            WebkitTextStroke: "2px rgba(255, 255, 255, 0.9)",
             color: "transparent",
           }}
           className="uppercase font-black tracking-tight leading-none text-[46px] sm:text-[58px] md:text-[70px] lg:text-[calc(8.5vw+10px)] xl:text-[calc(8vw+10px)] font-montserrat transition-all inline-block will-change-transform"
@@ -150,12 +151,12 @@ export default function HeroSection({ onNavigate }) {
           KUMAR
         </motion.span>
 
-        {/* PATEL: Right side with solid black fill */}
+        {/* PATEL: Right side with solid white fill */}
         <motion.span
           initial={{ opacity: 0, x: 180 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.85, delay: 1.0, ease: [0.16, 1, 0.3, 1] }}
-          className="uppercase font-black tracking-tight leading-none text-[46px] sm:text-[58px] md:text-[70px] lg:text-[calc(8.5vw+10px)] xl:text-[calc(8vw+10px)] font-montserrat text-[#111111] transition-all inline-block will-change-transform"
+          className="uppercase font-black tracking-tight leading-none text-[46px] sm:text-[58px] md:text-[70px] lg:text-[calc(8.5vw+10px)] xl:text-[calc(8vw+10px)] font-montserrat text-white transition-all inline-block will-change-transform"
         >
           PATEL
         </motion.span>
@@ -163,7 +164,7 @@ export default function HeroSection({ onNavigate }) {
 
       {/* ── 2. Center Person Photo (Cinematic Scroll & Interactive 3D Motion) ── */}
       <div 
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 flex justify-center items-end pointer-events-none w-full max-w-4xl"
+        className="absolute -bottom-1 sm:-bottom-1.5 md:-bottom-2 lg:-bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex justify-center items-end pointer-events-none w-full max-w-4xl"
         style={{ perspective: 1200 }}
       >
         {/* Scroll Motion Container (Scroll Parallax + Forward Tilt like Cyberfiction) */}
@@ -186,17 +187,18 @@ export default function HeroSection({ onNavigate }) {
             }}
             className="flex justify-center items-end will-change-transform"
           >
-            {/* Ambient Idle Breathing / Floating Layer */}
+            {/* Ambient Idle Breathing / Floating Layer - Pinned to bottom, subtle scaling */}
             <motion.div
               animate={{
-                y: [0, -6, 0],
-                rotateZ: [0, 0.35, -0.35, 0],
+                scale: [1, 1.008, 1],
+                rotateZ: [0, 0.25, -0.25, 0],
               }}
               transition={{
                 repeat: Infinity,
                 duration: 5,
                 ease: "easeInOut",
               }}
+              style={{ transformOrigin: "center bottom" }}
               className="flex justify-center items-end"
             >
               {/* Entrance Animation on Load & Interactive Color Spotlight Wrapper */}
@@ -214,7 +216,7 @@ export default function HeroSection({ onNavigate }) {
                 <img
                   src="/Friendly Bearded Professional with Headphones.png"
                   alt="Prince Kumar Patel"
-                  className="h-[400px] sm:h-[480px] md:h-[550px] lg:h-[620px] xl:h-[680px] max-h-[76vh] w-auto object-contain object-bottom grayscale contrast-105 drop-shadow-2xl select-none pointer-events-auto pb-1"
+                  className="h-[400px] sm:h-[480px] md:h-[540px] lg:h-[600px] xl:h-[660px] max-h-[76vh] w-auto object-contain object-bottom grayscale contrast-105 drop-shadow-2xl select-none pointer-events-auto"
                 />
 
                 {/* 2. Full Color Spotlight Overlay (Reveals color strictly at mouse cursor) */}
@@ -234,7 +236,7 @@ export default function HeroSection({ onNavigate }) {
                   <img
                     src="/Friendly Bearded Professional with Headphones.png"
                     alt="Prince Kumar Patel (Color)"
-                    className="h-[400px] sm:h-[480px] md:h-[550px] lg:h-[620px] xl:h-[680px] max-h-[76vh] w-auto object-contain object-bottom contrast-105 drop-shadow-2xl select-none pointer-events-none pb-1"
+                    className="h-[400px] sm:h-[480px] md:h-[540px] lg:h-[600px] xl:h-[660px] max-h-[76vh] w-auto object-contain object-bottom contrast-105 drop-shadow-2xl select-none pointer-events-none"
                   />
                 </div>
               </motion.div>
@@ -244,7 +246,7 @@ export default function HeroSection({ onNavigate }) {
       </div>
 
       {/* ── 3. Bottom Row: Left Info Column & Right Social Pills ── */}
-      <div className="relative z-20 w-full max-w-[1550px] mx-auto px-6 sm:px-10 lg:px-14 pb-8 sm:pb-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-8 mt-auto pointer-events-none">
+      <div className="relative z-20 w-full max-w-[1550px] mx-auto px-6 sm:px-10 lg:px-14 pb-3 sm:pb-4 md:pb-5 lg:pb-6 flex flex-col md:flex-row items-start md:items-end justify-between gap-8 mt-auto pointer-events-none">
         
         {/* Left Side: Role, Description & CTA */}
         <motion.div
@@ -253,16 +255,16 @@ export default function HeroSection({ onNavigate }) {
           transition={{ duration: 0.7, delay: 1.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-xs sm:max-w-sm pointer-events-auto"
         >
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111111] tracking-tight font-montserrat leading-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-montserrat leading-tight">
             UI/UX Designer
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-zinc-600 font-normal leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">
             Designing digital products that are clear, usable, and conversion focused.
           </p>
 
           <button
             onClick={() => scrollTo("contact")}
-            className="mt-6 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-medium flex items-center gap-2 shadow-[0_4px_16px_rgba(0,0,0,0.15)] transition-all active:scale-95 group cursor-pointer border-none"
+            className="mt-6 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-zinc-200 text-black text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-[0_4px_20px_rgba(255,255,255,0.15)] transition-all active:scale-95 group cursor-pointer border-none"
           >
             <span>Let's collaborate</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -281,9 +283,9 @@ export default function HeroSection({ onNavigate }) {
             href="https://dribbble.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-400 text-zinc-800 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-sm transition-all hover:bg-zinc-50"
+            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-white/40 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.5)] transition-all hover:bg-white/[0.08] backdrop-blur-sm group"
           >
-            <DribbbleIcon className="w-4 h-4 text-zinc-800" />
+            <DribbbleIcon className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />
             <span>Dribbble</span>
           </a>
 
@@ -292,9 +294,9 @@ export default function HeroSection({ onNavigate }) {
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-400 text-zinc-800 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-sm transition-all hover:bg-zinc-50"
+            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-white/40 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.5)] transition-all hover:bg-white/[0.08] backdrop-blur-sm group"
           >
-            <InstagramIcon className="w-4 h-4 text-zinc-800" />
+            <InstagramIcon className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />
             <span>Intagram</span>
           </a>
 
@@ -303,9 +305,9 @@ export default function HeroSection({ onNavigate }) {
             href="https://linkedin.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-400 text-zinc-800 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-sm transition-all hover:bg-zinc-50"
+            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-white/40 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.5)] transition-all hover:bg-white/[0.08] backdrop-blur-sm group"
           >
-            <LinkedinIcon className="w-4 h-4 text-zinc-800" />
+            <LinkedinIcon className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />
             <span>LinkedIn</span>
           </a>
 
@@ -314,9 +316,9 @@ export default function HeroSection({ onNavigate }) {
             href="https://behance.net"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-zinc-200/90 bg-white hover:border-zinc-400 text-zinc-800 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-sm transition-all hover:bg-zinc-50"
+            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-white/40 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.5)] transition-all hover:bg-white/[0.08] backdrop-blur-sm group"
           >
-            <BehanceIcon className="w-4 h-4 text-zinc-800" />
+            <BehanceIcon className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />
             <span>Behance</span>
           </a>
         </motion.div>

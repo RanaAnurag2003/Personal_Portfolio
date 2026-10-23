@@ -8,9 +8,11 @@ let storyTrigger = null;
 
 /**
  * Initializes the pinned horizontal card rail for the 5 Attitude & Principles rules.
- * When scrolling down the page, this section pins at the top of the viewport.
- * Continued vertical scrolling scrubs the cards rail horizontally from Rule 01 to Rule 05.
- * Only after all 5 rules have glided across does the section unpin and scroll continues downwards.
+ * Features exact Buzzworthy Studio choreography:
+ * 1. Background text 'attitude' stays completely stationary with scrubbed white-to-red color wipe.
+ * 2. On section arrival, cards are offscreen to the right and only the stationary text is in view.
+ * 3. Scrolling smoothly wipes 'attitude' into vibrant red while cards glide in from the right edge one by one.
+ * 4. After all 5 rules glide through, section unpins and scroll continues downward.
  */
 export function initPinnedStory(isReducedMotion = false) {
   destroyPinnedStory();
@@ -25,39 +27,54 @@ export function initPinnedStory(isReducedMotion = false) {
   const counterEl = section.querySelector("[data-story-counter-active]");
   const stepText = section.querySelector("[data-story-step-text]");
   const progressBar = section.querySelector("[data-story-progress-bar]");
-  const marqueeText = section.querySelector("[data-story-marquee]");
+  const attitudeFill = section.querySelector("[data-attitude-fill]");
 
   // On reduced motion or mobile screens (<= 768px), allow natural touch scrolling
   if (isReducedMotion || window.innerWidth <= 768) {
     if (rail) gsap.set(rail, { clearProps: "all" });
     cards.forEach((card) => gsap.set(card, { clearProps: "all" }));
     if (progressBar) gsap.set(progressBar, { scaleX: 1 });
+    if (attitudeFill) gsap.set(attitudeFill, { clipPath: "inset(0 0% 0 0)" });
     return;
   }
 
   if (!rail || cards.length === 0) return;
 
-  // Ensure all cards are visible and have clean starting transforms
+  // Ensure all cards are visible with clean starting transforms
   cards.forEach((card) => {
     gsap.set(card, { opacity: 1, y: 0, scale: 1 });
   });
 
-  // Calculate the horizontal travel distance needed so that all cards pass through
-  // and the final card rests comfortably in view with right padding
-  const getScrollDistance = () => {
+  // Calculate start position (offscreen to the right) and end position (all cards glided across)
+  const getStartX = () => {
+    const containerWidth = rail.parentElement ? rail.parentElement.clientWidth : section.clientWidth;
+    return containerWidth + 60;
+  };
+
+  const getEndOffset = () => {
     if (!rail || !section) return 0;
     const railWidth = rail.scrollWidth;
     const containerWidth = rail.parentElement ? rail.parentElement.clientWidth : section.clientWidth;
-    // Difference between total rail width and visible viewport width plus buffer
-    const distance = railWidth - containerWidth + 140;
-    return Math.max(0, distance);
+    return Math.max(0, railWidth - containerWidth + 140);
   };
 
-  // Vertical scroll distance required to complete the horizontal sweep.
-  // 0.65x multiplier ensures fast, effortless card gliding with fewer wheel scrolls.
-  const getEndDistance = () => {
-    return Math.max(800, Math.round(getScrollDistance() * 0.7));
+  const getTotalTravelDistance = () => {
+    return getStartX() + getEndOffset();
   };
+
+  // Scroll distance multiplier for a smooth, natural wheel pace
+  const getEndDistance = () => {
+    return Math.max(1200, Math.round(getTotalTravelDistance() * 0.72));
+  };
+
+  // Set initial state: cards offscreen to the right, red text fill at 0%
+  gsap.set(rail, { x: getStartX() });
+  if (attitudeFill) {
+    gsap.set(attitudeFill, { clipPath: "inset(0 100% 0 0)" });
+  }
+  if (progressBar) {
+    gsap.set(progressBar, { transformOrigin: "left center", scaleX: 0 });
+  }
 
   storyTimeline = gsap.timeline({
     scrollTrigger: {
@@ -71,9 +88,10 @@ export function initPinnedStory(isReducedMotion = false) {
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         const totalCards = cards.length || 5;
+        // Shift active index as cards traverse the viewport
         const activeIndex = Math.min(
           totalCards - 1,
-          Math.floor(self.progress * totalCards)
+          Math.max(0, Math.floor(self.progress * totalCards))
         );
 
         if (counterEl) {
@@ -81,7 +99,7 @@ export function initPinnedStory(isReducedMotion = false) {
         }
 
         if (stepText) {
-          if (self.progress > 0.94) {
+          if (self.progress > 0.92) {
             stepText.textContent = "CONTINUE SCROLLING DOWN";
           } else {
             stepText.textContent = `EXPLORING RULE 0${activeIndex + 1}`;
@@ -91,21 +109,39 @@ export function initPinnedStory(isReducedMotion = false) {
     },
   });
 
-  // 1. Horizontal Rail Scroll: moves from x: 0 to -getScrollDistance()
-  storyTimeline.to(
+  // 1. Text color scrub: stationary 'attitude' wipes from white to radiant red
+  if (attitudeFill) {
+    storyTimeline.fromTo(
+      attitudeFill,
+      { clipPath: "inset(0 100% 0 0)" },
+      {
+        clipPath: "inset(0 0% 0 0)",
+        ease: "none",
+      },
+      0
+    );
+  }
+
+  // 2. Horizontal Cards Rail: starts offscreen right and sweeps all 5 cards across
+  storyTimeline.fromTo(
     rail,
     {
-      x: () => -getScrollDistance(),
+      x: () => getStartX(),
+    },
+    {
+      x: () => -getEndOffset(),
       ease: "none",
     },
     0
   );
 
-  // 2. Interactive Progress Bar: scales horizontally from 0 to 1
+  // 3. Bottom Progress Bar: scales horizontally from 0 to 1
   if (progressBar) {
-    gsap.set(progressBar, { transformOrigin: "left center", scaleX: 0 });
-    storyTimeline.to(
+    storyTimeline.fromTo(
       progressBar,
+      {
+        scaleX: 0,
+      },
       {
         scaleX: 1,
         ease: "none",
@@ -114,22 +150,9 @@ export function initPinnedStory(isReducedMotion = false) {
     );
   }
 
-  // 3. Background watermark red parallax shift behind staggered cards
-  if (marqueeText) {
-    storyTimeline.to(
-      marqueeText,
-      {
-        x: -480,
-        ease: "none",
-      },
-      0
-    );
-  }
-
   storyTrigger = storyTimeline.scrollTrigger;
 
-  // Refresh ScrollTrigger to ensure all subsequent sections downstream (Services, Experience, etc.)
-  // receive accurate offsets with the new pin spacer.
+  // Refresh ScrollTrigger to recalculate pin spacer offsets downstream
   ScrollTrigger.refresh();
 }
 
@@ -152,5 +175,9 @@ export function destroyPinnedStory() {
   const progressBar = document.querySelector("[data-story-progress-bar]");
   if (progressBar) {
     gsap.set(progressBar, { clearProps: "all" });
+  }
+  const attitudeFill = document.querySelector("[data-attitude-fill]");
+  if (attitudeFill) {
+    gsap.set(attitudeFill, { clearProps: "all" });
   }
 }

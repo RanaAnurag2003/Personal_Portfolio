@@ -307,23 +307,23 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
     >
       {/* Inner Screen Container strictly aligned to TV frame dimensions and rounded corners */}
       <div className="absolute inset-2 sm:inset-3 md:inset-4 lg:inset-5 rounded-[24px] sm:rounded-[32px] md:rounded-[40px] overflow-hidden bg-white flex flex-col justify-start">
-        {/* ── 1. TOP HEADER BAR: EXACT BUZZWORTHY RED CIRCLE MONOGRAM & O-O ICON ── */}
+        {/* ── 1. TOP HEADER BAR: EXACT BUZZWORTHY MONOCHROME MONOGRAM & O-O ICON ── */}
         <div className="relative z-30 w-full px-7 sm:px-9 md:px-12 lg:px-14 pt-7 sm:pt-8 md:pt-10 lg:pt-12 flex items-center justify-between">
-          {/* Top-Left: Red circular brand monogram (Exactly like 'b' in reference) */}
+          {/* Top-Left: Black circular brand monogram */}
           <button
             onClick={() => handleClose("hero")}
             className="group flex items-center gap-3 bg-transparent border-none cursor-pointer p-0"
             title="Return to top"
           >
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#d62e49] text-white flex items-center justify-center font-black font-montserrat text-xl sm:text-2xl shadow-md group-hover:scale-105 transition-transform">
-              <span>b</span>
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black text-white flex items-center justify-center font-black font-montserrat text-xl sm:text-2xl shadow-md group-hover:scale-105 transition-transform">
+              <span>P</span>
             </div>
           </button>
 
           {/* Top-Right: Buzzworthy exact 'o-o' minimal toggle glyph */}
           <button
             onClick={() => handleClose()}
-            className="group flex items-center justify-center p-1.5 text-black hover:text-[#d62e49] transition-all duration-300 cursor-pointer bg-transparent border-none"
+            className="group flex items-center justify-center p-1.5 text-black hover:opacity-50 transition-all duration-300 cursor-pointer bg-transparent border-none"
             aria-label="Close Navigation"
             title="Close Navigation"
           >
@@ -358,7 +358,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
                   className="group relative bg-transparent border-none cursor-pointer p-0 text-left transition-transform duration-300 hover:scale-105 active:scale-95"
                 >
                   <span
-                    className="font-bold uppercase tracking-wider text-black group-hover:text-[#d62e49] transition-colors duration-200 leading-none"
+                    className="font-bold uppercase tracking-wider text-black group-hover:text-zinc-500 transition-colors duration-200 leading-none"
                     style={{
                       fontSize: "clamp(1.75rem, 3.6vw, 4.2rem)",
                       fontFamily: "'Bebas Neue', 'Barlow Condensed', 'Oswald', sans-serif",
@@ -369,8 +369,8 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
                   </span>
                 </button>
 
-                {/* Buzzworthy Signature Red Hexagon Dot */}
-                <span className="inline-flex items-center mx-2 sm:mx-3 md:mx-4 lg:mx-5 text-[#d62e49]">
+                {/* Buzzworthy Signature High-Contrast Hexagon Dot */}
+                <span className="inline-flex items-center mx-2 sm:mx-3 md:mx-4 lg:mx-5 text-black">
                   <svg
                     viewBox="0 0 10 11"
                     className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 lg:w-4 lg:h-4 fill-current transition-transform duration-300 hover:scale-125"
@@ -395,7 +395,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#d62e49] transition-colors duration-200"
+              className="hover:text-black hover:underline transition-colors duration-200"
             >
               LINKEDIN
             </a>
@@ -403,7 +403,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
               href="https://instagram.com"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#d62e49] transition-colors duration-200"
+              className="hover:text-black hover:underline transition-colors duration-200"
             >
               INSTAGRAM
             </a>
@@ -411,7 +411,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
               href="https://twitter.com"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#d62e49] transition-colors duration-200"
+              className="hover:text-black hover:underline transition-colors duration-200"
             >
               TWITTER
             </a>
@@ -419,7 +419,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
               href="https://behance.net"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#d62e49] transition-colors duration-200"
+              className="hover:text-black hover:underline transition-colors duration-200"
             >
               BEHANCE
             </a>
@@ -427,7 +427,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
               href="https://dribbble.com"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#d62e49] transition-colors duration-200"
+              className="hover:text-black hover:underline transition-colors duration-200"
             >
               DRIBBBLE
             </a>

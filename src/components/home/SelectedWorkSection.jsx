@@ -1,323 +1,306 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { initCardReveals } from "../../js/motion/cardReveals";
-import {
-  BuzzworthyLineAnim,
-  BuzzworthyCircleLink,
-  BuzzworthyTextReveal,
-} from "../common/BuzzworthyElements";
+import { initCardReveals, destroyCardReveals } from "../../js/motion/cardReveals";
+import { BuzzworthyLineAnim, BuzzworthySectionTag } from "../common/BuzzworthyElements";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS = [
   {
     id: "bloomcare",
+    number: "01",
     title: "BloomCare — Mental Health App",
-    category: "WEB ARCHITECTURE / PRODUCT DESIGN",
-    badge: "FEATURED",
-    type: "Real Project",
-    tags: ["Landing Page", "Design System", "React"],
+    category: "Full-Stack Web Architecture",
+    tags: ["React", "Node.js", "TailwindCSS", "PostgreSQL"],
     image: "/project/bloomcare.jpg",
     link: "/project/bloomcare",
+    speed: "0.95",
   },
   {
     id: "fragwater",
+    number: "02",
     title: "FragWater — Luxury Fragrance",
-    category: "E-COMMERCE / 3D INTERACTION",
-    badge: "AWWWARDS",
-    type: "Real Project",
-    tags: ["Brand Identity", "Kinetic Motion", "Shopify"],
+    category: "E-Commerce / Kinetic WebGL",
+    tags: ["Three.js", "GSAP", "Shopify Headless", "GLSL"],
     image: "/project/fragwater.jpg",
     link: "/project/fragwater",
+    speed: "1.0",
   },
   {
     id: "neuropulse",
-    title: "NeuroPulse — AI Brainwave Dashboard",
-    category: "SAAS APPLICATION / VISUAL SYSTEM",
-    badge: "EXPLORATION",
-    type: "Exploration",
-    tags: ["Web App", "UI/UX Concept", "Analytics"],
+    number: "03",
+    title: "NeuroPulse — AI Intelligence Dashboard",
+    category: "SaaS Application / Visual System",
+    tags: ["Next.js", "TypeScript", "D3.js", "Tailwind"],
     image: "/project/neuropulse.jpg",
     link: "/project/fragwater",
+    speed: "0.9",
   },
   {
     id: "zenith",
-    title: "Zenith Bank — NextGen Fintech",
-    category: "FINANCIAL OS / MOBILE DESIGN",
-    badge: "ENTERPRISE",
-    type: "Real Project",
-    tags: ["Mobile App", "Fintech OS", "Design System"],
+    number: "04",
+    title: "Zenith Bank — NextGen Fintech OS",
+    category: "Financial Ecosystem / Design System",
+    tags: ["Design System", "Microfrontends", "Motion"],
     image: "/project/zenith.jpg",
     link: "/project/fragwater",
+    speed: "1.05",
   },
 ];
 
-const TABS = ["All", "Real Project", "Exploration"];
-
-const STATS = [
-  { value: "-34%", label: "BOUNCE RATE REDUCTION", desc: "Across overhauled landing flows" },
-  { value: "+240%", label: "TRAFFIC INCREASE", desc: "Organic engagement velocity" },
-  { value: "+396%", label: "CONVERSION GROWTH", desc: "Conversion uplift via kinetic UX" },
-  { value: "+20K", label: "ACTIVE PLATFORM USERS", desc: "Scaled production deployments" },
-];
-
-function ProjectCard({ project, index, isOffset = false }) {
+/**
+ * Buzzworthy Studio Project Showcase Card
+ * Features signature wavy top SVG curve, 16:10 inner parallax image frame,
+ * hover elevation, and monospace technical metadata.
+ */
+function BuzzworthyWorkCard({ project, onActive }) {
   const navigate = useNavigate();
   const cardRef = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el || !onActive) return;
+
+    const trigger = ScrollTrigger.create({
+      trigger: el,
+      start: "top center",
+      end: "bottom center",
+      onEnter: () => onActive(project.id),
+      onEnterBack: () => onActive(project.id),
     });
-  };
 
-  const isEven = index % 2 === 1; // odd index = right column
-  const speed = isEven ? "1.25" : "0.9";
+    return () => {
+      trigger.kill();
+    };
+  }, [project.id, onActive]);
 
   return (
-    <div
+    <article
+      id={`project-${project.id}`}
+      ref={cardRef}
       data-card-reveal
-      data-speed={speed}
-      data-cursor="view"
-      className={`group flex flex-col will-change-transform ${isOffset ? "sm:mt-16 lg:mt-24" : ""}`}
+      data-speed={project.speed}
+      className="group cursor-pointer select-none w-full"
+      onClick={() => navigate(project.link)}
     >
-      {/* ── Image Showcase Frame ── */}
-      <div
-        ref={cardRef}
-        data-image-container
-        onClick={() => navigate(project.link || `/project/${project.id}`)}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={() => setIsHovered(false)}
-        className="relative w-full aspect-[16/10.5] sm:aspect-[16/10] rounded-[28px] sm:rounded-[36px] overflow-hidden bg-black shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.8)] transition-all duration-700 cursor-pointer border border-white/10 group-hover:border-white/25 will-change-transform"
-      >
-        {/* Project Thumbnail Image with Continuous Window Parallax Scrub */}
-        <img
-          data-image-parallax
-          src={project.image}
-          alt={project.title}
-          className="w-full h-[120%] -top-[10%] left-0 absolute object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 select-none will-change-transform"
-        />
-
-        {/* Top-Left Pill Badge with Buzzworthy Double-Dot */}
-        <div className="absolute top-5 left-5 sm:top-6 sm:left-6 z-20 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/90 backdrop-blur-md text-white text-[11px] font-mono tracking-wider uppercase border border-white/20 shadow-md">
-            <span className="w-1.5 h-1.5 rounded-full bg-white" />
-            {project.badge}
-          </span>
+      <div className="relative overflow-hidden rounded-[16px] bg-[#141418] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:border-white/30 group-hover:shadow-[0_25px_80px_rgba(255,255,255,0.06)]">
+        
+        {/* Buzzworthy Signature Wavy Top Border Curve SVG */}
+        <div className="absolute top-0 inset-x-0 z-20 pointer-events-none overflow-hidden h-3 sm:h-4 text-white/30">
+          <svg viewBox="0 0 660 20" fill="none" className="w-full h-full" preserveAspectRatio="none">
+            <path
+              d="M0 0.5C0 0.22 0.22 0 0.5 0H659.5C659.78 0 660 0.22 660 0.5C653.06 1 577.31 1 528 1C476.45 1 447.55 1 396 1C344.45 1 315.55 1 264 1C212.45 1 183.55 1 132 1C82.69 1 6.94 1 0.45 1C0.17 1 0 0.78 0 0.5Z"
+              fill="currentColor"
+            />
+          </svg>
         </div>
 
-        {/* Top-Right Index Pill */}
-        <div className="absolute top-5 right-5 sm:top-6 sm:right-6 z-20">
-          <span className="inline-block px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-white text-[11px] font-mono font-bold border border-white/15">
-            0{index + 1}
-          </span>
-        </div>
+        {/* 16:10 Aspect Ratio Image Container with Parallax Scrub */}
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-black/70">
+          <img
+            data-image-parallax
+            src={project.image}
+            alt={project.title}
+            className="w-full h-[120%] -top-[10%] relative object-cover grayscale contrast-110 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700 ease-out will-change-transform"
+          />
+          {/* Subtle dark gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
 
-        {/* Floating Magnetic Hover Circle Button with ↗ */}
-        <motion.div
-          animate={{
-            x: isHovered ? mousePos.x - 32 : "50%",
-            y: isHovered ? mousePos.y - 32 : "50%",
-            scale: isHovered ? 1 : 0,
-            opacity: isHovered ? 1 : 0,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 380,
-            damping: 26,
-            mass: 0.5,
-          }}
-          className="absolute top-0 left-0 pointer-events-none z-30 w-16 h-16 rounded-full bg-white text-black shadow-2xl flex items-center justify-center -translate-x-1/2 -translate-y-1/2"
-        >
-          <ArrowUpRight className="w-6 h-6 stroke-[2.5]" />
-        </motion.div>
+          {/* Magnetic Follower / Corner Hover Glyph */}
+          <div className="absolute top-5 right-5 z-20 w-11 h-11 rounded-full bg-white text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-75 group-hover:scale-100 shadow-xl">
+            <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
+          </div>
+
+          {/* Project Number Watermark in image corner */}
+          <div className="absolute bottom-4 left-5 z-20 font-mono text-xs font-bold tracking-widest text-white/60 uppercase">
+            [{project.number}]
+          </div>
+        </div>
       </div>
 
-      {/* Card Info Details */}
-      <div className="pt-6 pb-2 px-1 flex flex-col gap-3">
-        <div className="flex items-center justify-between text-xs font-mono text-zinc-400 uppercase tracking-widest font-bold">
-          <span>{project.category}</span>
-          <span>{project.type}</span>
+      {/* Buzzworthy Technical Title, Category & Tech Stack */}
+      <div className="mt-5 sm:mt-6">
+        <div className="flex items-baseline justify-between gap-4 flex-wrap">
+          <h4 className="font-buzzworthy text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-white group-hover:text-zinc-300 transition-colors">
+            {project.title}
+          </h4>
+          <span className="text-xs font-mono tracking-[0.2em] uppercase text-zinc-400 font-bold shrink-0">
+            {project.category}
+          </span>
         </div>
 
-        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-montserrat uppercase leading-tight group-hover:text-zinc-300 transition-colors">
-          {project.title}
-        </h3>
-
-        {/* Tag Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          {project.tags.map((tag) => (
+        {/* Tech tags list */}
+        <div className="flex items-center gap-2 mt-3 flex-wrap">
+          {project.tags.map((tag, idx) => (
             <span
-              key={tag}
-              className="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/15 text-zinc-300 text-xs font-mono font-medium transition-colors border border-white/5"
+              key={idx}
+              className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-400 group-hover:border-white/20 transition-colors"
             >
-              #{tag}
+              {tag}
             </span>
           ))}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
+/**
+ * Buzzworthy Studio Exact Re-creation: #work (Recent Work Section)
+ * Features sticky left column heading and sequential one-by-one project cards
+ * on the right side scrolling with bottom-up sliding animations.
+ */
 export default function SelectedWorkSection({ onNavigate }) {
-  const [activeTab, setActiveTab] = useState("All");
-  const sectionRef = useRef(null);
-
-  const filteredProjects =
-    activeTab === "All"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.type === activeTab);
+  const containerRef = useRef(null);
+  const headingWrapperRef = useRef(null);
+  const headingRef = useRef(null);
+  const navigate = useNavigate();
+  const [activeProjectId, setActiveProjectId] = useState("bloomcare");
 
   useEffect(() => {
-    // Re-initialize card entrance reveals when tab filter changes
-    const timer = setTimeout(() => {
-      initCardReveals();
-      ScrollTrigger.refresh();
-    }, 60);
-    return () => clearTimeout(timer);
-  }, [activeTab]);
+    // 1. Initialize GSAP Card bottom-up scrub reveals
+    initCardReveals();
+
+    // 2. Setup GSAP ScrollTrigger desktop pinning for the left heading
+    const section = containerRef.current;
+    const heading = headingRef.current;
+    if (!section || !heading) return;
+
+    let pinTrigger = null;
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      pinTrigger = ScrollTrigger.create({
+        trigger: section,
+        start: "top top+=100",
+        end: "bottom bottom-=80",
+        pin: heading,
+        pinSpacing: false,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      });
+    });
+
+    return () => {
+      mm.revert();
+      if (pinTrigger) pinTrigger.kill();
+      destroyCardReveals();
+    };
+  }, []);
+
+  const scrollToProject = (id) => {
+    const el = document.getElementById(`project-${id}`);
+    if (el) {
+      if (window.__lenis) {
+        window.__lenis.scrollTo(el, { offset: -120 });
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  };
 
   return (
     <section
-      ref={sectionRef}
-      id="projects"
-      className="relative w-full bg-[#09090b] text-white pt-16 sm:pt-24 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-16 overflow-hidden select-none"
+      id="work"
+      ref={containerRef}
+      className="relative w-full bg-[#09090b] text-white pt-20 sm:pt-28 pb-32 sm:pb-44 px-6 sm:px-10 lg:px-16 select-none"
     >
-      {/* ── 1. Giant Background Watermark Text: PORTFOLIO ── */}
-      <div
-        className="w-[calc(100%+3rem)] sm:w-[calc(100%+5rem)] lg:w-[calc(100%+8rem)] -mx-6 sm:-mx-10 lg:-mx-16 relative flex justify-start items-center pointer-events-none select-none overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-4 z-0"
-        style={{
-          maskImage: "linear-gradient(to right, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%)",
-        }}
-      >
-        {/* Left & Right Edge Dissolve Gradients */}
-        <div className="absolute inset-y-0 left-0 w-16 sm:w-28 md:w-40 bg-gradient-to-r from-[#09090b] to-transparent pointer-events-none z-10" />
-        <div className="absolute inset-y-0 right-0 w-16 sm:w-28 md:w-40 bg-gradient-to-l from-[#09090b] to-transparent pointer-events-none z-10" />
+      <div className="max-w-[1440px] mx-auto">
+        {/* Top Hexagon Line Divider */}
+        <BuzzworthyLineAnim className="mb-14 sm:mb-20" />
 
-        <div
-          data-watermark-track
-          data-watermark-speed="32"
-          className="flex whitespace-nowrap will-change-transform text-[#222226]"
-        >
-          {[0, 1, 2, 3].map((i) => (
-            <span
-              key={i}
-              className="uppercase font-black tracking-tight leading-[1.08] text-[15vw] lg:text-[13.5vw] font-montserrat whitespace-nowrap shrink-0 pr-16 sm:pr-24 lg:pr-32"
+        {/* ── Two-Column Layout: Sticky Left Heading & Right Sequential Cards ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 relative">
+          
+          {/* ── LEFT COLUMN (bs-xl-5): Sticky Section Heading & Project Directory ── */}
+          <div ref={headingWrapperRef} className="lg:col-span-5 relative w-full h-full">
+            <div
+              ref={headingRef}
+              className="lg:sticky lg:top-28 flex flex-col justify-between py-2 will-change-transform"
             >
-              PORTFOLIO PROJECTS
-            </span>
-          ))}
-        </div>
-      </div>
+              <div>
+                <BuzzworthySectionTag label="Projects" />
+                
+                {/* Giant Anton/Buzzworthy Uppercase Display Title with red dot */}
+                <h3 className="font-buzzworthy text-5xl sm:text-7xl md:text-8xl lg:text-[6.2vw] uppercase tracking-tight text-white leading-none mt-4 mb-6">
+                  Recent Work
+                  <span className="w-3.5 h-3.5 rounded-full bg-white inline-block ml-3 mb-1" />
+                </h3>
 
-      <div className="max-w-[1450px] mx-auto relative z-10 -mt-6 sm:-mt-10 md:-mt-14">
-        
-        {/* ── 2. Buzzworthy Section Header ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
-          <div>
-            <BuzzworthyTextReveal as="div">
-              <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight font-montserrat">
-                RECENT WORK<span className="text-zinc-400 font-mono text-2xl sm:text-4xl ml-3">[04]</span>
-              </h2>
-            </BuzzworthyTextReveal>
-          </div>
-
-          <p data-reveal="paragraph" className="text-zinc-400 font-mono text-xs sm:text-sm max-w-sm uppercase tracking-wider font-semibold">
-            CRAFTING DIGITAL EXPERIENCES THAT ARE EMOTIONAL, MEANINGFUL, AND HIGHLY CONVERTING.
-          </p>
-        </div>
-
-        {/* Buzzworthy Signature Line Divider */}
-        <BuzzworthyLineAnim className="py-4" />
-
-        {/* ── 3. Filters & View All Work Action Bar ── */}
-        <div className="mt-8 mb-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10 border-b border-zinc-800 pb-6">
-          {/* Left Filter Tabs */}
-          <div className="flex items-center gap-6 sm:gap-8">
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`relative text-xs sm:text-sm font-mono uppercase tracking-widest font-bold transition-colors cursor-pointer border-none bg-transparent py-1 ${
-                    isActive ? "text-white" : "text-zinc-500 hover:text-white"
-                  }`}
-                >
-                  <span>{tab}</span>
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeFilterUnderline"
-                      className="absolute -bottom-1 left-0 right-0 h-[2px] bg-white rounded-full"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right Action: Buzzworthy Circle Link */}
-          <BuzzworthyCircleLink
-            text="EXPLORE ALL WORK"
-            onClick={() => onNavigate && onNavigate("projects")}
-          />
-        </div>
-
-        {/* ── 4. Project Showcase 2-Column Staggered Grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-14 lg:gap-16">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => {
-              const isEven = index % 2 === 1;
-              return (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  index={index}
-                  isOffset={isEven}
-                />
-              );
-            })}
-          </AnimatePresence>
-        </div>
-
-        {/* ── 5. Buzzworthy Signature Client Metric Badges Strip ── */}
-        <div className="mt-20 sm:mt-28">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
-            {STATS.map((stat, idx) => (
-              <motion.div
-                key={idx}
-                data-stat-card
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.1 }}
-                exit={{ opacity: 0, y: 30 }}
-                transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className="p-6 sm:p-8 rounded-[24px] bg-[#16161a] border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
-              >
-                <span data-count={stat.value} className="text-3xl sm:text-5xl font-extrabold text-white font-montserrat tracking-tight block">
-                  {stat.value}
-                </span>
-                <span className="text-xs font-mono text-zinc-300 uppercase tracking-wider font-bold block mt-2">
-                  {stat.label}
-                </span>
-                <p className="text-zinc-400 text-xs font-mono mt-1 font-medium">
-                  {stat.desc}
+                {/* Technical Overview Narrative */}
+                <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-zinc-400 leading-relaxed max-w-sm mb-8 hidden lg:block">
+                  A curated sequence of high-performance web products, interactive WebGL platforms, and fintech systems engineered for scale.
                 </p>
-              </motion.div>
+
+                {/* Interactive Project Index Tracker */}
+                <div className="hidden lg:flex flex-col gap-2 pt-6 border-t border-white/10 max-w-sm">
+                  <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-500 mb-2 flex items-center justify-between">
+                    <span>PROJECT DIRECTORY</span>
+                    <span>[04 TOTAL]</span>
+                  </div>
+                  {PROJECTS.map((p) => {
+                    const isActive = activeProjectId === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        onClick={() => scrollToProject(p.id)}
+                        className={`group flex items-center justify-between py-2 text-left bg-transparent border-none cursor-pointer transition-all duration-300 ${
+                          isActive ? "text-white translate-x-2" : "text-zinc-500 hover:text-zinc-300"
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                              isActive ? "bg-white scale-125" : "bg-transparent border border-zinc-600"
+                            }`}
+                          />
+                          <span className="text-xs font-mono font-bold tracking-wider uppercase">
+                            {p.number}. {p.title.split("—")[0].trim()}
+                          </span>
+                        </span>
+                        <span
+                          className={`text-xs font-mono transition-opacity duration-300 ${
+                            isActive ? "opacity-100 text-white" : "opacity-0 group-hover:opacity-100"
+                          }`}
+                        >
+                          ↗
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* View All Work CTA Button */}
+              <div className="pt-8 sm:pt-10">
+                <button
+                  onClick={() => navigate("/work")}
+                  className="group flex items-center gap-3 text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.2em] text-white hover:text-zinc-300 transition-colors cursor-pointer bg-transparent border-none p-0"
+                >
+                  <span className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center group-hover:border-white transition-colors">
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                  <span>View All Work</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* ── RIGHT COLUMN (bs-xl-7): Sequential Cards Sliding Up One by One ── */}
+          <div className="lg:col-span-7 flex flex-col space-y-20 sm:space-y-28 lg:space-y-36 pt-2 lg:pt-6">
+            {PROJECTS.map((project) => (
+              <BuzzworthyWorkCard
+                key={project.id}
+                project={project}
+                onActive={setActiveProjectId}
+              />
             ))}
           </div>
-        </div>
 
+        </div>
       </div>
     </section>
   );

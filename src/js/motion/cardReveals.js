@@ -31,71 +31,35 @@ export function initCardReveals(isReducedMotion = false) {
 
   const isDesktop = window.innerWidth >= 768;
 
-  // Set all cards initial resting state down below
+  // Set all cards initial resting state down below and attach sequential bottom-up scrub reveals
   cards.forEach((card, idx) => {
-    const isOdd = idx % 2 === 1;
-    const startY = isDesktop ? (isOdd ? 340 : 260) : (isOdd ? 200 : 150);
-    gsap.set(card, { y: startY, opacity: 0.2 });
-  });
+    const startY = isDesktop ? 200 : 120;
+    gsap.set(card, { y: startY, opacity: 0.15 });
 
-  // Process cards in pairs: [card0 (left), card1 (right)], [card2 (left), card3 (right)], etc.
-  for (let i = 0; i < cards.length; i += 2) {
-    const leftCard = cards[i];
-    const rightCard = cards[i + 1];
-
-    const leftStartY = isDesktop ? 260 : 150;
-    const rightStartY = isDesktop ? 340 : 200;
-
-    // ── 1. LEFT CARD: Moves from bottom to its current position on scroll ──
-    const leftTween = gsap.fromTo(
-      leftCard,
+    // Each card slides up smoothly from bottom into full resting position as it enters the viewport
+    const cardTween = gsap.fromTo(
+      card,
       {
-        y: leftStartY,
-        opacity: 0.2,
+        y: startY,
+        opacity: 0.15,
       },
       {
         y: 0,
         opacity: 1,
         ease: "power2.out",
         scrollTrigger: {
-          trigger: leftCard,
+          trigger: card,
           start: "top 95%",
-          end: "top 55%",
+          end: "top 45%",
           scrub: 1,
         },
       }
     );
 
-    if (leftTween.scrollTrigger) {
-      cardTriggers.push(leftTween.scrollTrigger);
+    if (cardTween.scrollTrigger) {
+      cardTriggers.push(cardTween.scrollTrigger);
     }
-
-    // ── 2. RIGHT CARD: Moves from bottom when left card reaches full position ──
-    if (rightCard) {
-      const rightTween = gsap.fromTo(
-        rightCard,
-        {
-          y: rightStartY,
-          opacity: 0.2,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: leftCard, // Linked to left card reaching its full position!
-            start: "top 55%",
-            end: "top 15%",
-            scrub: 1,
-          },
-        }
-      );
-
-      if (rightTween.scrollTrigger) {
-        cardTriggers.push(rightTween.scrollTrigger);
-      }
-    }
-  }
+  });
 
   // ── 3. INNER IMAGE WINDOW PARALLAX ──
   cards.forEach((card) => {

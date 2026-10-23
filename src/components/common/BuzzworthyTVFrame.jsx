@@ -4,12 +4,13 @@ import { ArrowUpRight, X } from "lucide-react";
 import BuzzworthyLiquidNavbar from "./BuzzworthyLiquidNavbar";
 
 const NAV_LINKS = [
-  { id: "projects", label: "Work", count: "04" },
-  { id: "attitude-section", label: "Attitude", count: "05" },
-  { id: "services", label: "Services", count: "04" },
-  { id: "experience", label: "Experience", count: "9Y+" },
-  { id: "testimonials-section", label: "Testimonials", count: "05" },
-  { id: "contact", label: "Contact", count: "↗" },
+  { id: "work", label: "Work", count: "04" },
+  { id: "intro", label: "About", count: "01" },
+  { id: "attitude", label: "Attitude", count: "05" },
+  { id: "clients", label: "Clients", count: "08" },
+  { id: "awards", label: "Awards", count: "20+" },
+  { id: "testimonials", label: "Testimonials", count: "10" },
+  { id: "footer", label: "Contact", count: "↗" },
 ];
 
 export default function BuzzworthyTVFrame({ onNavigate }) {
@@ -43,9 +44,9 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
   return (
     <>
       {/* ── 1. FIXED TELEVISION SCREEN BEZEL CONTAINER ── */}
-      {/* The outer shadow masks everything outside the rounded TV frame in white, while the inside shows the obsidian black website */}
+      {/* Masks everything outside the rounded TV frame in crisp pure white (#ffffff) */}
       <div
-        className="fixed inset-2 sm:inset-3 md:inset-4 lg:inset-5 pointer-events-none rounded-[24px] sm:rounded-[32px] md:rounded-[40px] border-0 border-transparent"
+        className="fixed inset-2 sm:inset-3 md:inset-4 lg:inset-5 pointer-events-none rounded-[20px] sm:rounded-[26px] md:rounded-[32px] border-0 border-transparent"
         style={{
           boxShadow: "0 0 0 9999px #ffffff",
           zIndex: 9999,
@@ -60,15 +61,15 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
           className="group flex items-center gap-3 bg-transparent border-none cursor-pointer p-0 text-left"
           title="Return to top"
         >
-          {/* Buzzworthy Circular Brand Mark: White 'P' on dark page, Red 'b' when menu is open */}
+          {/* Buzzworthy Circular Brand Mark: White 'P' on dark page, Black 'P' when menu is open */}
           <div
             className={`w-10 h-10 rounded-full flex items-center justify-center font-black font-montserrat text-lg shadow-md group-hover:scale-105 transition-all duration-300 ${
               menuOpen
-                ? "bg-[#d62e49] text-white"
+                ? "bg-black text-white"
                 : "bg-white text-black"
             }`}
           >
-            <span>{menuOpen ? "b" : "P"}</span>
+            <span>P</span>
           </div>
           <span
             className={`text-xs sm:text-sm font-mono font-bold tracking-widest uppercase hidden sm:inline-block transition-colors duration-300 ${
@@ -86,7 +87,7 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
           onClick={() => setMenuOpen((prev) => !prev)}
           className={`group w-11 h-11 flex items-center justify-center rounded-full transition-all duration-300 cursor-pointer ${
             menuOpen
-              ? "bg-transparent text-black hover:text-[#d62e49] border-none p-0"
+              ? "bg-transparent text-black hover:opacity-60 border-none p-0"
               : "bg-[#16161a] text-white border border-white/20 shadow-lg hover:scale-105 hover:bg-white hover:text-black"
           }`}
           aria-label={menuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}

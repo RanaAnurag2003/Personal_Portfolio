@@ -6,6 +6,7 @@
   --f-display: 'Inter Tight', 'Neue Haas Grotesk Display Pro', sans-serif;
   --f-text: 'Inter Tight', 'Neue Haas Grotesk Text Pro', sans-serif;
   --f-mono: 'Geist Mono', ui-monospace, monospace;
+  --f-condensed: 'Anton', 'Syne', sans-serif;
 
 
   /* COLOR 1: Primary Pure White (#ffffff) */
@@ -109,6 +110,18 @@ body, p, button, input, select, textarea {
 .font-geist-mono,
 .font-code {
   font-family: var(--f-mono) !important;
+}
+
+.font-buzzworthy,
+.bs-120,
+.bs-240,
+.bs-60,
+.buzzworthy-title {
+  font-family: var(--f-condensed) !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  font-weight: 400 !important;
+  line-height: 0.95 !important;
 }
 
 h1, h2, h3, h4, h5, h6,
