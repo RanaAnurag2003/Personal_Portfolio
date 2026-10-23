@@ -1,8 +1,14 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, X, Send, CheckCircle2 } from "lucide-react";
+import {
+  BuzzworthySectionTag,
+  BuzzworthyLineAnim,
+  BuzzworthyCircleLink,
+  BuzzworthyTextReveal,
+} from "../common/BuzzworthyElements";
+import { pauseLenis, resumeLenis } from "../../js/motion/smoothScroll";
 
-// Crisp SVG Icons matching exact visual style
 function DribbbleIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -35,17 +41,45 @@ function LinkedInIcon(props) {
 function BehanceIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M22 7h-7v2h7V7zm-7.7 5.7c0-2.6 1.9-4.7 4.6-4.7 2.8 0 4.6 2.1 4.6 4.7 0 .3 0 .7-.1 1h-7.2c.2 1.4 1.2 2.3 2.7 2.3 1.1 0 2-.5 2.4-1.3l1.8.8c-.8 1.5-2.3 2.3-4.2 2.3-2.9 0-4.6-2.2-4.6-5.1zm4.6-3c-1.4 0-2.4.9-2.6 2.1h5.1c-.1-1.2-1.1-2.1-2.5-2.1zM2 6h5.8c2.4 0 4.1 1.2 4.1 3.2 0 1.2-.6 2.2-1.7 2.7 1.4.5 2.2 1.6 2.2 3.1 0 2.3-1.9 3.6-4.5 3.6H2V6zm2.4 5.3h3.2c1.2 0 2-.6 2-1.6 0-1.1-.8-1.6-2-1.6H4.4v3.2zm0 5h3.4c1.3 0 2.2-.6 2.2-1.8 0-1.2-.9-1.8-2.2-1.8H4.4v3.6z" />
+      <path d="M22 7h-7v2h7V7zm-7.7 5.7c0-2.6 1.9-4.7 4.6-4.7 2.8 0 4.6 2.1 4.6 4.7 0 .3 0 .7-.1 1h-7.2c.2 1.4 1.2 2.3 2.7 2.3 1.1 0 2-.5 2.4-1.3l1.8.8c-.8 1.5-2.3 2.3-4.2 2.3-2.9 0-4.6-2.2-4.6-5.1zm4.6-3c-1.4 0-2.4.9-2.6 2.1h5.1c-.1-1.2-1.1-2.1-2.5-2.1zM2 6h5.8c2.4 0 4.1 1.2 4.1 3.2 0 1.2-.6 2.2-1.7 2.7 1.4.5 2.2 1.6 2.2 3.1 0 2.3-1.9 3.6-4.5 3.6H2V6zm2.4 5.3h3.2c1.2 0 2-.6 2-1.6 0-1.1-.8-1.6-2-1.6H4.4v3.2zm0 5h3.4c1.3 0 2-.6 2-1.8 0-1.2-.9-1.8-2.2-1.8H4.4v3.6z" />
     </svg>
   );
 }
 
+const SERVICE_LINKS = [
+  "UI/UX Architecture",
+  "Design Systems",
+  "Front-End Engineering",
+  "Motion Design & WebGL",
+  "Creative Art Direction",
+  "Performance & SEO",
+];
+
+const SOCIAL_LINKS = [
+  { name: "LINKEDIN", href: "https://linkedin.com", icon: LinkedInIcon },
+  { name: "DRIBBBLE", href: "https://dribbble.com", icon: DribbbleIcon },
+  { name: "BEHANCE", href: "https://behance.net", icon: BehanceIcon },
+  { name: "INSTAGRAM", href: "https://instagram.com", icon: InstagramIcon },
+];
+
 export default function ContactSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterStatus, setNewsletterStatus] = useState("idle");
+
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState({ submitting: false, submitted: false, error: null });
 
   const contactEmail = "rana.anurag2003@gmail.com";
+
+  // Stop Lenis smooth scroll while interactive modal dialog is open
+  useEffect(() => {
+    if (isModalOpen) {
+      pauseLenis();
+    } else {
+      resumeLenis();
+    }
+  }, [isModalOpen]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -69,267 +103,290 @@ export default function ContactSection() {
     }, 800);
   };
 
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    setNewsletterStatus("submitting");
+    setTimeout(() => {
+      setNewsletterStatus("success");
+      setNewsletterEmail("");
+      setTimeout(() => setNewsletterStatus("idle"), 3500);
+    }, 600);
+  };
+
   return (
-    <section
+    <footer
       id="contact"
-      className="relative w-full text-zinc-950 pt-28 sm:pt-36 md:pt-44 pb-24 sm:pb-36 min-h-[90vh] flex flex-col justify-center px-6 sm:px-10 overflow-hidden rounded-t-[44px] sm:rounded-t-[60px] shadow-[0_-35px_90px_rgba(0,0,0,0.22)] border-t border-zinc-200/80 z-40 bg-[#f4f5f8]"
+      data-reveal-footer
+      className="relative w-full bg-[#09090b] text-white pt-24 sm:pt-32 pb-16 sm:pb-24 px-6 sm:px-10 lg:px-16 overflow-hidden select-none border-t border-zinc-800"
     >
-      {/* ── Realistic Ethereal Cloud Texture Background ── */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-        {/* Soft Organic Cloud Shapes */}
-        <div className="absolute -top-[15%] left-[5%] w-[60vw] h-[60vw] rounded-full bg-white blur-[90px] opacity-95" />
-        <div className="absolute top-[20%] right-[0%] w-[50vw] h-[50vw] rounded-full bg-white blur-[110px] opacity-90" />
-        <div className="absolute bottom-[0%] left-[25%] w-[65vw] h-[45vw] rounded-full bg-white blur-[100px] opacity-95" />
-        <div className="absolute -bottom-[10%] right-[10%] w-[55vw] h-[55vw] rounded-full bg-[#f8f9fc] blur-[90px] opacity-90" />
-
-        {/* Ambient Cloud Mist Vector Matrix */}
-        <svg className="absolute inset-0 w-full h-full opacity-[0.20] mix-blend-overlay">
-          <filter id="contactCloudFilter">
-            <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" stitchTiles="stitch" />
-            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.85 0" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#contactCloudFilter)" fill="#9498a4" />
-        </svg>
-
-        {/* Soft Radial Vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.75)_0%,rgba(244,245,248,0.4)_50%,rgba(230,234,242,0.6)_100%)]" />
-      </div>
-
-      <div className="max-w-[1350px] mx-auto relative z-10 flex flex-col items-center justify-center text-center">
+      <div className="max-w-[1450px] mx-auto relative z-10 flex flex-col justify-between">
         
-        {/* ── 1. Top Badge: Available for New Project ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 shadow-[0_4px_16px_rgba(0,0,0,0.06)] mb-8 sm:mb-10 cursor-default select-none"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-          </span>
-          <span className="text-xs sm:text-sm font-medium text-zinc-800 tracking-tight">
-            Available for New Project
-          </span>
-        </motion.div>
+        {/* ── Massive Buzzworthy Signature "LET'S TALK" Headline ── */}
+        <div className="pb-8 sm:pb-14">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <BuzzworthyTextReveal as="div">
+              <h2
+                onClick={() => setIsModalOpen(true)}
+                className="text-6xl sm:text-8xl md:text-9xl lg:text-[10.5vw] font-black uppercase font-montserrat tracking-tighter leading-none hover:text-zinc-300 transition-colors cursor-pointer text-white"
+              >
+                LET’S TALK
+              </h2>
+            </BuzzworthyTextReveal>
 
-        {/* ── 2. Massive Headline: HAVE A PROJECT IN MIND? ── */}
-        <motion.h2
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-black text-[#111111] uppercase tracking-tight font-montserrat text-center leading-[1.05] max-w-5xl select-none"
-        >
-          HAVE A PROJECT IN MIND?
-        </motion.h2>
-
-        {/* ── 3. Subtitle Description ── */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="text-zinc-600 text-sm sm:text-base md:text-lg max-w-2xl sm:max-w-3xl text-center font-normal leading-relaxed mt-4 sm:mt-6 select-none"
-        >
-          Together, we can create something clear and impactful. Let&apos;s collaborate to bring our ideas to life in a way that resonates with everyone.
-        </motion.p>
-
-        {/* ── 4. Center CTA Button: Contact Me ↗ ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 sm:mt-10"
-        >
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className="group relative inline-flex items-center gap-2.5 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full bg-[#161618] hover:bg-black text-white font-medium text-sm sm:text-base tracking-wide shadow-[0_12px_32px_rgba(0,0,0,0.22)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.32)] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer border-none"
-          >
-            <span>Contact Me</span>
-            <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
-        </motion.div>
-
-        {/* ── 5. Bottom Social Navigation Pills Dock ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-20 sm:mt-28 md:mt-32 w-full flex flex-wrap items-center justify-center gap-3 sm:gap-4 select-none"
-        >
-          {/* Avatar Pill */}
-          <div className="flex items-center gap-2.5 pl-1.5 pr-4 sm:pr-5 py-1.5 rounded-full bg-[#18181a] text-white shadow-[0_6px_20px_rgba(0,0,0,0.18)] hover:scale-105 transition-all duration-300 cursor-pointer">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-white/20 bg-zinc-800">
-              <img
-                src="/Friendly Bearded Professional with Headphones.png"
-                alt="Prince Patel"
-                className="w-full h-full object-cover object-top"
+            <div className="shrink-0">
+              <BuzzworthyCircleLink
+                text="OPEN INQUIRY"
+                onClick={() => setIsModalOpen(true)}
               />
             </div>
-            <span className="text-xs sm:text-sm font-medium tracking-tight">
-              Prince Patel
-            </span>
+          </div>
+        </div>
+
+        {/* Buzzworthy Signature Line Divider */}
+        <BuzzworthyLineAnim className="py-4" />
+
+        {/* ── 3. Middle Grid: Studio Direct Info & Service Directory ── */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 sm:gap-14 py-12 border-b border-zinc-800">
+          
+          {/* Col 1: Direct Contact & Location */}
+          <div className="md:col-span-5 flex flex-col justify-between gap-6">
+            <div>
+              <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest block mb-2 font-bold">
+                DIRECT EMAIL INQUIRIES
+              </span>
+              <a
+                href={`mailto:${contactEmail}`}
+                data-text-roll
+                className="text-xl sm:text-2xl lg:text-3xl font-bold font-montserrat text-white hover:text-zinc-300 transition-colors inline-block"
+              >
+                {contactEmail}
+              </a>
+            </div>
+
+            <div className="pt-4">
+              <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest block mb-2 font-bold">
+                OPERATIONAL BASE
+              </span>
+              <p className="text-zinc-300 text-sm font-mono leading-relaxed font-medium">
+                GLOBAL CREATIVE PRACTICE<br />
+                REMOTE & ONSITE DEPLOYMENT WORLDWIDE
+              </p>
+            </div>
           </div>
 
-          {/* Dribbble Pill */}
-          <a
-            href="https://dribbble.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 text-zinc-800 text-xs sm:text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 hover:text-black transition-all duration-200"
-          >
-            <DribbbleIcon className="w-4 h-4 text-zinc-700" />
-            <span>Dribbble</span>
-          </a>
+          {/* Col 2: Services Directory */}
+          <div className="md:col-span-3">
+            <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest block mb-4 font-bold">
+              CAPABILITIES
+            </span>
+            <ul className="flex flex-col gap-2.5 list-none p-0 m-0">
+              {SERVICE_LINKS.map((item) => (
+                <li key={item}>
+                  <span className="text-xs sm:text-sm font-mono text-zinc-300 hover:text-white transition-colors cursor-default font-semibold">
+                    {item}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          {/* Instagram Pill */}
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 text-zinc-800 text-xs sm:text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 hover:text-black transition-all duration-200"
-          >
-            <InstagramIcon className="w-4 h-4 text-zinc-700" />
-            <span>Instagram</span>
-          </a>
+          {/* Col 3: Newsletter & Dispatch */}
+          <div className="md:col-span-4 flex flex-col justify-between">
+            <div>
+              <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest block mb-2 font-bold">
+                STAY CONNECTED
+              </span>
+              <p className="text-zinc-400 text-xs sm:text-sm font-mono leading-relaxed mb-6 font-medium">
+                Receive curated dispatches on UI architecture, motion design, and product engineering.
+              </p>
 
-          {/* LinkedIn Pill */}
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 text-zinc-800 text-xs sm:text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 hover:text-black transition-all duration-200"
-          >
-            <LinkedInIcon className="w-4 h-4 text-zinc-700" />
-            <span>LinkedIn</span>
-          </a>
+              <form onSubmit={handleNewsletterSubmit} className="relative">
+                <div className="flex items-center border-b-2 border-white/30 pb-2 transition-colors focus-within:border-white">
+                  <input
+                    type="email"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    placeholder="Enter your email address"
+                    className="w-full bg-transparent border-none outline-none text-white placeholder-zinc-500 text-xs sm:text-sm font-mono font-medium"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    className="shrink-0 p-2 text-white hover:text-zinc-300 transition-colors bg-transparent border-none cursor-pointer"
+                    aria-label="Subscribe"
+                  >
+                    <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
+                  </button>
+                </div>
 
-          {/* Behance Pill */}
-          <a
-            href="https://behance.net"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 text-zinc-800 text-xs sm:text-sm font-medium shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 hover:text-black transition-all duration-200"
-          >
-            <BehanceIcon className="w-4 h-4 text-zinc-700" />
-            <span>Behance</span>
-          </a>
-        </motion.div>
+                {newsletterStatus === "success" && (
+                  <span className="text-emerald-400 text-xs font-mono mt-2 block font-semibold animate-fade-in">
+                    ✓ Subscribed to dispatch.
+                  </span>
+                )}
+              </form>
+            </div>
+
+            {/* Direct Quick Action Button */}
+            <div className="pt-8">
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className="w-full py-4 rounded-full bg-white text-black text-xs sm:text-sm font-bold font-mono uppercase tracking-widest hover:bg-zinc-200 transition-all cursor-pointer shadow-lg active:scale-98"
+              >
+                REQUEST COLLABORATION PROPOSAL
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        {/* ── 4. Bottom Footer Bar: Copyright & Social Links ── */}
+        <div className="pt-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono text-zinc-500 font-semibold">
+          <div>
+            &copy; {new Date().getFullYear()} ALL RIGHTS RESERVED. CRAFTED WITH OBSESSIVE DISCIPLINE.
+          </div>
+
+          <div className="flex items-center gap-6 sm:gap-8">
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                data-text-roll
+                className="text-zinc-400 hover:text-white transition-colors font-mono tracking-wider no-underline font-bold"
+              >
+                {s.name}
+              </a>
+            ))}
+          </div>
+        </div>
 
       </div>
 
-      {/* ── 6. Interactive Contact Modal Popup ── */}
+      {/* ── Interactive Inquiry Modal ── */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
             {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsModalOpen(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+              className="fixed inset-0 bg-black/85 backdrop-blur-md"
             />
 
-            {/* Modal Card */}
+            {/* Modal Dialog Card */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 20 }}
-              transition={{ type: "spring", stiffness: 350, damping: 28 }}
-              className="relative w-full max-w-lg bg-[#141416] text-white rounded-3xl p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.5)] border border-white/10 z-10"
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
+              className="relative w-full max-w-xl bg-[#16161a] border border-white/20 rounded-[32px] p-8 sm:p-12 shadow-2xl z-10 text-white"
             >
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-montserrat">Let&apos;s Connect</h3>
-                  <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                    Direct Email: <span className="text-white font-mono">{contactEmail}</span>
-                  </p>
-                </div>
-                <button
-                  onClick={() => setIsModalOpen(false)}
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors border-none cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+              {/* Close Button */}
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors border-none cursor-pointer"
+              >
+                <X className="w-5 h-5 stroke-[2.5]" />
+              </button>
+
+              <div className="mb-8">
+                <BuzzworthySectionTag label="INITIATE PROJECT" />
+                <h3 className="text-3xl sm:text-4xl font-extrabold uppercase font-montserrat text-white tracking-tight mt-3">
+                  LET’S CREATE SOMETHING BUZZWORTHY.
+                </h3>
+                <p className="text-zinc-400 text-xs sm:text-sm font-mono mt-2">
+                  Tell us about your project, timeline, and strategic goals.
+                </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                <div>
-                  <label className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Alex Morgan"
-                    required
-                    className="w-full px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-white/30 transition-colors"
-                  />
+              {status.submitted ? (
+                <div className="py-12 flex flex-col items-center justify-center text-center">
+                  <CheckCircle2 className="w-16 h-16 text-white mb-4" />
+                  <h4 className="text-2xl font-bold font-montserrat uppercase text-white">
+                    MESSAGE TRANSMITTED
+                  </h4>
+                  <p className="text-zinc-400 text-xs font-mono mt-2">
+                    We will review your inquiry and reply within 24 hours.
+                  </p>
                 </div>
-
-                <div>
-                  <label className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="alex@company.com"
-                    required
-                    className="w-full px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-white/30 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
-                    Project Details
-                  </label>
-                  <textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={3}
-                    placeholder="Tell me about your project, timeline, and goals..."
-                    required
-                    className="w-full px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-white/30 transition-colors resize-none"
-                  />
-                </div>
-
-                {status.error && (
-                  <div className="text-rose-400 text-xs font-mono bg-rose-500/10 border border-rose-500/20 p-3 rounded-xl">
-                    {status.error}
+              ) : (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                  <div>
+                    <label className="block text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2 font-bold">
+                      YOUR NAME *
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Alex Morgan"
+                      required
+                      className="w-full px-5 py-3.5 rounded-2xl bg-[#09090b] border border-zinc-700 text-white placeholder-zinc-500 text-sm font-mono focus:border-white focus:bg-[#09090b] outline-none transition-all"
+                    />
                   </div>
-                )}
 
-                {status.submitted && (
-                  <div className="text-emerald-400 text-xs font-mono bg-emerald-500/10 border border-emerald-500/20 p-3 rounded-xl flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>Thank you! Your message has been sent successfully.</span>
+                  <div>
+                    <label className="block text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2 font-bold">
+                      EMAIL ADDRESS *
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="alex@company.com"
+                      required
+                      className="w-full px-5 py-3.5 rounded-2xl bg-[#09090b] border border-zinc-700 text-white placeholder-zinc-500 text-sm font-mono focus:border-white focus:bg-[#09090b] outline-none transition-all"
+                    />
                   </div>
-                )}
 
-                <button
-                  type="submit"
-                  disabled={status.submitting}
-                  className="w-full mt-2 py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 font-bold text-sm tracking-wide transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border-none"
-                >
-                  <span>{status.submitting ? "Sending..." : "Send Message"}</span>
-                  <Send className="w-4 h-4" />
-                </button>
-              </form>
+                  <div>
+                    <label className="block text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2 font-bold">
+                      PROJECT DETAILS *
+                    </label>
+                    <textarea
+                      name="message"
+                      rows={4}
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Brief overview of the scope, goals, and desired timeframe..."
+                      required
+                      className="w-full px-5 py-3.5 rounded-2xl bg-[#09090b] border border-zinc-700 text-white placeholder-zinc-500 text-sm font-mono focus:border-white focus:bg-[#09090b] outline-none transition-all resize-none"
+                    />
+                  </div>
+
+                  {status.error && (
+                    <span className="text-red-400 text-xs font-mono">
+                      {status.error}
+                    </span>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={status.submitting}
+                    className="w-full py-4 mt-2 rounded-full bg-white text-black font-bold font-mono text-xs sm:text-sm uppercase tracking-widest hover:bg-zinc-200 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                  >
+                    {status.submitting ? (
+                      <span>TRANSMITTING...</span>
+                    ) : (
+                      <>
+                        <span>TRANSMIT INQUIRY</span>
+                        <Send className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </form>
+              )}
             </motion.div>
           </div>
         )}
       </AnimatePresence>
-    </section>
+    </footer>
   );
 }

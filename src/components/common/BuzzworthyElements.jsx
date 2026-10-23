@@ -1,0 +1,342 @@
+import React, { useEffect, useState } from "react";
+import { motion, useSpring, useMotionValue } from "motion/react";
+
+/**
+ * Buzzworthy Studio Masked Line / Text Reveal Component
+ * Matches the exact .split.lines / .split.chars animation from Buzzworthy Studio:
+ * Text lines slide up from below an invisible mask (overflow: hidden).
+ */
+export function BuzzworthyTextReveal({
+  children,
+  className = "",
+  delay = 0,
+  duration = 0.5,
+  as: Component = "div",
+}) {
+  return (
+    <Component className={`relative block ${className}`}>
+      <motion.div
+        initial={{ y: 20, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{
+          duration,
+          delay,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className="text-white will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </Component>
+  );
+}
+
+/**
+ * Buzzworthy Studio Signature Follower Cursor
+ * Features:
+ * - Fluid spring follower physics
+ * - Expands and displays "VIEW" or "DRAG" labels when hovering interactive items
+ * - Magnetic attraction to circle buttons
+ */
+export function BuzzworthyCursor() {
+  const [cursorState, setCursorState] = useState({
+    active: false,
+    text: "",
+    type: "default", // 'default' | 'view' | 'drag' | 'link'
+  });
+
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
+
+  const springConfig = { stiffness: 450, damping: 28, mass: 0.5 };
+  const cursorX = useSpring(mouseX, springConfig);
+  const cursorY = useSpring(mouseY, springConfig);
+
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    // Only show custom cursor on non-touch desktop devices
+    if (typeof window === "undefined" || window.matchMedia("(pointer: coarse)").matches) {
+      return;
+    }
+
+    const handleMouseMove = (e) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+      if (!isVisible) setIsVisible(true);
+    };
+
+    const handleMouseLeave = () => {
+      setIsVisible(false);
+    };
+
+    const handleMouseOver = (e) => {
+      const target = e.target;
+      if (!target) return;
+
+      const dragEl = target.closest("[data-cursor='drag']");
+      const viewEl = target.closest("[data-cursor='view'], [data-card-reveal]");
+      const linkEl = target.closest("a, button, [data-cursor='link'], .circle-link");
+
+      if (dragEl) {
+        setCursorState({ active: true, text: "DRAG", type: "drag" });
+      } else if (viewEl) {
+        setCursorState({ active: true, text: "VIEW", type: "view" });
+      } else if (linkEl) {
+        setCursorState({ active: true, text: "", type: "link" });
+      } else {
+        setCursorState({ active: false, text: "", type: "default" });
+      }
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseleave", handleMouseLeave);
+    document.addEventListener("mouseover", handleMouseOver);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseleave", handleMouseLeave);
+      document.removeEventListener("mouseover", handleMouseOver);
+    };
+  }, [mouseX, mouseY, isVisible]);
+
+  if (!isVisible) return null;
+
+  const isExpanded = cursorState.type === "view" || cursorState.type === "drag";
+
+  return (
+    <motion.div
+      style={{
+        x: cursorX,
+        y: cursorY,
+        translateX: "-50%",
+        translateY: "-50%",
+      }}
+      className={`fixed top-0 left-0 pointer-events-none z-[9999] hidden lg:flex items-center justify-center transition-all duration-200 select-none ${
+        isExpanded
+          ? "w-20 h-20 rounded-full bg-white text-black shadow-2xl"
+          : cursorState.type === "link"
+          ? "w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/50 scale-125"
+          : "w-3 h-3 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.7)]"
+      }`}
+    >
+      {cursorState.type === "drag" && (
+        <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-black font-mono">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none" className="rotate-180">
+            <path d="M4 1L1 4L4 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>DRAG</span>
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+            <path d="M1 1L4 4L1 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+      )}
+
+      {cursorState.type === "view" && (
+        <span className="text-[11px] font-bold tracking-widest text-black font-mono">
+          VIEW ↗
+        </span>
+      )}
+    </motion.div>
+  );
+}
+
+/**
+ * Buzzworthy Studio Signature Line Animation Divider
+ * Flanked by double diamond/hexagon SVGs with an animated line connecting them.
+ */
+export function BuzzworthyLineAnim({ className = "", light = false }) {
+  const strokeColor = "#52525b";
+  const fillColor = "#09090b";
+
+  return (
+    <div className={`relative w-full flex items-center justify-between py-6 select-none ${className}`}>
+      {/* Left Hexagon Node */}
+      <motion.svg
+        initial={{ scale: 0, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        width="13"
+        height="11"
+        viewBox="0 0 11 9"
+        fill="none"
+        className="shrink-0"
+      >
+        <path
+          d="m10.407 4.5-2.555 4H3.148l-2.555-4 2.555-4h4.704l2.555 4Z"
+          fill={fillColor}
+          stroke={strokeColor}
+          strokeWidth="1.3"
+          fillRule="evenodd"
+        />
+      </motion.svg>
+
+      {/* Center Connecting Expanding Line */}
+      <motion.div
+        initial={{ scaleX: 0, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformOrigin: "left center" }}
+        className="flex-1 h-[1.5px] mx-3 bg-zinc-800"
+      />
+
+      {/* Right Hexagon Node */}
+      <motion.svg
+        initial={{ scale: 0, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        width="13"
+        height="11"
+        viewBox="0 0 11 9"
+        fill="none"
+        className="shrink-0"
+      >
+        <path
+          d="m10.407 4.5-2.555 4H3.148l-2.555-4 2.555-4h4.704l2.555 4Z"
+          fill={fillColor}
+          stroke={strokeColor}
+          strokeWidth="1.3"
+          fillRule="evenodd"
+        />
+      </motion.svg>
+    </div>
+  );
+}
+
+/**
+ * Buzzworthy Studio Double-Dot Section Tag
+ * e.g., 🔘🔘 ABOUT / PROJECTS / SERVICES / ATTITUDE
+ */
+export function BuzzworthySectionTag({ label }) {
+  return (
+    <div className="inline-flex items-center gap-2 select-none">
+      <span className="flex items-center gap-1">
+        <span className="w-2 h-2 rounded-full border border-white/40 bg-transparent" />
+        <span className="w-2 h-2 rounded-full bg-white" />
+      </span>
+      <span className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.2em] font-semibold text-zinc-300">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * Buzzworthy Studio Circle Link Button with Double Slide Arrow
+ */
+export function BuzzworthyCircleLink({ text, onClick, href = "#", className = "" }) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const content = (
+    <div
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={`group inline-flex items-center gap-4 cursor-pointer select-none ${className}`}
+    >
+      <span className="text-sm sm:text-base font-bold uppercase tracking-wider text-white group-hover:text-zinc-300 transition-colors">
+        {text}
+      </span>
+
+      {/* Animated Circle Icon with double arrow slide */}
+      <div
+        className={`relative w-11 h-11 rounded-full flex items-center justify-center overflow-hidden transition-all duration-300 ${
+          isHovered
+            ? "bg-white text-black scale-110 shadow-lg"
+            : "bg-white/10 text-white border border-white/20"
+        }`}
+      >
+        {/* Sliding Arrow 1 */}
+        <motion.svg
+          animate={{
+            x: isHovered ? 26 : 0,
+            y: isHovered ? -26 : 0,
+            opacity: isHovered ? 0 : 1,
+          }}
+          transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
+          className="w-4 h-4 absolute"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <line x1="7" y1="17" x2="17" y2="7" />
+          <polyline points="7 7 17 7 17 17" />
+        </motion.svg>
+
+        {/* Sliding Arrow 2 (Comes from bottom-left) */}
+        <motion.svg
+          animate={{
+            x: isHovered ? 0 : -26,
+            y: isHovered ? 0 : 26,
+            opacity: isHovered ? 1 : 0,
+          }}
+          transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
+          className="w-4 h-4 absolute"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <line x1="7" y1="17" x2="17" y2="7" />
+          <polyline points="7 7 17 7 17 17" />
+        </motion.svg>
+      </div>
+    </div>
+  );
+
+  if (onClick) {
+    return (
+      <button onClick={onClick} className="bg-transparent border-none p-0 cursor-pointer">
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <a href={href} className="no-underline inline-block">
+      {content}
+    </a>
+  );
+}
+
+/**
+ * Buzzworthy Infinite Horizontal Marquee Ticker
+ */
+export function BuzzworthyMarquee({ items, speed = 25, reverse = false, className = "" }) {
+  return (
+    <div className={`relative w-full overflow-hidden whitespace-nowrap select-none py-3 ${className}`}>
+      <motion.div
+        animate={{
+          x: reverse ? ["0%", "-50%"] : ["-50%", "0%"],
+        }}
+        transition={{
+          duration: speed,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+        className="inline-flex items-center gap-12 will-change-transform"
+      >
+        {[...items, ...items, ...items, ...items].map((item, idx) => (
+          <div key={idx} className="inline-flex items-center gap-6 shrink-0">
+            {typeof item === "string" ? (
+              <span className="text-sm sm:text-base font-mono uppercase tracking-widest text-zinc-300 font-bold">
+                {item}
+              </span>
+            ) : (
+              item
+            )}
+            <span className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}

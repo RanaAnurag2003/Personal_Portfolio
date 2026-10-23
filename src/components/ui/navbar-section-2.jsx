@@ -15,7 +15,7 @@ export default function NavbarTwo({ onNavigate }) {
       const el = document.getElementById(id);
       if (el) {
         if (window.__lenis) {
-          window.__lenis.scrollTo(el, { offset: -20 });
+          window.__lenis.scrollTo(el, { offset: -30 });
         } else {
           el.scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -24,59 +24,72 @@ export default function NavbarTwo({ onNavigate }) {
   };
 
   return (
-    <header className="w-full bg-white border-b border-zinc-100 z-50 select-none">
-      <div className="max-w-[1550px] mx-auto px-6 sm:px-10 lg:px-14 py-5 sm:py-6 flex items-center justify-between">
+    <header className="w-full bg-white/95 backdrop-blur-md border-b border-zinc-200/80 z-50 select-none sticky top-0">
+      <div className="max-w-[1550px] mx-auto px-6 sm:px-10 lg:px-14 py-4 sm:py-5 flex items-center justify-between">
         
-        {/* Left: Available for New Project Pill */}
-        <div className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-zinc-200/90 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:border-zinc-300 transition-colors">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shrink-0" />
-          <span className="text-zinc-800 text-xs sm:text-sm font-medium tracking-tight">
-            Available for New Project
+        {/* Left: Available for New Project Pill with Buzzworthy Double Dot */}
+        <div className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-zinc-200 bg-zinc-50/80 shadow-[0_2px_8px_rgba(0,0,0,0.02)] hover:border-zinc-300 transition-colors cursor-default">
+          <span className="flex items-center gap-1">
+            <span className="w-2 h-2 rounded-full border border-zinc-400 bg-transparent" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
+          </span>
+          <span className="text-zinc-800 text-xs sm:text-[13px] font-mono tracking-tight font-medium uppercase">
+            AVAILABLE FOR COMMISSIONS
           </span>
         </div>
 
-        {/* Center: Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-12">
+        {/* Center: Buzzworthy Signature Navigation Links */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-10">
           <button
             onClick={() => scrollTo("projects")}
-            className="text-sm font-medium text-zinc-900 hover:text-black transition-colors bg-transparent border-none cursor-pointer p-0 flex items-center gap-1.5"
+            className="text-xs lg:text-sm font-mono uppercase tracking-widest font-semibold text-zinc-800 hover:text-black transition-colors bg-transparent border-none cursor-pointer p-0 flex items-center gap-1.5"
           >
-            <span>Work</span>
-            <span className="text-zinc-400 font-normal text-xs">[40]</span>
+            <span>WORK</span>
+            <span className="text-zinc-400 text-xs font-normal">[04]</span>
+          </button>
+
+          <button
+            onClick={() => scrollTo("attitude-section")}
+            className="text-xs lg:text-sm font-mono uppercase tracking-widest font-semibold text-zinc-800 hover:text-black transition-colors bg-transparent border-none cursor-pointer p-0 flex items-center gap-1.5"
+          >
+            <span>ATTITUDE</span>
+            <span className="text-zinc-400 text-xs font-normal">[05]</span>
           </button>
 
           <button
             onClick={() => scrollTo("services")}
-            className="text-sm font-medium text-zinc-900 hover:text-black transition-colors bg-transparent border-none cursor-pointer p-0 flex items-center gap-1.5"
+            className="text-xs lg:text-sm font-mono uppercase tracking-widest font-semibold text-zinc-800 hover:text-black transition-colors bg-transparent border-none cursor-pointer p-0 flex items-center gap-1.5"
           >
-            <span>Service</span>
-            <span className="text-zinc-400 font-normal text-xs">[4]</span>
+            <span>SERVICES</span>
+            <span className="text-zinc-400 text-xs font-normal">[04]</span>
           </button>
 
           <button
             onClick={() => scrollTo("experience")}
-            className="text-sm font-medium text-zinc-900 hover:text-black transition-colors bg-transparent border-none cursor-pointer p-0 flex items-center gap-1.5"
+            className="text-xs lg:text-sm font-mono uppercase tracking-widest font-semibold text-zinc-800 hover:text-black transition-colors bg-transparent border-none cursor-pointer p-0 flex items-center gap-1.5"
           >
-            <span>Experience</span>
-            <span className="text-zinc-400 font-normal text-xs">[9y+]</span>
+            <span>EXPERIENCE</span>
+            <span className="text-zinc-400 text-xs font-normal">[9Y+]</span>
           </button>
 
           <button
-            onClick={() => scrollTo("contact")}
-            className="text-sm font-medium text-zinc-900 hover:text-black transition-colors bg-transparent border-none cursor-pointer p-0"
+            onClick={() => scrollTo("testimonials-section")}
+            className="text-xs lg:text-sm font-mono uppercase tracking-widest font-semibold text-zinc-800 hover:text-black transition-colors bg-transparent border-none cursor-pointer p-0"
           >
-            Contact
+            REVIEWS
           </button>
         </nav>
 
-        {/* Right: Let's Talk Button & Mobile Toggle */}
+        {/* Right: Buzzworthy Magnetic "LET'S TALK" Button & Mobile Toggle */}
         <div className="flex items-center gap-3">
           <button
             onClick={() => scrollTo("contact")}
-            className="px-5 sm:px-6 py-2.5 rounded-full bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.12)] transition-all active:scale-95 cursor-pointer border-none group"
+            className="px-5 sm:px-6 py-2.5 rounded-full bg-[#111111] hover:bg-black text-white text-xs sm:text-sm font-mono uppercase tracking-wider font-semibold flex items-center gap-2 shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all active:scale-95 cursor-pointer border-none group"
           >
-            <span>Let's Talk</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>LET'S TALK</span>
+            <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center transition-transform group-hover:rotate-45">
+              <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+            </div>
           </button>
 
           {/* Mobile Hamburger */}
@@ -98,34 +111,48 @@ export default function NavbarTwo({ onNavigate }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-zinc-100 bg-white px-6 py-4 flex flex-col gap-3"
+            className="md:hidden border-t border-zinc-200 bg-white px-6 py-5 flex flex-col gap-3 font-mono"
           >
             <button
               onClick={() => scrollTo("projects")}
-              className="flex items-center justify-between py-2 text-sm font-medium text-zinc-800 text-left bg-transparent border-none cursor-pointer"
+              className="flex items-center justify-between py-2.5 text-xs tracking-wider uppercase font-semibold text-zinc-800 text-left bg-transparent border-none cursor-pointer border-b border-zinc-100"
             >
-              <span>Work</span>
-              <span className="text-zinc-400 text-xs">[40]</span>
+              <span>WORK</span>
+              <span className="text-zinc-400">[04]</span>
+            </button>
+            <button
+              onClick={() => scrollTo("attitude-section")}
+              className="flex items-center justify-between py-2.5 text-xs tracking-wider uppercase font-semibold text-zinc-800 text-left bg-transparent border-none cursor-pointer border-b border-zinc-100"
+            >
+              <span>ATTITUDE</span>
+              <span className="text-zinc-400">[05]</span>
             </button>
             <button
               onClick={() => scrollTo("services")}
-              className="flex items-center justify-between py-2 text-sm font-medium text-zinc-800 text-left bg-transparent border-none cursor-pointer"
+              className="flex items-center justify-between py-2.5 text-xs tracking-wider uppercase font-semibold text-zinc-800 text-left bg-transparent border-none cursor-pointer border-b border-zinc-100"
             >
-              <span>Service</span>
-              <span className="text-zinc-400 text-xs">[4]</span>
+              <span>SERVICES</span>
+              <span className="text-zinc-400">[04]</span>
             </button>
             <button
               onClick={() => scrollTo("experience")}
-              className="flex items-center justify-between py-2 text-sm font-medium text-zinc-800 text-left bg-transparent border-none cursor-pointer"
+              className="flex items-center justify-between py-2.5 text-xs tracking-wider uppercase font-semibold text-zinc-800 text-left bg-transparent border-none cursor-pointer border-b border-zinc-100"
             >
-              <span>Experience</span>
-              <span className="text-zinc-400 text-xs">[9y+]</span>
+              <span>EXPERIENCE</span>
+              <span className="text-zinc-400">[9Y+]</span>
+            </button>
+            <button
+              onClick={() => scrollTo("testimonials-section")}
+              className="flex items-center justify-between py-2.5 text-xs tracking-wider uppercase font-semibold text-zinc-800 text-left bg-transparent border-none cursor-pointer border-b border-zinc-100"
+            >
+              <span>REVIEWS</span>
             </button>
             <button
               onClick={() => scrollTo("contact")}
-              className="flex items-center justify-between py-2 text-sm font-medium text-zinc-800 text-left bg-transparent border-none cursor-pointer"
+              className="flex items-center justify-between py-2.5 text-xs tracking-wider uppercase font-semibold text-black text-left bg-transparent border-none cursor-pointer"
             >
-              <span>Contact</span>
+              <span>LET'S TALK</span>
+              <ArrowUpRight className="w-4 h-4" />
             </button>
           </motion.div>
         )}

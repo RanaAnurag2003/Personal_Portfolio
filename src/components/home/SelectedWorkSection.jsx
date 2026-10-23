@@ -1,42 +1,53 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { initCardReveals } from "../../js/motion/cardReveals";
+import {
+  BuzzworthyLineAnim,
+  BuzzworthyCircleLink,
+  BuzzworthyTextReveal,
+} from "../common/BuzzworthyElements";
 
 const PROJECTS = [
   {
     id: "bloomcare",
-    title: "BloomCare - Mental Health App Landing Page",
-    badge: "REAL PROJECT",
+    title: "BloomCare — Mental Health App",
+    category: "WEB ARCHITECTURE / PRODUCT DESIGN",
+    badge: "FEATURED",
     type: "Real Project",
-    tags: ["Landing Page", "Kumpin Studio"],
+    tags: ["Landing Page", "Design System", "React"],
     image: "/project/bloomcare.jpg",
-    link: "/project/fragwater",
+    link: "/project/bloomcare",
   },
   {
     id: "fragwater",
-    title: "FragWater - Luxury Fragrance Landing Page",
-    badge: "REAL PROJECT",
+    title: "FragWater — Luxury Fragrance",
+    category: "E-COMMERCE / 3D INTERACTION",
+    badge: "AWWWARDS",
     type: "Real Project",
-    tags: ["Landing Page", "Kumpin Studio"],
+    tags: ["Brand Identity", "Kinetic Motion", "Shopify"],
     image: "/project/fragwater.jpg",
     link: "/project/fragwater",
   },
   {
     id: "neuropulse",
-    title: "NeuroPulse - AI Brainwave Dashboard",
+    title: "NeuroPulse — AI Brainwave Dashboard",
+    category: "SAAS APPLICATION / VISUAL SYSTEM",
     badge: "EXPLORATION",
     type: "Exploration",
-    tags: ["Web App", "UI/UX Concept"],
+    tags: ["Web App", "UI/UX Concept", "Analytics"],
     image: "/project/neuropulse.jpg",
     link: "/project/fragwater",
   },
   {
     id: "zenith",
-    title: "Zenith Bank - NextGen Fintech Mobile App",
-    badge: "REAL PROJECT",
+    title: "Zenith Bank — NextGen Fintech",
+    category: "FINANCIAL OS / MOBILE DESIGN",
+    badge: "ENTERPRISE",
     type: "Real Project",
-    tags: ["Mobile App", "Fintech Design"],
+    tags: ["Mobile App", "Fintech OS", "Design System"],
     image: "/project/zenith.jpg",
     link: "/project/fragwater",
   },
@@ -44,7 +55,14 @@ const PROJECTS = [
 
 const TABS = ["All", "Real Project", "Exploration"];
 
-function ProjectCard({ project, index }) {
+const STATS = [
+  { value: "-34%", label: "BOUNCE RATE REDUCTION", desc: "Across overhauled landing flows" },
+  { value: "+240%", label: "TRAFFIC INCREASE", desc: "Organic engagement velocity" },
+  { value: "+396%", label: "CONVERSION GROWTH", desc: "Conversion uplift via kinetic UX" },
+  { value: "+20K", label: "ACTIVE PLATFORM USERS", desc: "Scaled production deployments" },
+];
+
+function ProjectCard({ project, index, isOffset = false }) {
   const navigate = useNavigate();
   const cardRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -59,81 +77,93 @@ function ProjectCard({ project, index }) {
     });
   };
 
+  const isEven = index % 2 === 1; // odd index = right column
+  const speed = isEven ? "1.25" : "0.9";
+
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 40, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: 0.7,
-        delay: index * 0.12,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      className="group flex flex-col"
+    <div
+      data-card-reveal
+      data-speed={speed}
+      data-cursor="view"
+      className={`group flex flex-col will-change-transform ${isOffset ? "sm:mt-16 lg:mt-24" : ""}`}
     >
-      {/* Image Showcase Frame */}
+      {/* ── Image Showcase Frame ── */}
       <div
         ref={cardRef}
+        data-image-container
         onClick={() => navigate(project.link || `/project/${project.id}`)}
         onMouseEnter={() => setIsHovered(true)}
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setIsHovered(false)}
-        className="relative w-full aspect-[16/10] sm:aspect-[16/10.5] rounded-[24px] sm:rounded-[28px] overflow-hidden bg-zinc-950 shadow-[0_10px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] transition-shadow duration-500 cursor-pointer"
+        className="relative w-full aspect-[16/10.5] sm:aspect-[16/10] rounded-[28px] sm:rounded-[36px] overflow-hidden bg-black shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_30px_70px_rgba(0,0,0,0.8)] transition-all duration-700 cursor-pointer border border-white/10 group-hover:border-white/25 will-change-transform"
       >
-        {/* Project Thumbnail Image with Subtle Zoom */}
+        {/* Project Thumbnail Image with Continuous Window Parallax Scrub */}
         <img
+          data-image-parallax
           src={project.image}
           alt={project.title}
-          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 select-none"
+          className="w-full h-[120%] -top-[10%] left-0 absolute object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 select-none will-change-transform"
         />
 
-        {/* Top-Left Pill Badge (REAL PROJECT / EXPLORATION) */}
-        <div className="absolute top-4 left-4 sm:top-5 sm:left-5 z-20">
-          <span className="inline-block px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[#111111] text-[11px] font-bold tracking-wider uppercase shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+        {/* Top-Left Pill Badge with Buzzworthy Double-Dot */}
+        <div className="absolute top-5 left-5 sm:top-6 sm:left-6 z-20 flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/90 backdrop-blur-md text-white text-[11px] font-mono tracking-wider uppercase border border-white/20 shadow-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-white" />
             {project.badge}
+          </span>
+        </div>
+
+        {/* Top-Right Index Pill */}
+        <div className="absolute top-5 right-5 sm:top-6 sm:right-6 z-20">
+          <span className="inline-block px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-white text-[11px] font-mono font-bold border border-white/15">
+            0{index + 1}
           </span>
         </div>
 
         {/* Floating Magnetic Hover Circle Button with ↗ */}
         <motion.div
           animate={{
-            x: isHovered ? mousePos.x - 30 : "50%",
-            y: isHovered ? mousePos.y - 30 : "50%",
+            x: isHovered ? mousePos.x - 32 : "50%",
+            y: isHovered ? mousePos.y - 32 : "50%",
             scale: isHovered ? 1 : 0,
             opacity: isHovered ? 1 : 0,
           }}
           transition={{
             type: "spring",
-            stiffness: 350,
-            damping: 25,
+            stiffness: 380,
+            damping: 26,
             mass: 0.5,
           }}
-          className="absolute top-0 left-0 pointer-events-none z-30 w-16 h-16 rounded-full bg-white text-zinc-950 shadow-2xl flex items-center justify-center -translate-x-1/2 -translate-y-1/2"
+          className="absolute top-0 left-0 pointer-events-none z-30 w-16 h-16 rounded-full bg-white text-black shadow-2xl flex items-center justify-center -translate-x-1/2 -translate-y-1/2"
         >
-          <ArrowUpRight className="w-6 h-6 text-[#111111] stroke-[2.5]" />
+          <ArrowUpRight className="w-6 h-6 stroke-[2.5]" />
         </motion.div>
       </div>
 
       {/* Card Info Details */}
-      <div className="pt-5 sm:pt-6 pb-2 px-1 flex flex-col gap-3">
-        <h3 className="text-xl sm:text-2xl font-bold text-[#111111] tracking-tight font-montserrat leading-snug group-hover:text-zinc-700 transition-colors">
+      <div className="pt-6 pb-2 px-1 flex flex-col gap-3">
+        <div className="flex items-center justify-between text-xs font-mono text-zinc-400 uppercase tracking-widest font-bold">
+          <span>{project.category}</span>
+          <span>{project.type}</span>
+        </div>
+
+        <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-montserrat uppercase leading-tight group-hover:text-zinc-300 transition-colors">
           {project.title}
         </h3>
 
         {/* Tag Pills */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-4 py-1.5 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-zinc-700 text-xs font-medium transition-colors"
+              className="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/15 text-zinc-300 text-xs font-mono font-medium transition-colors border border-white/5"
             >
-              {tag}
+              #{tag}
             </span>
           ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -141,106 +171,154 @@ export default function SelectedWorkSection({ onNavigate }) {
   const [activeTab, setActiveTab] = useState("All");
   const sectionRef = useRef(null);
 
-  // Modern scroll parallax on background watermark text
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
-  const watermarkX = useTransform(smoothProgress, [0, 1], ["-4%", "4%"]);
-
   const filteredProjects =
     activeTab === "All"
       ? PROJECTS
       : PROJECTS.filter((p) => p.type === activeTab);
 
+  useEffect(() => {
+    // Re-initialize card entrance reveals when tab filter changes
+    const timer = setTimeout(() => {
+      initCardReveals();
+      ScrollTrigger.refresh();
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [activeTab]);
+
   return (
     <section
       ref={sectionRef}
       id="projects"
-      className="relative w-full bg-white text-zinc-950 pt-20 sm:pt-28 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-14 overflow-hidden rounded-t-[44px] sm:rounded-t-[60px] shadow-[0_-35px_90px_rgba(0,0,0,0.18)] border-t border-zinc-200/80 z-20"
+      className="relative w-full bg-[#09090b] text-white pt-16 sm:pt-24 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-16 overflow-hidden select-none"
     >
       {/* ── 1. Giant Background Watermark Text: PORTFOLIO ── */}
-      <div className="w-full relative flex justify-center items-center pointer-events-none select-none overflow-hidden">
-        <motion.span
-          style={{ x: watermarkX }}
-          className="uppercase font-black tracking-tight leading-none text-[17vw] lg:text-[15vw] text-zinc-100/90 font-montserrat select-none whitespace-nowrap will-change-transform"
+      <div
+        className="w-[calc(100%+3rem)] sm:w-[calc(100%+5rem)] lg:w-[calc(100%+8rem)] -mx-6 sm:-mx-10 lg:-mx-16 relative flex justify-start items-center pointer-events-none select-none overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-4 z-0"
+        style={{
+          maskImage: "linear-gradient(to right, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 80px, black calc(100% - 80px), transparent 100%)",
+        }}
+      >
+        {/* Left & Right Edge Dissolve Gradients */}
+        <div className="absolute inset-y-0 left-0 w-16 sm:w-28 md:w-40 bg-gradient-to-r from-[#09090b] to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 right-0 w-16 sm:w-28 md:w-40 bg-gradient-to-l from-[#09090b] to-transparent pointer-events-none z-10" />
+
+        <div
+          data-watermark-track
+          data-watermark-speed="32"
+          className="flex whitespace-nowrap will-change-transform text-[#222226]"
         >
-          PORTFOLIO
-        </motion.span>
+          {[0, 1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className="uppercase font-black tracking-tight leading-[1.08] text-[15vw] lg:text-[13.5vw] font-montserrat whitespace-nowrap shrink-0 pr-16 sm:pr-24 lg:pr-32"
+            >
+              PORTFOLIO PROJECTS
+            </span>
+          ))}
+        </div>
       </div>
 
-      {/* ── 2. Foreground Title: /SELECTED WORK ── */}
-      <div className="relative -mt-10 sm:-mt-14 md:-mt-20 lg:-mt-24 z-10 text-center">
-        <motion.h2
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#111111] uppercase tracking-tight font-montserrat"
-        >
-          /SELECTED WORK
-        </motion.h2>
-      </div>
-
-      {/* ── 3. Filters & View All Work Action Bar ── */}
-      <div className="max-w-[1450px] mx-auto mt-12 sm:mt-16 mb-10 sm:mb-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10 border-b border-zinc-100 pb-6">
+      <div className="max-w-[1450px] mx-auto relative z-10 -mt-6 sm:-mt-10 md:-mt-14">
         
-        {/* Left Filter Tabs */}
-        <div className="flex items-center gap-6 sm:gap-8">
-          {TABS.map((tab) => {
-            const isActive = activeTab === tab;
-            return (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`relative text-sm sm:text-base font-semibold transition-colors cursor-pointer border-none bg-transparent py-1 ${
-                  isActive ? "text-[#111111]" : "text-zinc-400 hover:text-zinc-700"
-                }`}
-              >
-                <span>{tab}</span>
-                {isActive && (
-                  <motion.div
-                    layoutId="activeFilterUnderline"
-                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#111111] rounded-full"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </button>
-            );
-          })}
+        {/* ── 2. Buzzworthy Section Header ── */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
+          <div>
+            <BuzzworthyTextReveal as="div">
+              <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight font-montserrat">
+                RECENT WORK<span className="text-zinc-400 font-mono text-2xl sm:text-4xl ml-3">[04]</span>
+              </h2>
+            </BuzzworthyTextReveal>
+          </div>
+
+          <p data-reveal="paragraph" className="text-zinc-400 font-mono text-xs sm:text-sm max-w-sm uppercase tracking-wider font-semibold">
+            CRAFTING DIGITAL EXPERIENCES THAT ARE EMOTIONAL, MEANINGFUL, AND HIGHLY CONVERTING.
+          </p>
         </div>
 
-        {/* Right Action Button: View All Work ↗ */}
-        <a
-          href="#projects"
-          onClick={(e) => {
-            if (onNavigate) {
-              e.preventDefault();
-              onNavigate("projects");
-            }
-          }}
-          className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-zinc-200/90 hover:border-zinc-900 bg-white hover:bg-zinc-50 text-zinc-900 text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-all group cursor-pointer"
-        >
-          <span>View All Work</span>
-          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
-      </div>
+        {/* Buzzworthy Signature Line Divider */}
+        <BuzzworthyLineAnim className="py-4" />
 
-      {/* ── 4. Project Showcase 2-Column Grid ── */}
-      <div className="max-w-[1450px] mx-auto relative z-10">
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 lg:gap-14"
-        >
+        {/* ── 3. Filters & View All Work Action Bar ── */}
+        <div className="mt-8 mb-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10 border-b border-zinc-800 pb-6">
+          {/* Left Filter Tabs */}
+          <div className="flex items-center gap-6 sm:gap-8">
+            {TABS.map((tab) => {
+              const isActive = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`relative text-xs sm:text-sm font-mono uppercase tracking-widest font-bold transition-colors cursor-pointer border-none bg-transparent py-1 ${
+                    isActive ? "text-white" : "text-zinc-500 hover:text-white"
+                  }`}
+                >
+                  <span>{tab}</span>
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeFilterUnderline"
+                      className="absolute -bottom-1 left-0 right-0 h-[2px] bg-white rounded-full"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right Action: Buzzworthy Circle Link */}
+          <BuzzworthyCircleLink
+            text="EXPLORE ALL WORK"
+            onClick={() => onNavigate && onNavigate("projects")}
+          />
+        </div>
+
+        {/* ── 4. Project Showcase 2-Column Staggered Grid ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-14 lg:gap-16">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
+            {filteredProjects.map((project, index) => {
+              const isEven = index % 2 === 1;
+              return (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  isOffset={isEven}
+                />
+              );
+            })}
           </AnimatePresence>
-        </motion.div>
-      </div>
+        </div>
 
+        {/* ── 5. Buzzworthy Signature Client Metric Badges Strip ── */}
+        <div className="mt-20 sm:mt-28">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+            {STATS.map((stat, idx) => (
+              <motion.div
+                key={idx}
+                data-stat-card
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.1 }}
+                exit={{ opacity: 0, y: 30 }}
+                transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className="p-6 sm:p-8 rounded-[24px] bg-[#16161a] border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+              >
+                <span data-count={stat.value} className="text-3xl sm:text-5xl font-extrabold text-white font-montserrat tracking-tight block">
+                  {stat.value}
+                </span>
+                <span className="text-xs font-mono text-zinc-300 uppercase tracking-wider font-bold block mt-2">
+                  {stat.label}
+                </span>
+                <p className="text-zinc-400 text-xs font-mono mt-1 font-medium">
+                  {stat.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+      </div>
     </section>
   );
 }

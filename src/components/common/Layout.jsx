@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import Lenis from "lenis";
-import Navbar from "./Navbar";
-import { pageForPath, useAppNavigate } from "../../navigation";
+import { BuzzworthyCursor } from "./BuzzworthyElements";
+import BuzzworthyTVFrame from "./BuzzworthyTVFrame";
+import { useAppNavigate } from "../../navigation";
+import { initMotion, destroyMotion } from "../../js/motion";
 
 /** Restores the scroll position on navigation, honouring "/path#anchor" links with Lenis support. */
 function ScrollToTop() {
@@ -13,7 +14,7 @@ function ScrollToTop() {
       const target = document.querySelector(hash);
       if (target) {
         if (window.__lenis) {
-          window.__lenis.scrollTo(target, { offset: -80 });
+          window.__lenis.scrollTo(target, { offset: -30 });
         } else {
           target.scrollIntoView({ behavior: "smooth" });
         }
@@ -30,42 +31,34 @@ function ScrollToTop() {
   return null;
 }
 
-/** Chrome shared by every route: navbar on top, page in the middle, footer below with global Lenis smooth scrolling. */
+/** Chrome shared by every route: TV screen container outline, follower cursor, and unified GSAP + Lenis motion layer. */
 export default function Layout() {
-  const { pathname } = useLocation();
   const onNavigate = useAppNavigate();
+  const location = useLocation();
 
   useEffect(() => {
-    // Global Lenis smooth scrolling configuration
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-    });
-
-    let animationFrameId;
-    function raf(time) {
-      lenis.raf(time);
-      animationFrameId = requestAnimationFrame(raf);
-    }
-    animationFrameId = requestAnimationFrame(raf);
-
-    window.__lenis = lenis;
+    // Initialize award-winning agency motion layer (Lenis, GSAP ScrollTrigger, reveals, parallax)
+    const motion = initMotion();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      lenis.destroy();
-      delete window.__lenis;
+      destroyMotion();
     };
-  }, []);
+  }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white">
+    <div className="relative min-h-screen bg-[#09090b] text-white selection:bg-white selection:text-black overflow-x-hidden">
+      {/* Buzzworthy Custom Follower Cursor */}
+      <BuzzworthyCursor />
+
+      {/* Buzzworthy Fixed Television Container Outline & Fixed Corner Chrome */}
+      <BuzzworthyTVFrame onNavigate={onNavigate} />
+
       <ScrollToTop />
-      <Navbar onNavigate={onNavigate} currentPage={pageForPath(pathname)} />
-      <Outlet context={{ onNavigate }} />
+      
+      {/* Scrollable Website Canvas (Inner TV section completely black) */}
+      <main id="smooth-wrapper" className="w-full relative bg-[#09090b] text-white px-2 sm:px-3 md:px-4 lg:px-5">
+        <Outlet context={{ onNavigate }} />
+      </main>
     </div>
   );
 }
-

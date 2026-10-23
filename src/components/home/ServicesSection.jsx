@@ -1,78 +1,97 @@
 import React, { useState, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-react";
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import {
+  BuzzworthySectionTag,
+  BuzzworthyLineAnim,
+  BuzzworthyCircleLink,
+  BuzzworthyTextReveal,
+} from "../common/BuzzworthyElements";
 
 const SERVICES_DATA = [
   {
     id: "uiux",
-    title: "UIUX DESIGN",
-    description: "Designing clear and scalable interfaces for dashboards, mobile apps, and websites.",
+    num: "01",
+    title: "UI/UX ARCHITECTURE",
+    role: "Product Strategy & Visual Systems",
+    desc: "Designing high-conversion digital experiences, scalable design systems, and responsive web applications with uncompromising structural fidelity.",
+    badge: "STRATEGY & DESIGN",
     image: "/services/uiux.jpg",
   },
   {
     id: "webdev",
-    title: "WEB DESIGN & DEV",
-    description: "Building ultra-fast modern web experiences with kinetic interactions and clean code.",
+    num: "02",
+    title: "FRONT-END ENGINEERING",
+    role: "Creative Engineering & Motion Dev",
+    badge: "REACT & NEXT.JS",
+    desc: "Developing ultra-fast, kinetic web experiences using modern React, Vite, and buttery GSAP / Framer Motion micro-interactions.",
     image: "/services/webdev.jpg",
   },
   {
     id: "branding",
-    title: "BRANDING",
-    description: "Crafting memorable visual identities, typography guidelines, and brand systems.",
+    num: "03",
+    title: "BRAND IDENTITY & SYSTEM",
+    role: "Visual Identity & Design Tokens",
+    badge: "BRAND ARCHITECTURE",
+    desc: "Crafting distinct visual identities, mathematical typography hierarchies, and cohesive design tokens that elevate brand equity.",
     image: "/services/branding.jpg",
   },
   {
     id: "motion",
-    title: "MOTION & 3D",
-    description: "Elevating interfaces with immersive 3D canvas visuals and fluid micro-interactions.",
+    num: "04",
+    title: "MOTION DESIGN & 3D",
+    role: "WebGL Shaders & Kinetic Momentum",
+    badge: "3D & VISCERAL UX",
+    desc: "Infusing web applications with living 3D canvas visuals, custom shaders, and visceral kinetic momentum that keeps users captivated.",
     image: "/services/motion.jpg",
   },
 ];
 
-export default function ServicesSection({ onNavigate: _onNavigate }) {
+export default function ServicesSection({ onNavigate }) {
   const [activeId, setActiveId] = useState(null);
   const sectionRef = useRef(null);
-
-  // Modern scroll parallax on background watermark text
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
-  const watermarkX = useTransform(smoothProgress, [0, 1], ["4%", "-4%"]);
 
   return (
     <section
       ref={sectionRef}
       id="services"
-      className="relative w-full bg-white text-zinc-950 pt-20 sm:pt-28 pb-44 sm:pb-60 md:pb-72 px-6 sm:px-10 lg:px-14 overflow-visible rounded-t-[44px] sm:rounded-t-[60px] shadow-[0_-35px_90px_rgba(0,0,0,0.20)] border-t border-zinc-200/80 z-20"
+      className="relative w-full bg-[#09090b] text-white pt-16 sm:pt-24 pb-32 sm:pb-40 px-6 sm:px-10 lg:px-16 overflow-visible select-none border-t border-zinc-800"
     >
-      <div className="max-w-[1450px] mx-auto relative overflow-visible">
+      {/* ── 1. Giant Background Watermark Text: SERVICES ── */}
+      <div className="w-full relative flex justify-start items-center pointer-events-none select-none overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-4 px-6 sm:px-10 lg:px-16 z-0">
+        <span
+          data-watermark-text
+          className="uppercase font-black tracking-tight leading-[1.08] text-[15vw] lg:text-[13.5vw] text-[#222226] font-montserrat whitespace-nowrap will-change-transform block"
+        >
+          SERVICES CAPABILITIES
+        </span>
+      </div>
+
+      <div className="max-w-[1450px] mx-auto relative z-10 -mt-6 sm:-mt-10 md:-mt-14">
         
-        {/* ── 1. Giant Background Watermark Text: SERVICE ── */}
-        <div className="w-full relative flex justify-start items-center pointer-events-none select-none overflow-hidden -ml-2 sm:-ml-4">
-          <motion.span
-            style={{ x: watermarkX }}
-            className="uppercase font-black tracking-tight leading-none text-[17vw] lg:text-[15vw] text-zinc-100/90 font-montserrat select-none whitespace-nowrap will-change-transform"
-          >
-            SERVICE
-          </motion.span>
+        {/* ── 2. Header Block ── */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
+          <div>
+            <BuzzworthySectionTag label="CORE EXPERTISE & SERVICES" />
+            <div className="mt-4">
+              <BuzzworthyTextReveal as="div">
+                <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight font-montserrat">
+                  SERVICES<span className="text-zinc-400 font-mono text-2xl sm:text-4xl ml-3">[04]</span>
+                </h2>
+              </BuzzworthyTextReveal>
+            </div>
+          </div>
+
+          <BuzzworthyCircleLink
+            text="START A PROJECT"
+            onClick={() => onNavigate && onNavigate("contact")}
+          />
         </div>
 
-        {/* ── 2. Foreground Section Title: /SERVICE ── */}
-        <div className="relative -mt-10 sm:-mt-14 md:-mt-20 lg:-mt-24 z-10 text-left mb-12 sm:mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#111111] uppercase tracking-tight font-montserrat"
-          >
-            /SERVICE
-          </motion.h2>
-        </div>
+        {/* Buzzworthy Signature Line Divider */}
+        <BuzzworthyLineAnim className="py-4" />
 
-        {/* ── 3. Interactive Services Rows with Floating Tilted Preview ── */}
+        {/* ── 3. Interactive Services Rows (Sized & Styled Identically to ExperienceSection) ── */}
         <div
           onMouseLeave={() => setActiveId(null)}
           className="relative z-10 flex flex-col overflow-visible"
@@ -83,102 +102,43 @@ export default function ServicesSection({ onNavigate: _onNavigate }) {
             return (
               <motion.div
                 key={srv.id}
-                layout
+                data-service-item
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  layout: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-                  opacity: { duration: 0.5, delay: idx * 0.08 },
-                }}
+                viewport={{ once: false, amount: 0.1 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ duration: 0.35, delay: idx * 0.03 }}
                 onMouseEnter={() => setActiveId(srv.id)}
                 onClick={() => setActiveId((prev) => (prev === srv.id ? null : srv.id))}
-                className="relative w-full cursor-pointer select-none py-7 sm:py-8 px-6 sm:px-10 my-1 sm:my-1.5 rounded-[20px] sm:rounded-[24px]"
+                className="relative w-full cursor-pointer select-none py-8 sm:py-10 px-4 sm:px-6 border-b border-zinc-800 group transition-colors duration-200 hover:bg-zinc-900/40"
+                data-cursor="view"
               >
-                {/* ── Smooth Charcoal Background Card ── */}
-                <AnimatePresence>
-                  {isHovered && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 bg-[#333333] rounded-[20px] sm:rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] -z-0 pointer-events-none will-change-transform"
-                    />
-                  )}
-                </AnimatePresence>
-
-                {/* ── Inactive Divider Line ── */}
-                <div
-                  className={`absolute -bottom-1 sm:-bottom-1.5 left-6 sm:left-10 right-6 sm:right-10 h-px bg-zinc-200/80 transition-opacity duration-200 pointer-events-none ${
-                    isHovered || activeId === SERVICES_DATA[idx + 1]?.id || idx === SERVICES_DATA.length - 1
-                      ? "opacity-0"
-                      : "opacity-100"
-                  }`}
-                />
-
-                {/* ── Row Content ── */}
-                <div className="relative z-10 flex items-center justify-between w-full">
-                  {/* Title & Description Container */}
-                  <div className="flex flex-col pr-6 sm:pr-8">
-                    <motion.h3
-                      animate={{
-                        color: isHovered ? "#ffffff" : "#111111",
-                      }}
-                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      className="uppercase font-bold tracking-tight text-2xl sm:text-4xl md:text-5xl font-montserrat select-none"
-                    >
-                      {srv.title}
-                    </motion.h3>
-
-                    {/* Smooth Accordion Description */}
-                    <AnimatePresence initial={false}>
-                      {isHovered && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{
-                            height: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-                            opacity: { duration: 0.25, ease: "linear" },
-                          }}
-                          className="overflow-hidden"
-                        >
-                          <p className="text-zinc-300 text-xs sm:text-sm md:text-[15px] font-normal pt-2.5 leading-relaxed max-w-md sm:max-w-lg select-none">
-                            {srv.description}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                {/* Row Content */}
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 w-full">
+                  {/* Left: Number, Title, Subtitle, Description */}
+                  <div className="flex items-start gap-4 sm:gap-8">
+                    <span className="text-xs sm:text-sm font-mono text-zinc-400 group-hover:text-white font-bold pt-1 transition-colors">
+                      {srv.num}
+                    </span>
+                    <div>
+                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white uppercase font-montserrat transition-colors group-hover:text-zinc-300">
+                        {srv.title}
+                      </h3>
+                      <p className="text-zinc-300 text-sm sm:text-base font-medium mt-1">
+                        {srv.role}
+                      </p>
+                      <p className="text-zinc-400 text-xs sm:text-sm mt-1 max-w-md hidden sm:block">
+                        {srv.desc}
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Right Icon: Morphing Arrow ↗ / Close ✕ */}
-                  <div className="relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center shrink-0">
-                    <motion.div
-                      initial={false}
-                      animate={{
-                        opacity: isHovered ? 0 : 1,
-                        rotate: isHovered ? 45 : 0,
-                        scale: isHovered ? 0.7 : 1,
-                      }}
-                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute text-[#111111] flex items-center justify-center pointer-events-none"
-                    >
-                      <ArrowUpRight className="w-6 h-6 sm:w-8 sm:h-8 stroke-[2]" />
-                    </motion.div>
-
-                    <motion.div
-                      initial={false}
-                      animate={{
-                        opacity: isHovered ? 1 : 0,
-                        rotate: isHovered ? 0 : -45,
-                        scale: isHovered ? 1 : 0.7,
-                      }}
-                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute text-white flex items-center justify-center pointer-events-none"
-                    >
-                      <X className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2]" />
-                    </motion.div>
+                  {/* Right: Badge Pill + Arrow */}
+                  <div className="shrink-0 flex items-center gap-4">
+                    <span className="px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-mono uppercase tracking-wider whitespace-nowrap font-semibold flex items-center gap-2 group-hover:bg-white group-hover:text-black transition-all">
+                      <span>{srv.badge}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                    </span>
                   </div>
                 </div>
 
@@ -187,7 +147,7 @@ export default function ServicesSection({ onNavigate: _onNavigate }) {
                   {isHovered && (
                     <motion.div
                       initial={{ opacity: 0, scale: 0.88, y: 18, rotate: 2 }}
-                      animate={{ opacity: 1, scale: 1, y: 0, rotate: 7 }}
+                      animate={{ opacity: 1, scale: 1, y: 0, rotate: 6 }}
                       exit={{ opacity: 0, scale: 0.88, y: 12, rotate: 2 }}
                       transition={{
                         type: "spring",
@@ -195,9 +155,9 @@ export default function ServicesSection({ onNavigate: _onNavigate }) {
                         damping: 24,
                         mass: 0.65,
                       }}
-                      className="absolute right-14 sm:right-20 md:right-28 lg:right-32 -top-12 sm:-top-16 md:-top-20 z-40 pointer-events-none hidden sm:block will-change-transform"
+                      className="absolute right-12 sm:right-24 md:right-36 lg:right-48 -top-14 sm:-top-18 md:-top-24 z-40 pointer-events-none hidden sm:block will-change-transform"
                     >
-                      <div className="w-56 sm:w-68 md:w-76 lg:w-84 aspect-[16/10] rounded-[18px] sm:rounded-[22px] overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.45)] border-4 sm:border-[6px] border-white bg-white">
+                      <div className="w-60 sm:w-72 md:w-80 lg:w-92 aspect-[16/10] rounded-[22px] sm:rounded-[26px] overflow-hidden shadow-[0_35px_80px_rgba(0,0,0,0.8)] border-4 sm:border-[6px] border-zinc-800 bg-[#16161a]">
                         <img
                           src={srv.image}
                           alt={`${srv.title} Preview`}
