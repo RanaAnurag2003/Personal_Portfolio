@@ -18,7 +18,7 @@ const SERVICES_LIST = [
 ];
 
 const SOCIAL_LINKS = [
-  { name: "Linkedin", href: "https://www.linkedin.com/in/prince-kumar-patel" },
+  { name: "Linkedin", href: "https://www.linkedin.com/company/probey" },
   { name: "Instagram", href: "https://instagram.com" },
   { name: "Twitter", href: "https://twitter.com" },
   { name: "Behance", href: "https://behance.net" },
@@ -94,25 +94,25 @@ export default function ContactSection({ onNavigate }) {
     <>
       <footer
         id="footer"
-        className="relative w-full bg-[#09090b] text-white pt-24 sm:pt-36 pb-16 sm:pb-24 px-6 sm:px-10 lg:px-16 overflow-hidden select-none border-t border-white/10"
+        className="relative w-full bg-transparent text-white pt-24 sm:pt-36 pb-16 sm:pb-24 px-6 sm:px-10 lg:px-16 overflow-hidden select-none"
       >
         <div className="max-w-[1440px] mx-auto">
           
-          {/* ── 1. Top Oversized Headline: LET'S TALK ── */}
+          {/* ── 1. Top Oversized Headline: LET'S TALK with red TALK. ── */}
           <div className="mb-10 sm:mb-16">
             <button
               onClick={handleOpenModal}
               className="group flex items-center gap-4 text-left cursor-pointer bg-transparent border-none p-0 w-full"
             >
-              <h2 className="font-buzzworthy text-6xl sm:text-8xl md:text-9xl lg:text-[11.5vw] uppercase tracking-tight text-white group-hover:text-zinc-300 transition-colors leading-none flex items-center gap-4 sm:gap-8">
-                <span>LET’S TALK</span>
-                <span className="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-white inline-block transition-transform group-hover:scale-125" />
+              <h2 className="font-buzzworthy text-6xl sm:text-8xl md:text-9xl lg:text-[11.5vw] uppercase tracking-tight leading-none flex items-center gap-4 sm:gap-8">
+                <span className="text-white">LET’S </span>
+                <span className="text-[#ef4444] transition-colors duration-200">
+                  TALK
+                  <span className="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-[#ef4444] inline-block ml-3 sm:ml-5 mb-1 transition-transform group-hover:scale-125" />
+                </span>
               </h2>
             </button>
           </div>
-
-          {/* Hexagon Line Divider */}
-          <BuzzworthyLineAnim className="mb-14 sm:mb-20" />
 
           {/* ── 2. Editorial 3-Column Grid: Studio (Left), Services (Center), Services/Work (Right) ── */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-16 sm:mb-24">
@@ -124,16 +124,16 @@ export default function ContactSection({ onNavigate }) {
                   onClick={() => scrollTo("intro")}
                   className="group flex items-center gap-3 text-left cursor-pointer bg-transparent border-none p-0"
                 >
-                  <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-zinc-300 transition-colors leading-none">
+                  <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-[#ef4444] transition-colors duration-200 leading-none">
                     Studio
-                    <span className="w-2.5 h-2.5 rounded-full bg-white inline-block ml-3 mb-1" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white group-hover:bg-[#ef4444] transition-colors duration-200 inline-block ml-3 mb-1" />
                   </h3>
                 </button>
 
                 <address className="mt-8 not-italic text-xs sm:text-sm font-mono tracking-[0.16em] uppercase text-zinc-400 leading-loose">
                   Bangalore, Karnataka, India<br />
                   Global Operating Studio<br />
-                  patelprince9012@gmail.com
+                  <a href="mailto:probey@gmail.com" className="hover:text-[#ef4444] transition-colors duration-200">probey@gmail.com</a>
                 </address>
               </div>
             </div>
@@ -145,7 +145,7 @@ export default function ContactSection({ onNavigate }) {
                   <li key={idx}>
                     <button
                       onClick={handleOpenModal}
-                      className="hover:text-white transition-colors cursor-pointer text-left bg-transparent border-none p-0 uppercase"
+                      className="hover:text-[#ef4444] transition-colors duration-200 cursor-pointer text-left bg-transparent border-none p-0 uppercase"
                     >
                       {srv}
                     </button>
@@ -161,23 +161,20 @@ export default function ContactSection({ onNavigate }) {
                 onClick={handleOpenModal}
                 className="group flex items-center justify-start lg:justify-end gap-3 text-left cursor-pointer bg-transparent border-none p-0"
               >
-                <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-zinc-300 transition-colors leading-none text-right">
+                <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-[#ef4444] transition-colors duration-200 leading-none text-right">
                   Services
-                  <span className="w-2.5 h-2.5 rounded-full bg-white inline-block ml-3 mb-1" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white group-hover:bg-[#ef4444] transition-colors duration-200 inline-block ml-3 mb-1" />
                 </h3>
               </button>
-
-              {/* Middle Hexagon Divider */}
-              <BuzzworthyLineAnim />
 
               {/* Giant WORK Link */}
               <button
                 onClick={() => scrollTo("work")}
                 className="group flex items-center justify-start lg:justify-end gap-3 text-left cursor-pointer bg-transparent border-none p-0"
               >
-                <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-zinc-300 transition-colors leading-none text-right">
+                <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-[#ef4444] transition-colors duration-200 leading-none text-right">
                   Work
-                  <span className="w-2.5 h-2.5 rounded-full bg-white inline-block ml-3 mb-1" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white group-hover:bg-[#ef4444] transition-colors duration-200 inline-block ml-3 mb-1" />
                 </h3>
               </button>
             </div>
@@ -188,7 +185,7 @@ export default function ContactSection({ onNavigate }) {
             
             {/* Newsletter Dispatch Form (bs-xl-5) */}
             <div className="lg:col-span-5">
-              <h4 className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-zinc-400 mb-4">
+              <h4 className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-zinc-400 hover:text-[#ef4444] transition-colors duration-200 mb-4 cursor-default">
                 Newsletter
               </h4>
               <form onSubmit={handleNewsletterSubmit} className="relative flex items-center">
@@ -198,18 +195,18 @@ export default function ContactSection({ onNavigate }) {
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   required
-                  className="w-full bg-transparent border-b border-white/30 focus:border-white py-2 text-xs sm:text-sm font-mono tracking-wider text-white placeholder-zinc-600 outline-none transition-colors pr-10"
+                  className="w-full bg-transparent border-b border-white/30 focus:border-[#ef4444] py-2 text-xs sm:text-sm font-mono tracking-wider text-white placeholder-zinc-600 outline-none transition-colors pr-10"
                 />
                 <button
                   type="submit"
-                  className="absolute right-0 top-1/2 -translate-y-1/2 text-white hover:text-zinc-300 transition-colors bg-transparent border-none cursor-pointer p-1"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 text-white hover:text-[#ef4444] transition-colors duration-200 bg-transparent border-none cursor-pointer p-1"
                   title="Subscribe"
                 >
                   <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
                 </button>
               </form>
               {subscribed && (
-                <span className="block mt-2 text-[11px] font-mono text-white tracking-widest uppercase">
+                <span className="block mt-2 text-[11px] font-mono text-[#ef4444] tracking-widest uppercase">
                   ✓ Successfully Subscribed
                 </span>
               )}
@@ -217,8 +214,8 @@ export default function ContactSection({ onNavigate }) {
 
             {/* Copyright & Social Links (bs-xl-7) */}
             <div className="lg:col-span-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-              <small className="text-xs font-mono uppercase tracking-[0.18em] text-zinc-500">
-                &copy;2026 Prince Kumar Patel
+              <small className="text-xs font-mono uppercase tracking-[0.18em] text-zinc-500 hover:text-[#ef4444] transition-colors duration-200 cursor-default">
+                &copy;2026 Probey
               </small>
 
               <ul className="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.18em] text-zinc-400">
@@ -228,7 +225,7 @@ export default function ContactSection({ onNavigate }) {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors"
+                      className="hover:text-[#ef4444] transition-colors duration-200"
                     >
                       {s.name}
                     </a>

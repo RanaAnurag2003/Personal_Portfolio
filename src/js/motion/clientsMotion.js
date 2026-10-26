@@ -60,15 +60,15 @@ export function initClientsMotion(isReducedMotion = false) {
   const getContainerWidth = () => section.clientWidth;
   
   const getTopScrollDistance = () => {
-    return Math.max(800, rowTop.scrollWidth - getContainerWidth() + 120);
+    return Math.max(900, rowTop.scrollWidth - getContainerWidth() + 160);
   };
 
   const getBottomScrollDistance = () => {
-    return Math.max(800, rowBottom.scrollWidth - getContainerWidth() + 120);
+    return Math.max(900, rowBottom.scrollWidth - getContainerWidth() + 160);
   };
 
   const getPinDuration = () => {
-    return Math.max(1500, Math.round(getTopScrollDistance() * 1.15));
+    return Math.max(1600, Math.round(getTopScrollDistance() * 1.15));
   };
 
   // Set initial positions:
@@ -77,6 +77,10 @@ export function initClientsMotion(isReducedMotion = false) {
   gsap.set(rowTop, { x: 30 });
   gsap.set(rowBottom, { x: () => -getBottomScrollDistance() });
 
+  // Clean Pin at Top:
+  // Starts horizontal scrolling immediately as the section reaches top top,
+  // preventing the section from scrolling too far up ("upside") and ensuring
+  // the entire "JOIN THE FAMILY." header and line divider remain completely visible in frame.
   clientsTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: section,
@@ -84,7 +88,7 @@ export function initClientsMotion(isReducedMotion = false) {
       pinSpacing: true,
       start: "top top",
       end: () => `+=${getPinDuration()}`,
-      scrub: 1.2,
+      scrub: 0.35,
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },

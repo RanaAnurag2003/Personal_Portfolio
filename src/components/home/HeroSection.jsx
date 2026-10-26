@@ -104,12 +104,63 @@ export default function HeroSection({ onNavigate }) {
     <section 
       id="hero"
       ref={sectionRef} 
-      className="relative w-full h-full min-h-[calc(100vh-8px)] sm:min-h-[calc(100vh-12px)] md:min-h-[calc(100vh-16px)] lg:min-h-[calc(100vh-20px)] bg-[#09090b] text-white overflow-hidden select-none flex flex-col justify-between pt-3 sm:pt-4 md:pt-5"
+      className="relative w-full h-full min-h-[calc(100vh-8px)] sm:min-h-[calc(100vh-12px)] md:min-h-[calc(100vh-16px)] lg:min-h-[calc(100vh-20px)] bg-transparent text-white overflow-hidden select-none flex flex-col justify-between pt-3 sm:pt-4 md:pt-5"
     >
       
-      {/* ── 1. Background Typography: PRINCE (Top), KUMAR (Left), PATEL (Right) with Scroll Parallax ── */}
+      {/* ── 0. Red Orbital Lines & Celestial Backlight Atmosphere ── */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
+        {/* Responsive SVG Orbital Paths */}
+        <svg 
+          viewBox="0 0 1440 900" 
+          fill="none" 
+          xmlns="http://www.w3.org/2000/svg" 
+          className="w-full h-full object-cover"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <defs>
+            {/* Soft Red Filter */}
+            <filter id="heroRedGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            {/* Intense Point Glow */}
+            <filter id="heroRedPointGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="7" result="blur1" />
+              <feGaussianBlur stdDeviation="2.5" result="blur2" />
+              <feMerge>
+                <feMergeNode in="blur1" />
+                <feMergeNode in="blur2" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="heroRedFadeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ef4444" stopOpacity="0.95" />
+              <stop offset="65%" stopColor="#ef4444" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#dc2626" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+
+          {/* 1. Top-Right Sweeping Red Arc */}
+          <path 
+            d="M 1180 0 C 1240 130 1330 220 1440 260" 
+            stroke="url(#heroRedFadeGrad)" 
+            strokeWidth="2" 
+            filter="url(#heroRedGlow)" 
+          />
+          
+          {/* Glowing Red Node Dot on Top-Right Arc */}
+          <circle cx="1368" cy="226" r="11" fill="#ef4444" fillOpacity="0.35" filter="url(#heroRedPointGlow)" />
+          <circle cx="1368" cy="226" r="5" fill="#ef4444" filter="url(#heroRedPointGlow)" />
+          <circle cx="1368" cy="226" r="2.5" fill="#ffffff" />
+        </svg>
+      </div>
       
-      {/* Top: PRINCE - Positioned above the person's head */}
+      {/* ── 1. Background Typography: PROBEY with Scroll Parallax ── */}
+      
+      {/* Top: PROBEY - Positioned above the person's head */}
       <motion.div 
         style={{ y: bgTextY }}
         className="w-full relative z-0 flex justify-center items-center pointer-events-none px-4 pt-1 sm:pt-2 md:pt-2.5 translate-y-[1px] sm:translate-y-[0px] md:translate-y-[-2px] translate-x-1.5 sm:translate-x-2"
@@ -127,17 +178,17 @@ export default function HeroSection({ onNavigate }) {
             }}
             className="transition-all inline-block"
           >
-            PRINCE
+            PROBEY
           </span>
         </motion.h1>
       </motion.div>
 
-      {/* Middle Flanks: KUMAR on the left & PATEL on the right */}
+      {/* Middle Flanks: DIGITAL on the left & STUDIO on the right */}
       <motion.div 
         style={{ y: bgTextY }}
         className="absolute top-[41%] sm:top-[39%] md:top-[37%] lg:top-[37%] inset-x-0 z-0 flex justify-between items-center pointer-events-none px-4 sm:px-8 md:px-12 lg:px-16 select-none"
       >
-        {/* KUMAR: Left side with crisp white outline */}
+        {/* DIGITAL: Left side with crisp white outline */}
         <motion.span
           initial={{ opacity: 0, x: -180 }}
           animate={{ opacity: 1, x: 0 }}
@@ -148,17 +199,17 @@ export default function HeroSection({ onNavigate }) {
           }}
           className="uppercase font-black tracking-tight leading-none text-[46px] sm:text-[58px] md:text-[70px] lg:text-[calc(8.5vw+10px)] xl:text-[calc(8vw+10px)] font-montserrat transition-all inline-block will-change-transform"
         >
-          KUMAR
+          DIGITAL
         </motion.span>
 
-        {/* PATEL: Right side with solid white fill */}
+        {/* STUDIO: Right side with solid white fill */}
         <motion.span
           initial={{ opacity: 0, x: 180 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.85, delay: 1.0, ease: [0.16, 1, 0.3, 1] }}
           className="uppercase font-black tracking-tight leading-none text-[46px] sm:text-[58px] md:text-[70px] lg:text-[calc(8.5vw+10px)] xl:text-[calc(8vw+10px)] font-montserrat text-white transition-all inline-block will-change-transform"
         >
-          PATEL
+          STUDIO
         </motion.span>
       </motion.div>
 
@@ -215,7 +266,7 @@ export default function HeroSection({ onNavigate }) {
                 {/* 1. Base Black & White Image */}
                 <img
                   src="/Friendly Bearded Professional with Headphones.png"
-                  alt="Prince Kumar Patel"
+                  alt="Probey"
                   className="h-[400px] sm:h-[480px] md:h-[540px] lg:h-[600px] xl:h-[660px] max-h-[76vh] w-auto object-contain object-bottom grayscale contrast-105 drop-shadow-2xl select-none pointer-events-auto"
                 />
 
@@ -235,7 +286,7 @@ export default function HeroSection({ onNavigate }) {
                 >
                   <img
                     src="/Friendly Bearded Professional with Headphones.png"
-                    alt="Prince Kumar Patel (Color)"
+                    alt="Probey (Color)"
                     className="h-[400px] sm:h-[480px] md:h-[540px] lg:h-[600px] xl:h-[660px] max-h-[76vh] w-auto object-contain object-bottom contrast-105 drop-shadow-2xl select-none pointer-events-none"
                   />
                 </div>
@@ -253,7 +304,7 @@ export default function HeroSection({ onNavigate }) {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 1.6, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-xs sm:max-w-sm pointer-events-auto"
+          className="max-w-xs sm:max-w-sm pointer-events-auto mb-6 sm:mb-8 md:mb-12"
         >
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-montserrat leading-tight">
             UI/UX Designer
@@ -276,7 +327,7 @@ export default function HeroSection({ onNavigate }) {
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 1.75, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-start md:items-end gap-2.5 sm:gap-3 pointer-events-auto self-end"
+          className="flex flex-col items-start md:items-end gap-2.5 sm:gap-3 pointer-events-auto self-end mr-12 sm:mr-16 md:mr-20 lg:mr-24 mb-3 sm:mb-4 md:mb-5"
         >
           {/* Dribbble */}
           <a

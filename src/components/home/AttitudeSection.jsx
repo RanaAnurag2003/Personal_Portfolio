@@ -1,5 +1,4 @@
 import React from "react";
-import { BuzzworthySectionTag } from "../common/BuzzworthyElements";
 
 const ATTITUDE_RULES = [
   {
@@ -34,6 +33,8 @@ const ATTITUDE_RULES = [
   },
 ];
 
+const ATTITUDE_CHARS = ["A", "T", "T", "I", "T", "U", "D", "E", "."];
+
 /**
  * Buzzworthy Studio Exact Re-creation: #attitude (Principles Section)
  * Features pinned horizontal scroll choreography:
@@ -46,44 +47,59 @@ export default function AttitudeSection() {
     <section
       id="attitude"
       data-pinned-story
-      className="relative w-full h-screen min-h-[660px] max-h-[960px] bg-[#09090b] text-white select-none border-t border-white/10 flex flex-col justify-center px-6 sm:px-10 lg:px-14 overflow-hidden"
+      className="relative w-full h-screen min-h-[660px] max-h-[960px] bg-transparent text-white select-none flex flex-col justify-center px-6 sm:px-10 lg:px-14 overflow-hidden"
     >
-      {/* ── 1. Top Bar: Section Tag, Step Narrative & Active Rule Counter ── */}
-      <div className="absolute top-8 left-6 sm:left-10 lg:left-14 right-6 sm:right-10 lg:right-14 z-20 flex items-center justify-between pointer-events-none">
-        <div className="flex items-center gap-4">
-          <BuzzworthySectionTag label="Attitude & Principles" />
-          <span
-            data-story-step-text
-            className="hidden sm:inline-block text-[11px] font-mono tracking-[0.2em] uppercase text-zinc-400 font-bold"
-          >
-            EXPLORING RULE 01
-          </span>
-        </div>
+
+      {/* ── 2. Giant Stationary Background Text: 'ATTITUDE.' with Letter-by-Letter Entrance & Red Wipe ── */}
+      <div
+        data-attitude-container
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-visible z-0 px-2 sm:px-4"
+      >
         <div
-          data-story-counter-active
-          className="text-xs sm:text-sm font-mono tracking-[0.2em] text-white/80 font-bold uppercase"
+          data-attitude-stage
+          className="relative font-buzzworthy text-[24vw] sm:text-[22vw] md:text-[20vw] lg:text-[18.5vw] xl:text-[18vw] leading-none tracking-tight uppercase select-none text-center will-change-transform"
         >
-          01 / 05
-        </div>
-      </div>
-
-      {/* ── 2. Giant Stationary Background Text: ONLY 'attitude' with White-to-Red Color Wipe ── */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0 px-4">
-        <div className="relative font-buzzworthy text-[28vw] lg:text-[23vw] leading-none tracking-tight uppercase select-none text-center">
           
-          {/* Base Layer: White text (stationary, no scroll translation) */}
-          <span className="text-white/20 select-none block tracking-tight">
-            attitude
-          </span>
+          {/* Base Layer: White text with uncropped letter-by-letter stagger wrapper */}
+          <div
+            data-attitude-base
+            className="flex items-center justify-center select-none text-white tracking-tight flex-nowrap whitespace-nowrap"
+          >
+            {ATTITUDE_CHARS.map((char, idx) => (
+              <span
+                key={idx}
+                className="inline-block align-top leading-none py-1 sm:py-2"
+              >
+                <span
+                  data-attitude-char
+                  className="inline-block will-change-transform"
+                >
+                  {char}
+                </span>
+              </span>
+            ))}
+          </div>
 
-          {/* Overlay Layer: Vibrant Red text revealed via scrubbed clip-path */}
-          <span
+          {/* Overlay Layer: Vibrant Red text revealed via scrubbed clip-path during pinned horizontal scroll */}
+          <div
             data-attitude-fill
-            className="absolute inset-0 text-[#ef4444] select-none block tracking-tight"
+            className="absolute inset-0 flex items-center justify-center select-none text-[#ef4444] tracking-tight pointer-events-none flex-nowrap whitespace-nowrap"
             style={{ clipPath: "inset(0 100% 0 0)" }}
           >
-            attitude
-          </span>
+            {ATTITUDE_CHARS.map((char, idx) => (
+              <span
+                key={idx}
+                className="inline-block align-top leading-none py-1 sm:py-2"
+              >
+                <span
+                  data-attitude-char-fill
+                  className="inline-block will-change-transform"
+                >
+                  {char}
+                </span>
+              </span>
+            ))}
+          </div>
 
         </div>
       </div>
@@ -99,12 +115,13 @@ export default function AttitudeSection() {
             <article
               key={rule.num}
               data-rule-card
-              className={`shrink-0 w-[85vw] sm:w-[420px] md:w-[460px] lg:w-[480px] rounded-[18px] sm:rounded-[22px] p-7 sm:p-9 lg:p-10 bg-[#141418] border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.85)] flex flex-col justify-between relative overflow-hidden transition-all duration-300 hover:border-white/30 ${rule.align}`}
+              className={`shrink-0 w-[85vw] sm:w-[420px] md:w-[460px] lg:w-[480px] rounded-[18px] sm:rounded-[22px] p-7 sm:p-9 lg:p-10 bg-[#141418] border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.85)] flex flex-col justify-between relative overflow-hidden transition-[border-color,background-color] duration-300 hover:border-white/30 will-change-transform ${rule.align}`}
             >
               <div>
-                <div className="mb-4">
-                  <BuzzworthySectionTag label={rule.num} />
-                </div>
+                {/* Condensed Rule Number */}
+                <span className="text-[11px] font-mono tracking-widest text-zinc-400 uppercase mb-3 block">
+                  {rule.num}
+                </span>
 
                 {/* Massive Condensed Headline */}
                 <h4 className="font-buzzworthy text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-none mb-6">

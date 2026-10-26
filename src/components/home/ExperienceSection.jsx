@@ -1,7 +1,6 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  BuzzworthySectionTag,
   BuzzworthyLineAnim,
   BuzzworthyMarquee,
   BuzzworthyTextReveal,
@@ -71,7 +70,7 @@ export default function ExperienceSection() {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative w-full bg-[#09090b] text-white pt-16 sm:pt-24 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-16 overflow-visible select-none border-t border-zinc-800"
+      className="relative w-full bg-transparent text-white pt-16 sm:pt-24 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-16 overflow-visible select-none"
     >
       {/* ── 1. Giant Background Watermark Text: EXPERIENCE ── */}
       <div className="w-full relative flex justify-start items-center pointer-events-none select-none overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-4 px-6 sm:px-10 lg:px-16 z-0">
@@ -88,8 +87,7 @@ export default function ExperienceSection() {
         {/* ── 2. Header Block ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
           <div>
-            <BuzzworthySectionTag label="TRACK RECORD & TIMELINE" />
-            <div className="mt-4">
+            <div className="mt-2">
               <BuzzworthyTextReveal as="div">
                 <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight font-montserrat">
                   EXPERIENCE<span className="text-zinc-400 font-mono text-2xl sm:text-4xl ml-3">[9Y+]</span>
@@ -102,9 +100,6 @@ export default function ExperienceSection() {
             A DECADE OF EXPERIENCE BUILDING COVETED PRODUCTS FOR GLOBAL INDUSTRY TITANS.
           </p>
         </div>
-
-        {/* Buzzworthy Signature Line Divider */}
-        <BuzzworthyLineAnim className="py-4" />
 
         {/* ── 3. Buzzworthy Signature Awards Marquee Strip ── */}
         <div data-marquee data-marquee-speed="25" className="py-6 border-b border-zinc-800 mb-8 overflow-hidden">

@@ -1,6 +1,6 @@
 # Award-Winning Motion Layer Architecture (Buzzworthy Studio Spec)
 
-This document outlines the high-performance motion layer integrated into the portfolio. All animations are implemented as lightweight, modular Vanilla JavaScript modules in `/src/js/motion/`, powered by **GSAP 3**, **ScrollTrigger**, **Lenis**, and a custom pure-JS line/word splitter.
+This document outlines the high-performance motion layer integrated into Probey. All animations are implemented as lightweight, modular Vanilla JavaScript modules in `/src/js/motion/`, powered by **GSAP 3**, **ScrollTrigger**, **Lenis**, and a custom pure-JS line/word splitter.
 
 The motion layer is designed to run at a consistent 60fps, animate strictly `transform` and `opacity`, respect `prefers-reduced-motion`, adapt responsively via `gsap.matchMedia()`, and seamlessly sync with browser resize and route changes.
 

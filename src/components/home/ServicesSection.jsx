@@ -2,7 +2,6 @@ import React, { useState, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  BuzzworthySectionTag,
   BuzzworthyLineAnim,
   BuzzworthyCircleLink,
   BuzzworthyTextReveal,
@@ -73,7 +72,7 @@ export default function ServicesSection({ onNavigate }) {
     <section
       ref={sectionRef}
       id="services"
-      className="relative w-full bg-[#09090b] text-white pt-16 sm:pt-24 pb-32 sm:pb-40 px-6 sm:px-10 lg:px-16 overflow-visible select-none border-t border-zinc-800"
+      className="relative w-full bg-transparent text-white pt-16 sm:pt-24 pb-32 sm:pb-40 px-6 sm:px-10 lg:px-16 overflow-visible select-none"
     >
       {/* ── 1. Giant Background Watermark Text: SERVICES ── */}
       <div className="w-full relative flex justify-start items-center pointer-events-none select-none overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-4 px-6 sm:px-10 lg:px-16 z-0">
@@ -90,8 +89,7 @@ export default function ServicesSection({ onNavigate }) {
         {/* ── 2. Header Block ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
           <div>
-            <BuzzworthySectionTag label="CORE EXPERTISE & SERVICES" />
-            <div className="mt-4">
+            <div className="mt-2">
               <BuzzworthyTextReveal as="div">
                 <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight font-montserrat">
                   SERVICES<span className="text-zinc-400 font-mono text-2xl sm:text-4xl ml-3">[06]</span>
@@ -105,9 +103,6 @@ export default function ServicesSection({ onNavigate }) {
             onClick={() => onNavigate && onNavigate("contact")}
           />
         </div>
-
-        {/* Buzzworthy Signature Line Divider */}
-        <BuzzworthyLineAnim className="py-4" />
 
         {/* ── 3. Interactive Services Rows (Sized & Styled Identically to ExperienceSection) ── */}
         <div

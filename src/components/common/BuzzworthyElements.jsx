@@ -146,81 +146,59 @@ export function BuzzworthyCursor() {
  * Buzzworthy Studio Signature Line Animation Divider
  * Flanked by double diamond/hexagon SVGs with an animated line connecting them.
  */
-export function BuzzworthyLineAnim({ className = "", light = false }) {
-  const strokeColor = "#52525b";
-  const fillColor = "#09090b";
-
+export function BuzzworthyLineAnim({ className = "" }) {
   return (
-    <div className={`relative w-full flex items-center justify-between py-6 select-none ${className}`}>
-      {/* Left Hexagon Node */}
-      <motion.svg
-        initial={{ scale: 0, opacity: 0 }}
-        whileInView={{ scale: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        width="13"
-        height="11"
-        viewBox="0 0 11 9"
-        fill="none"
-        className="shrink-0"
-      >
+    <div className={`relative w-full flex items-center justify-between my-8 sm:my-12 overflow-hidden ${className}`}>
+      {/* Left Diamond/Hexagon SVG */}
+      <svg width="11" height="9" viewBox="0 0 11 9" fill="none" className="shrink-0 text-white/40">
         <path
           d="m10.407 4.5-2.555 4H3.148l-2.555-4 2.555-4h4.704l2.555 4Z"
-          fill={fillColor}
-          stroke={strokeColor}
-          strokeWidth="1.3"
+          fill="#09090b"
+          stroke="currentColor"
+          strokeWidth="1"
           fillRule="evenodd"
         />
-      </motion.svg>
+      </svg>
 
-      {/* Center Connecting Expanding Line */}
+      {/* Expanding Horizontal Line */}
       <motion.div
-        initial={{ scaleX: 0, opacity: 0 }}
-        whileInView={{ scaleX: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        style={{ transformOrigin: "left center" }}
-        className="flex-1 h-[1.5px] mx-3 bg-zinc-800"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1.1, ease: [0.19, 1, 0.22, 1] }}
+        className="flex-1 h-[1px] bg-gradient-to-r from-white/10 via-white/25 to-white/10 mx-2 origin-center will-change-transform"
       />
 
-      {/* Right Hexagon Node */}
-      <motion.svg
-        initial={{ scale: 0, opacity: 0 }}
-        whileInView={{ scale: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.35, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        width="13"
-        height="11"
-        viewBox="0 0 11 9"
-        fill="none"
-        className="shrink-0"
-      >
+      {/* Right Diamond/Hexagon SVG */}
+      <svg width="11" height="9" viewBox="0 0 11 9" fill="none" className="shrink-0 text-white/40">
         <path
           d="m10.407 4.5-2.555 4H3.148l-2.555-4 2.555-4h4.704l2.555 4Z"
-          fill={fillColor}
-          stroke={strokeColor}
-          strokeWidth="1.3"
+          fill="#09090b"
+          stroke="currentColor"
+          strokeWidth="1"
           fillRule="evenodd"
         />
-      </motion.svg>
+      </svg>
     </div>
   );
 }
 
 /**
  * Buzzworthy Studio Double-Dot Section Tag
- * e.g., 🔘🔘 ABOUT / PROJECTS / SERVICES / ATTITUDE
+ * e.g., 🔘🔘 ABOUT / PROJECTS / SERVICES / ATTITUDE / CHALLENGE
  */
-export function BuzzworthySectionTag({ label }) {
+export function BuzzworthySectionTag({ label, className = "" }) {
   return (
-    <div className="inline-flex items-center gap-2 select-none">
+    <div className={`inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-zinc-400 select-none ${className}`}>
       <span className="flex items-center gap-1">
-        <span className="w-2 h-2 rounded-full border border-white/40 bg-transparent" />
-        <span className="w-2 h-2 rounded-full bg-white" />
+        <span className="w-2.5 h-2.5 rounded-full border border-white/30 flex items-center justify-center">
+          <span className="w-1 h-1 rounded-full bg-[#ef4444]" />
+        </span>
+        <span className="w-2.5 h-2.5 rounded-full border border-white/30 flex items-center justify-center">
+          <span className="w-1 h-1 rounded-full bg-white" />
+        </span>
       </span>
-      <span className="text-xs sm:text-[13px] font-mono uppercase tracking-[0.2em] font-semibold text-zinc-300">
-        {label}
-      </span>
+      <span>{label}</span>
     </div>
   );
 }

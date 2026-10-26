@@ -1,6 +1,6 @@
-# Portfolio Frontend
+# Probey Frontend
 
-Welcome to the Portfolio Frontend repository.
+Welcome to the Probey Frontend repository.
 
 ## Branches
 - `main`: Default production / main branch.

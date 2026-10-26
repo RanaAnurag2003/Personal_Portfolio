@@ -654,3 +654,75 @@ html.lenis, html.lenis body {
   animation-play-state: paused;
 }
 
+/* ── Buzzworthy Flying Panes Kinetic Accordion System ── */
+.fp-card {
+  will-change: flex;
+}
+
+.fp-card-content {
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .fp-card-content {
+    width: 520px;
+    max-width: 520px;
+    flex-shrink: 0;
+  }
+
+  .fp-card-title {
+    transform-origin: 0px 0px;
+    will-change: transform;
+    white-space: nowrap;
+    transition: transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .fp-card-title.is-collapsed {
+    transform: translate(22px, 180px) rotate(-90deg) scale(0.42, 0.42);
+  }
+
+  .fp-card-title.is-active {
+    transform: translate(0px, 0px) rotate(0deg) scale(1, 1);
+  }
+
+  .fp-card-desc {
+    will-change: transform, opacity;
+    width: 520px;
+    max-width: 520px;
+  }
+
+  .fp-card-desc.is-collapsed {
+    opacity: 0;
+    transform: translate(24px, 0px);
+    pointer-events: none;
+    transition: opacity 0.35s ease-out, transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .fp-card-desc.is-active {
+    opacity: 1;
+    transform: translate(0px, 0px);
+    pointer-events: auto;
+    transition: opacity 0.75s cubic-bezier(0.19, 1, 0.22, 1), transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+}
+
+@media (max-width: 1023px) {
+  .fp-card-title {
+    transform: none !important;
+  }
+
+  .fp-card-desc {
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .fp-card-desc.is-collapsed {
+    display: none;
+    opacity: 0;
+  }
+
+  .fp-card-desc.is-active {
+    display: block;
+    opacity: 1;
+  }
+}
+

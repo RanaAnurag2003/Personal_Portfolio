@@ -1,17 +1,27 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initCardReveals, destroyCardReveals } from "../../js/motion/cardReveals";
-import { BuzzworthyLineAnim, BuzzworthySectionTag } from "../common/BuzzworthyElements";
+import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS = [
   {
-    id: "bloomcare",
+    id: "slingshot",
     number: "01",
+    title: "Sling Shot — Film File Transfer",
+    category: "High-Speed Media Architecture",
+    tags: ["React", "Strapi", "Cloudflare", "Motion"],
+    image: "/project/slingshot_desktop_ui.jpg",
+    link: "/project/slingshot",
+    speed: "0.9",
+  },
+  {
+    id: "bloomcare",
+    number: "02",
     title: "BloomCare — Mental Health App",
     category: "Full-Stack Web Architecture",
     tags: ["React", "Node.js", "TailwindCSS", "PostgreSQL"],
@@ -56,26 +66,9 @@ const PROJECTS = [
  * Features signature wavy top SVG curve, 16:10 inner parallax image frame,
  * hover elevation, and monospace technical metadata.
  */
-function BuzzworthyWorkCard({ project, onActive }) {
+function BuzzworthyWorkCard({ project }) {
   const navigate = useNavigate();
   const cardRef = useRef(null);
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el || !onActive) return;
-
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: "top center",
-      end: "bottom center",
-      onEnter: () => onActive(project.id),
-      onEnterBack: () => onActive(project.id),
-    });
-
-    return () => {
-      trigger.kill();
-    };
-  }, [project.id, onActive]);
 
   return (
     <article
@@ -86,18 +79,7 @@ function BuzzworthyWorkCard({ project, onActive }) {
       className="group cursor-pointer select-none w-full"
       onClick={() => navigate(project.link)}
     >
-      <div className="relative overflow-hidden rounded-[16px] bg-[#141418] border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:border-white/30 group-hover:shadow-[0_25px_80px_rgba(255,255,255,0.06)]">
-        
-        {/* Buzzworthy Signature Wavy Top Border Curve SVG */}
-        <div className="absolute top-0 inset-x-0 z-20 pointer-events-none overflow-hidden h-3 sm:h-4 text-white/30">
-          <svg viewBox="0 0 660 20" fill="none" className="w-full h-full" preserveAspectRatio="none">
-            <path
-              d="M0 0.5C0 0.22 0.22 0 0.5 0H659.5C659.78 0 660 0.22 660 0.5C653.06 1 577.31 1 528 1C476.45 1 447.55 1 396 1C344.45 1 315.55 1 264 1C212.45 1 183.55 1 132 1C82.69 1 6.94 1 0.45 1C0.17 1 0 0.78 0 0.5Z"
-              fill="currentColor"
-            />
-          </svg>
-        </div>
-
+      <div className="relative overflow-hidden rounded-[16px] bg-[#141418] border-0 shadow-[0_20px_60px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:shadow-[0_25px_80px_rgba(255,255,255,0.06)]">
         {/* 16:10 Aspect Ratio Image Container with Parallax Scrub */}
         <div className="relative w-full aspect-[16/10] overflow-hidden bg-black/70">
           <img
@@ -160,44 +142,61 @@ export default function SelectedWorkSection({ onNavigate }) {
   const navigate = useNavigate();
   const [activeProjectId, setActiveProjectId] = useState("bloomcare");
 
+  // Dynamically calculate which project card is currently focused in the viewport
+  const updateActiveProject = useCallback(() => {
+    // Focus threshold: upper-middle viewing area (42% of viewport height)
+    const focusPoint = window.innerHeight * 0.42;
+    let activeId = PROJECTS[0].id;
+
+    for (let i = 0; i < PROJECTS.length; i++) {
+      const p = PROJECTS[i];
+      const el = document.getElementById(`project-${p.id}`);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= focusPoint) {
+        activeId = p.id;
+      }
+    }
+
+    setActiveProjectId((prev) => (prev !== activeId ? activeId : prev));
+  }, []);
+
   useEffect(() => {
     // 1. Initialize GSAP Card bottom-up scrub reveals
     initCardReveals();
 
-    // 2. Setup GSAP ScrollTrigger desktop pinning for the left heading
-    const section = containerRef.current;
-    const heading = headingRef.current;
-    if (!section || !heading) return;
+    // 2. Attach scroll listener for 100% reliable project directory active tracking
+    window.addEventListener("scroll", updateActiveProject, { passive: true });
+    window.addEventListener("resize", updateActiveProject, { passive: true });
+    ScrollTrigger.addEventListener("refresh", updateActiveProject);
 
-    let pinTrigger = null;
-    const mm = gsap.matchMedia();
+    let lenisUnsub = null;
+    if (window.__lenis) {
+      lenisUnsub = window.__lenis.on("scroll", updateActiveProject);
+    }
 
-    mm.add("(min-width: 1024px)", () => {
-      pinTrigger = ScrollTrigger.create({
-        trigger: section,
-        start: "top top+=100",
-        end: "bottom bottom-=80",
-        pin: heading,
-        pinSpacing: false,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      });
-    });
+    // Initial check + delayed check after initial layout/animations settle
+    updateActiveProject();
+    const timer = setTimeout(updateActiveProject, 200);
 
     return () => {
-      mm.revert();
-      if (pinTrigger) pinTrigger.kill();
+      clearTimeout(timer);
+      window.removeEventListener("scroll", updateActiveProject);
+      window.removeEventListener("resize", updateActiveProject);
+      ScrollTrigger.removeEventListener("refresh", updateActiveProject);
+      if (typeof lenisUnsub === "function") lenisUnsub();
       destroyCardReveals();
     };
-  }, []);
+  }, [updateActiveProject]);
 
   const scrollToProject = (id) => {
+    setActiveProjectId(id);
     const el = document.getElementById(`project-${id}`);
     if (el) {
       if (window.__lenis) {
-        window.__lenis.scrollTo(el, { offset: -120 });
+        window.__lenis.scrollTo(el, { offset: -100 });
       } else {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
   };
@@ -206,11 +205,9 @@ export default function SelectedWorkSection({ onNavigate }) {
     <section
       id="work"
       ref={containerRef}
-      className="relative w-full bg-[#09090b] text-white pt-20 sm:pt-28 pb-32 sm:pb-44 px-6 sm:px-10 lg:px-16 select-none"
+      className="relative w-full bg-transparent text-white pt-6 sm:pt-8 pb-32 sm:pb-44 px-6 sm:px-10 lg:px-16 select-none"
     >
       <div className="max-w-[1440px] mx-auto">
-        {/* Top Hexagon Line Divider */}
-        <BuzzworthyLineAnim className="mb-14 sm:mb-20" />
 
         {/* ── Two-Column Layout: Sticky Left Heading & Right Sequential Cards ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 relative">
@@ -219,15 +216,16 @@ export default function SelectedWorkSection({ onNavigate }) {
           <div ref={headingWrapperRef} className="lg:col-span-5 relative w-full h-full">
             <div
               ref={headingRef}
-              className="lg:sticky lg:top-28 flex flex-col justify-between py-2 will-change-transform"
+              className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center py-6 will-change-transform"
             >
               <div>
-                <BuzzworthySectionTag label="Projects" />
-                
-                {/* Giant Anton/Buzzworthy Uppercase Display Title with red dot */}
-                <h3 className="font-buzzworthy text-5xl sm:text-7xl md:text-8xl lg:text-[6.2vw] uppercase tracking-tight text-white leading-none mt-4 mb-6">
-                  Recent Work
-                  <span className="w-3.5 h-3.5 rounded-full bg-white inline-block ml-3 mb-1" />
+                {/* Giant Anton/Buzzworthy Uppercase Display Title with red Work. */}
+                <h3 className="font-buzzworthy text-4xl sm:text-6xl md:text-7xl lg:text-[3.8vw] xl:text-[4.2vw] 2xl:text-[4.6vw] uppercase tracking-tight leading-none mb-6 whitespace-nowrap">
+                  <span className="text-white">Recent </span>
+                  <span className="text-[#ef4444]">
+                    Work
+                    <span className="w-3.5 h-3.5 rounded-full bg-[#ef4444] inline-block ml-3 mb-1" />
+                  </span>
                 </h3>
 
                 {/* Technical Overview Narrative */}
@@ -295,7 +293,6 @@ export default function SelectedWorkSection({ onNavigate }) {
               <BuzzworthyWorkCard
                 key={project.id}
                 project={project}
-                onActive={setActiveProjectId}
               />
             ))}
           </div>

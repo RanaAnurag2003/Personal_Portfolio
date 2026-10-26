@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "motion/react";
 import { Sparkles, Trophy, Cpu, Zap, ArrowUpRight } from "lucide-react";
 import {
-  BuzzworthySectionTag,
   BuzzworthyLineAnim,
   BuzzworthyTextReveal,
 } from "../common/BuzzworthyElements";
@@ -75,7 +74,7 @@ export default function EcosystemMetricsSection() {
   return (
     <section
       id="ecosystem"
-      className="relative w-full bg-[#09090b] text-white pt-20 sm:pt-28 pb-24 sm:pb-32 px-6 sm:px-10 lg:px-16 overflow-hidden select-none border-t border-zinc-800"
+      className="relative w-full bg-transparent text-white pt-20 sm:pt-28 pb-24 sm:pb-32 px-6 sm:px-10 lg:px-16 overflow-hidden select-none"
     >
       {/* ── 1. Background Watermark: IMPACT ECOSYSTEM ── */}
       <div className="w-full relative flex justify-start items-center pointer-events-none select-none overflow-hidden pt-4 pb-2 z-0">
@@ -92,8 +91,7 @@ export default function EcosystemMetricsSection() {
         {/* ── 2. SECTION 7: SECTION HEADER & VERIFIED METRICS ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div>
-            <BuzzworthySectionTag label="CHAPTER 04 // VERIFIED OUTCOMES" />
-            <div className="mt-4">
+            <div className="mt-2">
               <BuzzworthyTextReveal as="div">
                 <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-tight font-montserrat">
                   METRICS &amp; IMPACT<span className="text-zinc-400 font-mono text-2xl sm:text-4xl ml-3">[06]</span>
@@ -106,9 +104,6 @@ export default function EcosystemMetricsSection() {
             PROVEN PERFORMANCE METRICS DOCUMENTED ACROSS REAL-WORLD PRODUCTION ARCHITECTURE.
           </p>
         </div>
-
-        {/* Buzzworthy Signature Line Divider */}
-        <BuzzworthyLineAnim className="py-2 mb-12 sm:mb-16" />
 
         {/* Six High-Contrast Metric Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-20 sm:mb-28">

@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { BuzzworthyCursor } from "./BuzzworthyElements";
 import BuzzworthyTVFrame from "./BuzzworthyTVFrame";
+import BuzzworthyBackgroundPattern from "./BuzzworthyBackgroundPattern";
 import { useAppNavigate } from "../../navigation";
 import { initMotion, destroyMotion } from "../../js/motion";
 
@@ -31,7 +32,7 @@ function ScrollToTop() {
   return null;
 }
 
-/** Chrome shared by every route: TV screen container outline, follower cursor, and unified GSAP + Lenis motion layer. */
+/** Chrome shared by every route: TV screen container outline, follower cursor, background hex pattern, and unified GSAP + Lenis motion layer. */
 export default function Layout() {
   const onNavigate = useAppNavigate();
   const location = useLocation();
@@ -50,13 +51,16 @@ export default function Layout() {
       {/* Buzzworthy Custom Follower Cursor */}
       <BuzzworthyCursor />
 
+      {/* Buzzworthy Dynamic Hexagon Background Gridlines (active on scroll) */}
+      <BuzzworthyBackgroundPattern />
+
       {/* Buzzworthy Fixed Television Container Outline & Fixed Corner Chrome */}
       <BuzzworthyTVFrame onNavigate={onNavigate} />
 
       <ScrollToTop />
       
-      {/* Scrollable Website Canvas (Inner TV section completely black) */}
-      <main id="smooth-wrapper" className="w-full relative bg-[#09090b] text-white px-2 sm:px-3 md:px-4 lg:px-5">
+      {/* Scrollable Website Canvas (Transparent to reveal kinetic hexagon background) */}
+      <main id="smooth-wrapper" className="w-full relative z-10 bg-transparent text-white px-2 sm:px-3 md:px-4 lg:px-5">
         <Outlet context={{ onNavigate }} />
       </main>
     </div>

@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight, Trophy, Award, Star } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { BuzzworthySectionTag, BuzzworthyLineAnim } from "../common/BuzzworthyElements";
+import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
 
 const FLOATING_FRAMES = [
   { id: 1, title: "Cyberfiction 3D", offset: "left-[8%]", speed: 60, image: "/project/bloomcare.jpg" },
@@ -35,7 +35,7 @@ export default function AwardsSection() {
     <section
       id="awards"
       ref={containerRef}
-      className="relative w-full bg-[#09090b] text-white pt-28 sm:pt-36 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-16 overflow-hidden select-none border-t border-white/10"
+      className="relative w-full bg-transparent text-white pt-28 sm:pt-36 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-16 overflow-hidden select-none"
     >
       <div className="max-w-[1440px] mx-auto">
         
@@ -71,12 +71,6 @@ export default function AwardsSection() {
 
         {/* ── 3. Awards Content Block ── */}
         <div className="relative z-10 mt-8">
-          {/* Hexagon Line Divider */}
-          <BuzzworthyLineAnim className="mb-10 sm:mb-14" />
-
-          <div className="mb-6">
-            <BuzzworthySectionTag label="Latest award" />
-          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             

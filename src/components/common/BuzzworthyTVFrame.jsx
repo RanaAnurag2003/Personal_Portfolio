@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import BuzzworthyLiquidNavbar from "./BuzzworthyLiquidNavbar";
 
@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { id: "intro", label: "About", count: "01" },
   { id: "attitude", label: "Attitude", count: "05" },
   { id: "clients", label: "Clients", count: "08" },
-  { id: "awards", label: "Awards", count: "20+" },
   { id: "testimonials", label: "Testimonials", count: "10" },
   { id: "footer", label: "Contact", count: "↗" },
 ];
@@ -81,47 +80,67 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
         </button>
       </div>
 
-      {/* ── 4. FIXED TOP-RIGHT: BUZZWORTHY MENU TOGGLE BUTTON (3-line when closed, o-o when open) ── */}
+      {/* ── 4. FIXED TOP-RIGHT: BUZZWORTHY MENU TOGGLE BUTTON (Smooth 3-line to o-o animation) ── */}
       <div className="fixed top-7 sm:top-8 md:top-10 lg:top-12 right-7 sm:right-9 md:right-12 lg:right-14 z-[9500] select-none h-11 flex items-center">
         <button
           onClick={() => setMenuOpen((prev) => !prev)}
-          className={`group w-11 h-11 flex items-center justify-center rounded-full transition-all duration-300 cursor-pointer ${
+          className={`group w-11 h-11 flex items-center justify-center rounded-full transition-all duration-300 cursor-pointer overflow-hidden bg-transparent border-none outline-none ring-0 shadow-none focus:outline-none focus:ring-0 ${
             menuOpen
-              ? "bg-transparent text-black hover:opacity-60 border-none p-0"
-              : "bg-[#16161a] text-white border border-white/20 shadow-lg hover:scale-105 hover:bg-white hover:text-black"
+              ? "text-black hover:text-[#ef4444] p-0 hover:scale-110"
+              : "text-white p-0 hover:scale-110 hover:text-zinc-300"
           }`}
           aria-label={menuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
           title={menuOpen ? "Close Menu" : "Open Menu"}
         >
-          {menuOpen ? (
-            /* Buzzworthy Exact 'o-o' minimal toggle glyph (Image 2) */
-            <svg
-              width="32"
-              height="20"
-              viewBox="0 0 32 20"
-              fill="none"
-              className="transition-transform group-hover:scale-110"
-            >
-              <circle cx="7" cy="10" r="4.5" stroke="currentColor" strokeWidth="2.5" />
-              <line x1="11.5" y1="10" x2="20.5" y2="10" stroke="currentColor" strokeWidth="2.5" />
-              <circle cx="25" cy="10" r="4.5" stroke="currentColor" strokeWidth="2.5" />
-            </svg>
-          ) : (
-            /* Buzzworthy Exact 3-line Pointed Hamburger SVG (Image 1) */
-            <svg
-              width="22"
-              height="28"
-              viewBox="0 0 30 61"
-              fill="none"
-              className="transition-transform group-hover:scale-105"
-            >
-              <path d="M5 11V60" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M15 16V45" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M25 1V50" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M5 11L9 8.5V3.5L5 1L1 3.5V8.5L5 11Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M25 60L29 57.5V52.5L25 50L21 52.5V57.5L25 60Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            {menuOpen ? (
+              <motion.div
+                key="menu-close-glyph"
+                initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
+                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-center justify-center w-full h-full"
+              >
+                {/* Buzzworthy Exact 'o-o' minimal toggle glyph (Image 2) */}
+                <svg
+                  width="32"
+                  height="20"
+                  viewBox="0 0 32 20"
+                  fill="none"
+                  className="transition-transform group-hover:scale-110"
+                >
+                  <circle cx="7" cy="10" r="4.5" stroke="currentColor" strokeWidth="2.5" />
+                  <line x1="11.5" y1="10" x2="20.5" y2="10" stroke="currentColor" strokeWidth="2.5" />
+                  <circle cx="25" cy="10" r="4.5" stroke="currentColor" strokeWidth="2.5" />
+                </svg>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="menu-open-hamburger"
+                initial={{ opacity: 0, rotate: 90, scale: 0.6 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: -90, scale: 0.6 }}
+                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-center justify-center w-full h-full"
+              >
+                {/* Buzzworthy Exact 3-line Pointed Hamburger SVG (Image 1) */}
+                <svg
+                  width="22"
+                  height="28"
+                  viewBox="0 0 30 61"
+                  fill="none"
+                  className="transition-transform group-hover:scale-105"
+                >
+                  <path d="M5 11V60" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M15 16V45" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M25 1V50" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M5 11L9 8.5V3.5L5 1L1 3.5V8.5L5 11Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M25 60L29 57.5V52.5L25 50L21 52.5V57.5L25 60Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </button>
       </div>
 
@@ -130,7 +149,7 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
         <div className="fixed bottom-5 sm:bottom-7 md:bottom-8 right-5 sm:right-8 md:right-10 z-50 select-none">
           <button
             onClick={() => handleNavClick("contact")}
-            className="group relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-black border border-white shadow-[0_10px_30px_rgba(255,255,255,0.18)] flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95"
+            className="group relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-black border-none outline-none ring-0 shadow-[0_10px_30px_rgba(255,255,255,0.18)] flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95"
             title="Contact us"
             data-cursor="link"
           >

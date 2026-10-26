@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import BuzzworthyOrganicBlob from "../common/BuzzworthyOrganicBlob";
-import { BuzzworthySectionTag, BuzzworthyTextReveal } from "../common/BuzzworthyElements";
+import { BuzzworthyTextReveal } from "../common/BuzzworthyElements";
 
 /**
  * Buzzworthy Studio Exact Re-creation: #intro (About Section)
@@ -28,7 +28,7 @@ export default function IntroAboutSection({ onNavigate }) {
   return (
     <section
       id="intro"
-      className="relative w-full bg-[#09090b] text-white pt-24 sm:pt-36 md:pt-44 pb-28 sm:pb-36 px-6 sm:px-10 lg:px-16 overflow-hidden select-none"
+      className="relative w-full bg-transparent text-white pt-24 sm:pt-36 md:pt-44 pb-6 sm:pb-8 px-6 sm:px-10 lg:px-16 overflow-hidden select-none"
     >
       {/* ── Real-Time Three.js WebGL Organic Liquid Sphere (Buzzworthy honey-ball) ── */}
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-full max-w-[650px] h-[650px] pointer-events-none opacity-45 mix-blend-screen z-0">
@@ -36,16 +36,11 @@ export default function IntroAboutSection({ onNavigate }) {
       </div>
 
       <div className="max-w-[1440px] mx-auto relative z-10">
-        {/* Asymmetrical 3-Column Editorial Grid matching Buzzworthy bs-grid */}
+        {/* Asymmetrical 2-Column Editorial Grid matching Buzzworthy bs-grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
-          {/* Column 1 (bs-xl-2): Section Tag */}
-          <div className="lg:col-span-2">
-            <BuzzworthySectionTag label="About" />
-          </div>
-
-          {/* Column 2 (bs-xl-4): Subhead Narrative */}
-          <div className="lg:col-span-3">
+          {/* Column 1: Subhead Narrative */}
+          <div className="lg:col-span-4">
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -57,8 +52,8 @@ export default function IntroAboutSection({ onNavigate }) {
             </motion.p>
           </div>
 
-          {/* Column 3 (bs-xl-7): Massive Condensed Headline & Links */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
+          {/* Column 2: Massive Condensed Headline & Links */}
+          <div className="lg:col-span-8 flex flex-col justify-between">
             <BuzzworthyTextReveal as="div">
               <h2 className="font-buzzworthy text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal uppercase tracking-tight text-white leading-[1.02]">
                 Delivering innovative design and development with impactful digital solutions that catapult brands forward.
