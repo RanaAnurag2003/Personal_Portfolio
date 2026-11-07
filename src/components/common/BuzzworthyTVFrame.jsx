@@ -68,14 +68,14 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
                 : "bg-white text-black"
             }`}
           >
-            <span>P</span>
+            <span>A</span>
           </div>
           <span
             className={`text-xs sm:text-sm font-mono font-bold tracking-widest uppercase hidden sm:inline-block transition-colors duration-300 ${
               menuOpen ? "text-black" : "text-white/90"
             }`}
           >
-            PROBEY
+            ABHISHEK
           </span>
         </button>
       </div>
