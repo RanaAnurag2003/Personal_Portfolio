@@ -29,19 +29,51 @@ export function initCardReveals(isReducedMotion = false) {
     return;
   }
 
+  // Phones/tablets: a scroll-scrubbed slide-up felt laggy with native touch scrolling,
+  // so each card plays a short, time-based slide-up + fade once as it enters.
+  if (window.innerWidth < 1024) {
+    cards.forEach((card) => {
+      const img = card.querySelector("[data-image-parallax]");
+      if (img) gsap.set(img, { clearProps: "transform" });
+
+      const tween = gsap.fromTo(
+        card,
+        { y: 90, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 88%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        }
+      );
+      if (tween.scrollTrigger) cardTriggers.push(tween.scrollTrigger);
+    });
+    // Re-measure once layout settles (e.g. after rotating or switching breakpoints)
+    gsap.delayedCall(0.15, () => ScrollTrigger.refresh());
+    return;
+  }
+
   const isDesktop = window.innerWidth >= 768;
 
   // Set all cards initial resting state down below and attach sequential bottom-up scrub reveals
   cards.forEach((card, idx) => {
-    const startY = isDesktop ? 200 : 120;
-    gsap.set(card, { y: startY, opacity: 0.15 });
+    // Short travel + early finish so the next project is ready as soon as it appears
+    const startY = isDesktop ? 70 : 40;
+    gsap.set(card, { y: startY, opacity: 0.35 });
 
     // Each card slides up smoothly from bottom into full resting position as it enters the viewport
     const cardTween = gsap.fromTo(
       card,
       {
         y: startY,
-        opacity: 0.15,
+        opacity: 0.35,
       },
       {
         y: 0,
@@ -49,9 +81,9 @@ export function initCardReveals(isReducedMotion = false) {
         ease: "power2.out",
         scrollTrigger: {
           trigger: card,
-          start: "top 95%",
-          end: "top 45%",
-          scrub: 1,
+          start: "top 100%",
+          end: "top 72%",
+          scrub: 0.35,
         },
       }
     );
@@ -75,7 +107,7 @@ export function initCardReveals(isReducedMotion = false) {
             trigger: card,
             start: "top bottom",
             end: "bottom top",
-            scrub: 1.2,
+            scrub: 0.5,
           },
         }
       );

@@ -10,54 +10,74 @@ gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS = [
   {
-    id: "slingshot",
+    id: "vforias",
     number: "01",
-    title: "Sling Shot — Film File Transfer",
-    category: "High-Speed Media Architecture",
-    tags: ["React", "Strapi", "Cloudflare", "Motion"],
-    image: "/project/slingshot_desktop_ui.jpg",
-    link: "/project/slingshot",
+    title: "VforIAS Notes — UPSC Learning App",
+    category: "EdTech / Offline-First Mobile App",
+    tags: ["React Native", "SQLite", "Laravel", "HLS Video"],
+    image: "/project/vforias.jpg",
+    link: "/project/vforias",
     speed: "0.9",
   },
   {
-    id: "bloomcare",
+    id: "urbanshelter",
     number: "02",
-    title: "BloomCare — Mental Health App",
-    category: "Full-Stack Web Architecture",
-    tags: ["React", "Node.js", "TailwindCSS", "PostgreSQL"],
-    image: "/project/bloomcare.jpg",
-    link: "/project/bloomcare",
+    title: "UrbanShelter — Video-First Property Platform",
+    category: "PropTech / App & Web",
+    tags: ["React Native", "React", "Tailwind CSS", "BunnyCDN"],
+    image: "/project/urbanshelter.jpg",
+    link: "/project/urbanshelter",
     speed: "0.95",
   },
   {
-    id: "fragwater",
-    number: "02",
-    title: "FragWater — Luxury Fragrance",
-    category: "E-Commerce / Kinetic WebGL",
-    tags: ["Three.js", "GSAP", "Shopify Headless", "GLSL"],
-    image: "/project/fragwater.jpg",
-    link: "/project/fragwater",
+    id: "perfumepalace",
+    number: "03",
+    title: "Perfume Palace — Luxury Fragrance Store",
+    category: "E-Commerce / Mobile App",
+    tags: ["React Native", "Shopify", "Razorpay", "FCM"],
+    image: "/project/perfumepalace.jpg",
+    link: "/project/perfumepalace",
     speed: "1.0",
   },
   {
-    id: "neuropulse",
-    number: "03",
-    title: "NeuroPulse — AI Intelligence Dashboard",
-    category: "SaaS Application / Visual System",
-    tags: ["Next.js", "TypeScript", "D3.js", "Tailwind"],
-    image: "/project/neuropulse.jpg",
-    link: "/project/fragwater",
+    id: "squeako",
+    number: "04",
+    title: "Squeako — Real-Time Team Chat",
+    category: "Real-Time Messaging / Mobile",
+    tags: ["React Native", "Socket.IO", "Node.js", "MySQL"],
+    image: "/project/squeako.jpg",
+    link: "/project/squeako",
+    speed: "1.0",
+  },
+  {
+    id: "goodbelly",
+    number: "05",
+    title: "GoodBelly — Healthy Food Ordering",
+    category: "FoodTech / App & Web",
+    tags: ["React Native", "React", "Node.js", "PayU"],
+    image: "/project/goodbelly.jpg",
+    link: "/project/goodbelly",
     speed: "0.9",
   },
   {
-    id: "zenith",
-    number: "04",
-    title: "Zenith Bank — NextGen Fintech OS",
-    category: "Financial Ecosystem / Design System",
-    tags: ["Design System", "Microfrontends", "Motion"],
-    image: "/project/zenith.jpg",
-    link: "/project/fragwater",
+    id: "advio",
+    number: "06",
+    title: "Advio Connect — Home-Chef Marketplace",
+    category: "Community Marketplace / Web",
+    tags: ["React", "Tailwind CSS", "PhonePe", "BunnyCDN"],
+    image: "/project/advio.jpg",
+    link: "/project/advio",
     speed: "1.05",
+  },
+  {
+    id: "filesign",
+    number: "07",
+    title: "FileSign — Document Scanner & e-Sign",
+    category: "Productivity / Android & iOS",
+    tags: ["Kotlin", "Spring Boot", "MySQL", "Cloudinary"],
+    image: "/project/filesign.jpg",
+    link: "/project/filesign",
+    speed: "0.95",
   },
 ];
 
@@ -86,7 +106,7 @@ function BuzzworthyWorkCard({ project }) {
             data-image-parallax
             src={project.image}
             alt={project.title}
-            className="w-full h-[120%] -top-[10%] relative object-cover grayscale contrast-110 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700 ease-out will-change-transform"
+            className="w-full h-[120%] -top-[10%] relative object-cover lg:grayscale contrast-110 group-hover:scale-105 lg:group-hover:grayscale-0 transition-all duration-700 ease-out will-change-transform"
           />
           {/* Subtle dark gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
@@ -140,7 +160,7 @@ export default function SelectedWorkSection({ onNavigate }) {
   const headingWrapperRef = useRef(null);
   const headingRef = useRef(null);
   const navigate = useNavigate();
-  const [activeProjectId, setActiveProjectId] = useState("bloomcare");
+  const [activeProjectId, setActiveProjectId] = useState(PROJECTS[0].id);
 
   // Dynamically calculate which project card is currently focused in the viewport
   const updateActiveProject = useCallback(() => {
@@ -210,13 +230,13 @@ export default function SelectedWorkSection({ onNavigate }) {
       <div className="max-w-[1440px] mx-auto">
 
         {/* ── Two-Column Layout: Sticky Left Heading & Right Sequential Cards ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 relative">
           
           {/* ── LEFT COLUMN (bs-xl-5): Sticky Section Heading & Project Directory ── */}
           <div ref={headingWrapperRef} className="lg:col-span-5 relative w-full h-full">
             <div
               ref={headingRef}
-              className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center py-6 will-change-transform"
+              className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center pt-6 pb-0 lg:py-6 will-change-transform"
             >
               <div>
                 {/* Giant Anton/Buzzworthy Uppercase Display Title with red Work. */}
@@ -229,15 +249,15 @@ export default function SelectedWorkSection({ onNavigate }) {
                 </h3>
 
                 {/* Technical Overview Narrative */}
-                <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-zinc-400 leading-relaxed max-w-sm mb-8 hidden lg:block">
-                  A curated sequence of high-performance web products, interactive WebGL platforms, and fintech systems engineered for scale.
+                <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-zinc-400 leading-relaxed max-w-sm mb-2 lg:mb-8">
+                  Production apps and websites I've built and shipped, live on the Play Store, App Store and the web, and used by real people every day.
                 </p>
 
                 {/* Interactive Project Index Tracker */}
                 <div className="hidden lg:flex flex-col gap-2 pt-6 border-t border-white/10 max-w-sm">
                   <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-500 mb-2 flex items-center justify-between">
                     <span>PROJECT DIRECTORY</span>
-                    <span>[04 TOTAL]</span>
+                    <span>[{String(PROJECTS.length).padStart(2, "0")} TOTAL]</span>
                   </div>
                   {PROJECTS.map((p) => {
                     const isActive = activeProjectId === p.id;
@@ -272,8 +292,8 @@ export default function SelectedWorkSection({ onNavigate }) {
                 </div>
               </div>
 
-              {/* View All Work CTA Button */}
-              <div className="pt-8 sm:pt-10">
+              {/* View All Work CTA Button (desktop: under directory; mobile: after cards) */}
+              <div className="hidden lg:block pt-8 sm:pt-10">
                 <button
                   onClick={() => navigate("/work")}
                   className="group flex items-center gap-3 text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.2em] text-white hover:text-zinc-300 transition-colors cursor-pointer bg-transparent border-none p-0"
@@ -288,13 +308,26 @@ export default function SelectedWorkSection({ onNavigate }) {
           </div>
 
           {/* ── RIGHT COLUMN (bs-xl-7): Sequential Cards Sliding Up One by One ── */}
-          <div className="lg:col-span-7 flex flex-col space-y-20 sm:space-y-28 lg:space-y-36 pt-2 lg:pt-6">
+          <div className="lg:col-span-7 flex flex-col space-y-14 sm:space-y-28 lg:space-y-36 pt-0 lg:pt-6">
             {PROJECTS.map((project) => (
               <BuzzworthyWorkCard
                 key={project.id}
                 project={project}
               />
             ))}
+
+            {/* Mobile-only View All Work, placed after the project cards */}
+            <div className="lg:hidden pt-2">
+              <button
+                onClick={() => navigate("/work")}
+                  className="group flex items-center gap-3 text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.2em] text-white hover:text-zinc-300 transition-colors cursor-pointer bg-transparent border-none p-0"
+              >
+                <span className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center group-hover:border-white transition-colors">
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+                <span>View All Work</span>
+              </button>
+            </div>
           </div>
 
         </div>

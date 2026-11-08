@@ -62,6 +62,8 @@ export function BuzzworthyCursor() {
     }
 
     const handleMouseMove = (e) => {
+      lastX = e.clientX;
+      lastY = e.clientY;
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
       if (!isVisible) setIsVisible(true);
@@ -71,9 +73,11 @@ export function BuzzworthyCursor() {
       setIsVisible(false);
     };
 
-    const handleMouseOver = (e) => {
-      const target = e.target;
-      if (!target) return;
+    let lastX = -1;
+    let lastY = -1;
+
+    const updateFromTarget = (target) => {
+      if (!target || !target.closest) return;
 
       const dragEl = target.closest("[data-cursor='drag']");
       const viewEl = target.closest("[data-cursor='view'], [data-card-reveal]");
@@ -90,12 +94,27 @@ export function BuzzworthyCursor() {
       }
     };
 
+    const handleMouseOver = (e) => updateFromTarget(e.target);
+
+    // Scrolling moves content under a still mouse: re-check what is under the pointer
+    let scrollRaf = 0;
+    const handleScroll = () => {
+      if (lastX < 0 || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        updateFromTarget(document.elementFromPoint(lastX, lastY));
+      });
+    };
+
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseover", handleMouseOver);
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(scrollRaf);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseover", handleMouseOver);
     };
@@ -113,11 +132,11 @@ export function BuzzworthyCursor() {
         translateX: "-50%",
         translateY: "-50%",
       }}
-      className={`fixed top-0 left-0 pointer-events-none z-[9999] hidden lg:flex items-center justify-center transition-all duration-200 select-none ${
+      className={`fixed top-0 left-0 pointer-events-none z-[9999] hidden lg:flex items-center justify-center transition-[width,height,background-color,border-color,box-shadow] duration-200 select-none ${
         isExpanded
           ? "w-20 h-20 rounded-full bg-white text-black shadow-2xl"
           : cursorState.type === "link"
-          ? "w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/50 scale-125"
+          ? "w-[50px] h-[50px] rounded-full bg-white/20 backdrop-blur-sm border border-white/50"
           : "w-3 h-3 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.7)]"
       }`}
     >
