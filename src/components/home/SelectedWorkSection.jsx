@@ -5,81 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initCardReveals, destroyCardReveals } from "../../js/motion/cardReveals";
 import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
+import { PROJECTS } from "../../data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PROJECTS = [
-  {
-    id: "vforias",
-    number: "01",
-    title: "VforIAS Notes — UPSC Learning App",
-    category: "EdTech / Android & iOS",
-    tags: ["React Native", "SQLite", "Laravel", "HLS Video"],
-    image: "/project/vforias.jpg",
-    link: "/project/vforias",
-    speed: "0.9",
-  },
-  {
-    id: "urbanshelter",
-    number: "02",
-    title: "UrbanShelter — Video-First Property Platform",
-    category: "PropTech / iOS, Android & Web",
-    tags: ["React Native", "React", "Tailwind CSS", "BunnyCDN"],
-    image: "/project/urbanshelter.jpg",
-    link: "/project/urbanshelter",
-    speed: "0.95",
-  },
-  {
-    id: "perfumepalace",
-    number: "03",
-    title: "Perfume Palace — Luxury Fragrance Store",
-    category: "E-Commerce / Android & iOS",
-    tags: ["React Native", "Shopify", "Razorpay", "FCM"],
-    image: "/project/perfumepalace.jpg",
-    link: "/project/perfumepalace",
-    speed: "1.0",
-  },
-  {
-    id: "squeako",
-    number: "04",
-    title: "Squeako — Team Chat & Video Calls",
-    category: "Real-Time Messaging / Android & iOS",
-    tags: ["React Native", "Socket.IO", "Agora", "Node.js"],
-    image: "/project/squeako.jpg",
-    link: "/project/squeako",
-    speed: "1.0",
-  },
-  {
-    id: "goodbelly",
-    number: "05",
-    title: "GoodBelly — Healthy Food Ordering",
-    category: "FoodTech / iOS, Android & Web",
-    tags: ["React Native", "React", "Node.js", "PayU"],
-    image: "/project/goodbelly.jpg",
-    link: "/project/goodbelly",
-    speed: "0.9",
-  },
-  {
-    id: "advio",
-    number: "06",
-    title: "Advio Connect — Home-Chef Marketplace",
-    category: "Community Marketplace / Web",
-    tags: ["React", "Tailwind CSS", "PhonePe", "BunnyCDN"],
-    image: "/project/advio.jpg",
-    link: "/project/advio",
-    speed: "1.05",
-  },
-  {
-    id: "filesign",
-    number: "07",
-    title: "FileSign — Document Scanner & e-Sign",
-    category: "Productivity / Android & iOS",
-    tags: ["Kotlin", "Spring Boot", "MySQL", "Cloudinary"],
-    image: "/project/filesign.jpg",
-    link: "/project/filesign",
-    speed: "0.95",
-  },
-];
 
 /**
  * Buzzworthy Studio Project Showcase Card
