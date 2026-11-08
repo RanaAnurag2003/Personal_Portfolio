@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /**
  * BuzzworthyOrganicBlob
@@ -21,7 +22,8 @@ export default function BuzzworthyOrganicBlob({ className = "w-full h-full" }) {
     const height = container.clientHeight || 400;
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.z = 4.2;
+    // Pulled back so the fully-deformed blob (~1.85 radius) and halo ring (1.9) never touch the canvas edges
+    camera.position.z = 5.3;
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -33,6 +35,12 @@ export default function BuzzworthyOrganicBlob({ className = "w-full h-full" }) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
     container.appendChild(renderer.domElement);
+
+    // Studio reflection map so the metal reads as liquid silver chrome
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    const envTexture = pmrem.fromScene(roomEnv, 0.04).texture;
+    scene.environment = envTexture;
 
     // 2. Lights (Pure High-Contrast Monochrome Setup)
     const ambientLight = new THREE.AmbientLight(0x222222, 1.5);
@@ -57,10 +65,11 @@ export default function BuzzworthyOrganicBlob({ className = "w-full h-full" }) {
 
     // High-specular monochrome material
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0x111111,
-      emissive: 0x050505,
-      roughness: 0.18,
-      metalness: 0.85,
+      color: 0xe2e2e6,
+      emissive: 0x000000,
+      roughness: 0.05,
+      metalness: 1.0,
+      envMapIntensity: 1.4,
       clearcoat: 1.0,
       clearcoatRoughness: 0.1,
       reflectivity: 0.9,
@@ -75,7 +84,7 @@ export default function BuzzworthyOrganicBlob({ className = "w-full h-full" }) {
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.32,
       wireframe: true,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
@@ -174,6 +183,9 @@ export default function BuzzworthyOrganicBlob({ className = "w-full h-full" }) {
       window.removeEventListener("resize", handleResize);
 
       geometry.dispose();
+      envTexture.dispose();
+      pmrem.dispose();
+      roomEnv.dispose?.();
       ringGeo.dispose();
       material.dispose();
       ringMat.dispose();
