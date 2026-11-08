@@ -12,15 +12,25 @@ function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      const target = document.querySelector(hash);
-      if (target) {
-        if (window.__lenis) {
-          window.__lenis.scrollTo(target, { offset: -30 });
-        } else {
-          target.scrollIntoView({ behavior: "smooth" });
+      // Wait until the page's motion layer (Lenis smooth scroll) has been re-created
+      // for the new route, otherwise its reset cancels this scroll and we land on the hero.
+      let tries = 0;
+      let timer;
+      const go = () => {
+        const target = document.querySelector(hash);
+        if (target && window.__lenis) {
+          window.__lenis.scrollTo(target, { offset: -30, immediate: true });
+          return;
         }
-        return;
-      }
+        if (target && tries > 20) {
+          target.scrollIntoView();
+          return;
+        }
+        tries += 1;
+        timer = setTimeout(go, 50);
+      };
+      timer = setTimeout(go, 120);
+      return () => clearTimeout(timer);
     }
     if (window.__lenis) {
       window.__lenis.scrollTo(0, { immediate: true });
