@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const WORKFLOW_STEPS = [
   {
@@ -54,11 +54,55 @@ const WORKFLOW_STEPS = [
  */
 export default function WorkflowSection() {
   const [activePane, setActivePane] = useState(0); // Open on 01 (MOBILE APPS) by default
+  const deckRef = useRef(null);
+
+  // Phones/tablets: "stack on scroll". Each card sticks near the top and the next one slides
+  // over it; cards underneath shrink and dim as more cards land on top. Desktop is untouched.
+  useEffect(() => {
+    const deck = deckRef.current;
+    if (!deck) return;
+    let raf = 0;
+    const cards = () => [...deck.querySelectorAll(".fp-card")];
+
+    const update = () => {
+      raf = 0;
+      const list = cards();
+      if (window.innerWidth >= 1024) {
+        list.forEach((c) => { c.style.transform = ""; c.style.filter = ""; });
+        return;
+      }
+      const vh = window.innerHeight;
+      // how far each card has travelled into its stuck position (0 -> 1)
+      const arrived = list.map((c) => {
+        const stick = parseFloat(getComputedStyle(c).top) || 0;
+        const dist = c.getBoundingClientRect().top - stick;
+        return Math.min(1, Math.max(0, 1 - dist / (vh * 0.55)));
+      });
+      list.forEach((c, i) => {
+        let covered = 0;
+        for (let j = i + 1; j < list.length; j++) covered += arrived[j];
+        const scale = Math.max(0.8, 1 - covered * 0.045);
+        const bright = Math.max(0.55, 1 - covered * 0.12);
+        c.style.transform = `scale(${scale.toFixed(4)})`;
+        c.style.filter = covered > 0.001 ? `brightness(${bright.toFixed(3)})` : "";
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
     <section
       id="workflow"
-      className="relative w-full bg-transparent text-white pt-10 sm:pt-14 lg:pt-18 pb-0 sm:pb-0 lg:pb-0 px-4 sm:px-8 lg:px-12 select-none overflow-hidden"
+      className="relative w-full bg-transparent text-white pt-10 sm:pt-14 lg:pt-18 pb-0 sm:pb-0 lg:pb-0 px-4 sm:px-8 lg:px-12 select-none overflow-x-clip lg:overflow-hidden"
     >
       <div className="max-w-[1360px] 2xl:max-w-[1440px] mx-auto">
         {/* ── Section Header: OUR PATHWAY TO SUCCESS (SUCCESS in Red) ── */}
@@ -76,7 +120,10 @@ export default function WorkflowSection() {
         </div>
 
         {/* ── Buzzworthy Signature Flying Panes Accordion Deck ── */}
-        <div className="w-full rounded-[16px] sm:rounded-[20px] overflow-hidden bg-[#EEEEF2] flex flex-col lg:flex-row lg:h-[500px] shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
+        <div
+          ref={deckRef}
+          className="fp-deck w-full flex flex-col lg:flex-row gap-5 lg:gap-0 lg:h-[500px] pb-10 lg:pb-0 lg:overflow-hidden lg:rounded-[20px] lg:bg-[#EEEEF2] lg:shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
+        >
           {WORKFLOW_STEPS.map((step, idx) => {
             const isActive = activePane === idx;
             // Leftmost card has cascading z-index; active card floats above all (z-20)
@@ -85,18 +132,18 @@ export default function WorkflowSection() {
             return (
               <article
                 key={step.number}
-                onMouseEnter={() => setActivePane(idx)}
+                onMouseEnter={() => { if (window.innerWidth >= 1024) setActivePane(idx); }}
                 onClick={() => setActivePane(idx)}
                 style={{
-                  zIndex: isActive ? 20 : zIndex,
-                  flex: isActive ? 5.2 : 1,
+                  "--z-desk": isActive ? 20 : zIndex,
+                  "--z-mob": idx + 1,
+                  "--fp-flex": isActive ? 5.2 : 1,
+                  "--stick": `${92 + idx * 14}px`,
                   boxShadow: isActive
                     ? "0 20px 45px rgba(0, 0, 0, 0.28), 10px 0 30px -4px rgba(0, 0, 0, 0.18)"
                     : "10px 0 30px -4px rgba(0, 0, 0, 0.18), 3px 0 10px rgba(0, 0, 0, 0.1)",
                 }}
-                className={`fp-card relative bg-[#EEEEF2] text-[#141418] overflow-hidden cursor-pointer transition-[flex] duration-900 ease-[cubic-bezier(0.19,1,0.22,1)] p-5 sm:p-7 lg:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-black/5 last:border-none will-change-[flex] ${
-                  "min-h-0"
-                }`}
+                className={`fp-card relative bg-[#EEEEF2] text-[#141418] overflow-hidden cursor-pointer p-6 sm:p-7 lg:p-8 flex flex-col justify-between shrink-0 w-full lg:w-auto lg:shrink lg:[flex:var(--fp-flex)] min-h-[340px] sm:min-h-[380px] lg:min-h-0 sticky top-[var(--stick)] z-[var(--z-mob)] lg:z-[var(--z-desk)] lg:relative lg:top-auto origin-top rounded-[20px] lg:rounded-none border border-black/5 lg:border-0 lg:border-r lg:last:border-none lg:transition-[flex] lg:duration-900 ease-[cubic-bezier(0.19,1,0.22,1)] will-change-transform`}
               >
                 {/* ── Top Monospace Number Tag with Red Center Dot ── */}
                 <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs font-bold tracking-widest text-[#141418] shrink-0 z-20">
@@ -130,6 +177,7 @@ export default function WorkflowSection() {
             );
           })}
         </div>
+
       </div>
     </section>
   );
