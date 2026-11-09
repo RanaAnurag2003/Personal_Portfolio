@@ -1,39 +1,40 @@
 import React from "react";
+import { CardTransformed, CardsContainer, ContainerScroll, StackBackgroundWord, StackSlideIn } from "../ui/animated-cards-stack";
 
 const ATTITUDE_RULES = [
   {
-    num: "RULE NO.1",
-    title: "DISCIPLINE",
+    num: "2021 – 2025",
+    title: "B.TECH, CSE",
     align: "self-start",
-    desc: "At our core, we are a team of disciplined professionals who are passionate about our craft. Our process is thorough, ensuring that we create work that is not only buzzworthy, but also surpasses your expectations.",
+    desc: "Bachelor of Technology in Computer Science from RGPV University, Bhopal (CGPA 7.5). I built my foundation in Java, data structures, SQL and Spring Boot, and shipped 16 web projects of my own along the way.",
   },
   {
-    num: "RULE NO.2",
-    title: "TRUST",
+    num: "MAY 2024 – JUL 2025",
+    title: "YBRANTWORKS",
     align: "self-end mt-24 sm:mt-32",
-    desc: "Trust is essential in our client relationships. As experts in our field, we always strive to make the best decisions for your brand. We kindly ask you to place your trust in our process and unwavering dedication to your success.",
+    desc: "Full Stack Web Developer in Bengaluru. Built end-to-end web apps with React and Node.js, debugged and stabilised backend APIs, and deployed Node.js services and databases on DigitalOcean and GoDaddy.",
   },
   {
-    num: "RULE NO.3",
-    title: "PASSION",
+    num: "AUG 2025 – PRESENT",
+    title: "PROBEY SERVICES",
     align: "self-center mt-10 sm:mt-14",
-    desc: "Our passion for what we do is evident in what we create. We pour all of our creativity and expertise into each project, ensuring that the end result is a unique and valuable website that exceeds your expectations.",
+    desc: "Full Stack Mobile Developer (Android & iOS) in Noida. I build reusable React Native components, integrate REST APIs and auth flows, and manage releases on Google Play Console and the Apple App Store.",
   },
   {
-    num: "RULE NO.4",
-    title: "DEVOTION",
+    num: "NOV 2025 – MAR 2026",
+    title: "7 APPS SHIPPED",
     align: "self-start",
-    desc: "We are devoted to our clients and to delivering our best work. Our commitment to perfection means that we won't stop until you are raving about us to everyone you know.",
+    desc: "VforIAS (50K+ downloads), Urban Shelter, Perfume Palace, Squeako, GoodBelly, Advio and FileSign, live on the Play Store, App Store and the web, and used by real people every day.",
   },
   {
-    num: "RULE NO.5",
-    title: "PROMISE",
+    num: "TODAY",
+    title: "TEAM LEAD",
     align: "self-center mt-10 sm:mt-14",
-    desc: "We understand that redesigning your entire brand or website can be a daunting change. Our promise to you is that we will always strive to make you happy and satisfied with our work.",
+    desc: "I lead frontend work and mentor junior developers on component architecture and API integration, set up Git-based CI/CD for faster releases, and ship features on schedule in Agile sprints.",
   },
 ];
 
-const ATTITUDE_CHARS = ["A", "T", "T", "I", "T", "U", "D", "E", "."];
+const ATTITUDE_CHARS = ["J", "O", "U", "R", "N", "E", "Y", "."];
 
 /**
  * Buzzworthy Studio Exact Re-creation: #attitude (Principles Section)
@@ -47,13 +48,47 @@ export default function AttitudeSection() {
     <section
       id="attitude"
       data-pinned-story
-      className="relative w-full h-screen min-h-[660px] max-h-[960px] bg-transparent text-white select-none flex flex-col justify-center px-6 sm:px-10 lg:px-14 overflow-hidden"
+      className="relative w-full md:h-screen md:min-h-[660px] md:max-h-[960px] bg-transparent text-white select-none block md:flex flex-col justify-center px-6 sm:px-10 lg:px-14 md:overflow-hidden"
     >
+      {/* ── Phones: JOURNEY letters rise in → card stack slides in from the right → stack animation ── */}
+      <div className="md:hidden">
+        <ContainerScroll className="h-[380vh]">
+          <div className="sticky left-0 top-0 h-svh w-full flex items-center justify-center py-12">
+            <StackBackgroundWord text="JOURNEY." className="text-[25vw] -mx-6" lettersIn={[0, 0.15]} wipe={[0.33, 1]} />
+            <StackSlideIn range={[0.15, 0.3]} className="relative z-10">
+            <CardsContainer className="mx-auto h-[300px] w-[72vw] max-w-[280px]">
+              {ATTITUDE_RULES.map((rule, index) => (
+                <CardTransformed
+                  key={rule.num}
+                  arrayLength={ATTITUDE_RULES.length}
+                  index={index + 2}
+                  role="article"
+                  className="flex size-full flex-col justify-between gap-4 rounded-[18px] border border-white/10 bg-[#141418]/95 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+                >
+                  <div>
+                    <span className="text-[10px] font-mono tracking-widest text-zinc-400 uppercase mb-2 block">
+                      {rule.num}
+                    </span>
+                    <h4 className="font-buzzworthy text-[28px] uppercase tracking-tight text-white leading-none">
+                      {rule.title}
+                    </h4>
+                  </div>
+                  <div className="pt-4 border-t border-white/10">
+                    <p className="text-zinc-300 text-[11.5px] leading-relaxed">{rule.desc}</p>
+                  </div>
+                </CardTransformed>
+              ))}
+            </CardsContainer>
+            </StackSlideIn>
+          </div>
+        </ContainerScroll>
+      </div>
+
 
       {/* ── 2. Giant Stationary Background Text: 'ATTITUDE.' with Letter-by-Letter Entrance & Red Wipe ── */}
       <div
         data-attitude-container
-        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-visible z-0 px-2 sm:px-4"
+        className="absolute inset-0 hidden md:flex items-center justify-center pointer-events-none select-none overflow-visible z-0 px-2 sm:px-4"
       >
         <div
           data-attitude-stage
@@ -105,11 +140,11 @@ export default function AttitudeSection() {
       </div>
 
       {/* ── 3. Center: Horizontal Sliding Staggered Cards Rail (Enters from right edge) ── */}
-      <div className="relative z-10 w-full overflow-visible my-auto py-4 flex items-center min-h-[500px]">
+      <div className="relative z-10 w-full overflow-visible my-auto py-4 hidden md:flex items-center min-h-[500px]">
         <div
           data-cards-rail
           className="flex items-center gap-8 sm:gap-12 lg:gap-16 will-change-transform cursor-grab active:cursor-grabbing pl-2 sm:pl-6 pr-24"
-          data-cursor="drag"
+          data-cursor="scroll"
         >
           {ATTITUDE_RULES.map((rule) => (
             <article
@@ -169,7 +204,7 @@ export default function AttitudeSection() {
       </div>
 
       {/* ── 5. Bottom Rail Progress Bar ── */}
-      <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-10 lg:left-14 right-6 sm:right-10 lg:right-14 z-20 pointer-events-none">
+      <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-10 lg:left-14 right-6 sm:right-10 lg:right-14 z-20 pointer-events-none hidden md:block">
         <div className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
           <div
             data-story-progress-bar

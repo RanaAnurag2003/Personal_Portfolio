@@ -79,11 +79,14 @@ export function BuzzworthyCursor() {
     const updateFromTarget = (target) => {
       if (!target || !target.closest) return;
 
+      const scrollEl = target.closest("[data-cursor='scroll']");
       const dragEl = target.closest("[data-cursor='drag']");
       const viewEl = target.closest("[data-cursor='view'], [data-card-reveal]");
       const linkEl = target.closest("a, button, [data-cursor='link'], .circle-link");
 
-      if (dragEl) {
+      if (scrollEl) {
+        setCursorState({ active: true, text: "SCROLL", type: "scroll" });
+      } else if (dragEl) {
         setCursorState({ active: true, text: "DRAG", type: "drag" });
       } else if (viewEl) {
         setCursorState({ active: true, text: "VIEW", type: "view" });
@@ -122,7 +125,7 @@ export function BuzzworthyCursor() {
 
   if (!isVisible) return null;
 
-  const isExpanded = cursorState.type === "view" || cursorState.type === "drag";
+  const isExpanded = cursorState.type === "view" || cursorState.type === "drag" || cursorState.type === "scroll";
 
   return (
     <motion.div
@@ -149,6 +152,27 @@ export function BuzzworthyCursor() {
           <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
             <path d="M1 1L4 4L1 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
+        </div>
+      )}
+
+      {cursorState.type === "scroll" && (
+        <div className="flex flex-col items-center gap-1 text-black">
+          {/* Mouse outline with a rolling wheel */}
+          <span className="relative w-[14px] h-[22px] rounded-full border-[1.5px] border-black flex justify-center">
+            <motion.span
+              className="absolute top-[4px] w-[2px] h-[5px] rounded-full bg-[#ef4444]"
+              animate={{ y: [0, 6, 0], opacity: [1, 0.2, 1] }}
+              transition={{ duration: 1.3, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </span>
+          <span className="text-[9px] font-bold tracking-[0.2em] font-mono leading-none">SCROLL</span>
+          <motion.svg
+            width="10" height="6" viewBox="0 0 10 6" fill="none"
+            animate={{ y: [0, 2.5, 0] }}
+            transition={{ duration: 1.3, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </motion.svg>
         </div>
       )}
 

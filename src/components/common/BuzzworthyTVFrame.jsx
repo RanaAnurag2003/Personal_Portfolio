@@ -6,7 +6,7 @@ import BuzzworthyLiquidNavbar from "./BuzzworthyLiquidNavbar";
 const NAV_LINKS = [
   { id: "work", label: "Work", count: "04" },
   { id: "intro", label: "About", count: "01" },
-  { id: "attitude", label: "Attitude", count: "05" },
+  { id: "attitude", label: "Journey", count: "05" },
   { id: "clients", label: "Clients", count: "08" },
   { id: "testimonials", label: "Testimonials", count: "10" },
   { id: "footer", label: "Contact", count: "↗" },
