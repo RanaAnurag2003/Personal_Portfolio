@@ -3,45 +3,45 @@ import React, { useState } from "react";
 const WORKFLOW_STEPS = [
   {
     number: "01",
-    title1: "PROJECT",
-    title2: "STRATEGY",
+    title1: "MOBILE",
+    title2: "APPS",
     description:
-      "Every project is a canvas where we blend creative vision with strategic foresight. From the initial spark of an idea to the final flourish of execution, our seasoned strategists work hand-in-hand with your team to define goals, streamline processes, and chart a course to success.",
+      "Android and iOS apps from one React Native codebase with TypeScript, Redux and Context API. Offline-first with SQLite, WatermelonDB and MMKV, push via FCM, APNs and Notifee, and smooth performance through lazy loading, list virtualization and caching.",
   },
   {
     number: "02",
-    title1: "DESIGN",
-    title2: "& MOTION",
+    title1: "WEB",
+    title2: "DEVELOPMENT",
     description:
-      "Our team is a collective of artists, visionaries, and technophiles, all dedicated to creating immersive experiences that transcend boundaries. We blend cutting-edge technology with artistic finesse to create visuals that not only captivate but also communicate messages with impact.",
+      "Responsive websites and web apps with React, JavaScript (ES6+), TypeScript, HTML5, CSS3, Tailwind CSS and Bootstrap. Pixel-perfect screens from Figma, reusable component architecture and fast, optimized pages on every screen size.",
   },
   {
     number: "03",
-    title1: "SMOOTH",
-    title2: "DEVELOPMENT",
+    title1: "BACKEND",
+    title2: "& APIS",
     description:
-      "We take pride in our meticulous approach, ensuring every element of your website functions seamlessly. From responsive design that adapts to any device, to smooth navigation that guides users effortlessly, we ensure your visitors are engaged from the very first click.",
+      "Secure REST APIs and real-time features with Node.js, Express, Java Spring Boot and Laravel. JWT and OTP login, role-based access, Socket.IO chat, BullMQ and Redis jobs, clean API integration and careful debugging for stable systems.",
   },
   {
     number: "04",
-    title1: "POWERFUL",
-    title2: "MARKETING",
+    title1: "DATABASES",
+    title2: "& CLOUD",
     description:
-      "We're not just marketers; we're storytellers, data analysts, and strategists who thrive on creating connections that drive results. With our arsenal of tools, insights, and creativity, we build campaigns that resonate with your audience and make an impact that lasts.",
+      "Well-structured data with MySQL, PostgreSQL, MongoDB, Prisma and SQL, plus media and video delivered fast through BunnyCDN, Cloudinary and Firebase. Storage, streaming and notifications set up so your app stays quick as it grows.",
   },
   {
     number: "05",
-    title1: "ONGOING",
-    title2: "SUPPORT",
+    title1: "PAYMENTS",
+    title2: "& INTEGRATIONS",
     description:
-      "In the ever-evolving digital landscape, your website isn't a static entity; it's a living, breathing representation of your brand. At Buzzworthy, we understand that consistent, reliable support is essential to ensure your online presence remains dynamic and impactful.",
+      "Smooth checkouts with Razorpay, PhonePe and PayU, Shopify storefronts, Agora video and audio calls, Google and Apple sign-in, maps and WhatsApp. I connect the third-party services your product needs and make them work reliably together.",
   },
   {
     number: "06",
-    title1: "FUTURE",
-    title2: "EVOLUTION",
+    title1: "DEVOPS",
+    title2: "& DEPLOYMENT",
     description:
-      "From immersive user experiences to AI-driven personalization, we're your digital architects for the future. Embracing change is key, and we're here to guide you. With Buzzworthy, it's not just a website; it's an evolution that keeps your brand relevant and remarkable.",
+      "Play Console and App Store Connect (Xcode) releases, EAS Build and EAS Update (OTA). Hosting on DigitalOcean, Hostinger and GoDaddy with Cloudflare and BunnyCDN, Docker basics, CI/CD with GitHub Actions, Git, Jira and Agile/Scrum teamwork.",
   },
 ];
 
@@ -53,7 +53,7 @@ const WORKFLOW_STEPS = [
  * - Elevated active card z-index (z-20) and zero bottom section gap
  */
 export default function WorkflowSection() {
-  const [activePane, setActivePane] = useState(1); // Default to 02 (DESIGN & MOTION) matching reference
+  const [activePane, setActivePane] = useState(0); // Open on 01 (MOBILE APPS) by default
 
   return (
     <section
@@ -67,16 +67,16 @@ export default function WorkflowSection() {
             <span className="w-2.5 h-2.5 rounded-full border border-[#ef4444] flex items-center justify-center">
               <span className="w-1 h-1 rounded-full bg-[#ef4444]" />
             </span>
-            <span>WORKFLOW</span>
+            <span>SKILLS & SERVICES</span>
           </div>
           <h2 className="font-buzzworthy text-3xl sm:text-4xl md:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-none">
-            OUR PATHWAY TO <span className="text-[#ef4444]">SUCCESS</span>
+            WHAT I <span className="text-[#ef4444]">DO</span>
             <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444] inline-block ml-2 mb-0.5" />
           </h2>
         </div>
 
         {/* ── Buzzworthy Signature Flying Panes Accordion Deck ── */}
-        <div className="w-full rounded-[16px] sm:rounded-[20px] overflow-hidden bg-[#EEEEF2] flex flex-col lg:flex-row min-h-[420px] lg:h-[500px] shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
+        <div className="w-full rounded-[16px] sm:rounded-[20px] overflow-hidden bg-[#EEEEF2] flex flex-col lg:flex-row lg:h-[500px] shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
           {WORKFLOW_STEPS.map((step, idx) => {
             const isActive = activePane === idx;
             // Leftmost card has cascading z-index; active card floats above all (z-20)
@@ -94,8 +94,8 @@ export default function WorkflowSection() {
                     ? "0 20px 45px rgba(0, 0, 0, 0.28), 10px 0 30px -4px rgba(0, 0, 0, 0.18)"
                     : "10px 0 30px -4px rgba(0, 0, 0, 0.18), 3px 0 10px rgba(0, 0, 0, 0.1)",
                 }}
-                className={`fp-card relative bg-[#EEEEF2] text-[#141418] overflow-hidden cursor-pointer transition-[flex] duration-900 ease-[cubic-bezier(0.19,1,0.22,1)] p-6 sm:p-7 lg:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-black/5 last:border-none will-change-[flex] ${
-                  isActive ? "min-h-[340px] lg:min-h-0" : "min-h-[80px] lg:min-h-0"
+                className={`fp-card relative bg-[#EEEEF2] text-[#141418] overflow-hidden cursor-pointer transition-[flex] duration-900 ease-[cubic-bezier(0.19,1,0.22,1)] p-5 sm:p-7 lg:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-black/5 last:border-none will-change-[flex] ${
+                  "min-h-0"
                 }`}
               >
                 {/* ── Top Monospace Number Tag with Red Center Dot ── */}
@@ -109,7 +109,7 @@ export default function WorkflowSection() {
                 {/* ── Unified Kinetic Text Content Area (Single h3 and p with GPU uncurling motion) ── */}
                 <div className="fp-card-content relative mt-auto z-10 select-none">
                   <h3
-                    className={`fp-card-title font-buzzworthy text-2xl sm:text-3xl lg:text-5xl xl:text-[3.25rem] uppercase text-[#141418] leading-[0.88] tracking-tight ${
+                    className={`fp-card-title font-buzzworthy text-2xl sm:text-3xl lg:text-[1.9rem] xl:text-5xl 2xl:text-[3.25rem] uppercase text-[#141418] leading-[0.88] tracking-tight ${
                       isActive ? "is-active" : "is-collapsed"
                     }`}
                   >

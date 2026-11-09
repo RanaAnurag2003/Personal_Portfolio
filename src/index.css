@@ -665,7 +665,8 @@ html.lenis, html.lenis body {
 
 @media (min-width: 1024px) {
   .fp-card-content {
-    width: 520px;
+    /* follows the open card width so text never spills past the edge */
+    width: min(520px, calc(min(100vw - 136px, 1440px) * 0.51 - 210px));
     max-width: 520px;
     flex-shrink: 0;
   }
@@ -687,7 +688,8 @@ html.lenis, html.lenis body {
 
   .fp-card-desc {
     will-change: transform, opacity;
-    width: 520px;
+    /* follows the open card width so text never spills past the edge */
+    width: min(520px, calc(min(100vw - 136px, 1440px) * 0.51 - 210px));
     max-width: 520px;
   }
 
@@ -715,9 +717,10 @@ html.lenis, html.lenis body {
     transition: opacity 0.35s ease, transform 0.35s ease;
   }
 
+  /* Phones/tablets have no hover: show every card's text as a stacked list */
   .fp-card-desc.is-collapsed {
-    display: none;
-    opacity: 0;
+    display: block;
+    opacity: 1;
   }
 
   .fp-card-desc.is-active {
