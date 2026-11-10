@@ -223,7 +223,7 @@ export default function ContactSection({ onNavigate }) {
             {/* Copyright & Social Links (bs-xl-7) */}
             <div className="lg:col-span-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <small className="text-xs font-mono uppercase tracking-[0.18em] text-zinc-500 hover:text-[#ef4444] transition-colors duration-200 cursor-default">
-                &copy;2026 Abhishek Kumar
+                &copy;2024 Abhishek Kumar
               </small>
 
               <ul className="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.18em] text-zinc-400">
