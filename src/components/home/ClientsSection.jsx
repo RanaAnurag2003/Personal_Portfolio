@@ -1,126 +1,156 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "motion/react";
-import { Heart } from "lucide-react";
+import { CreditCard } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
+import { FRONTEND_STACK, BACKEND_STACK } from "../../data/techStack";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CLIENTS_ROW_1 = [
-  {
-    id: 1,
-    name: "Ocean Agency",
-    stat: "-34%",
-    statLabel: "Bounce Rate Reduction",
-    industry: "Environmental Tech",
-  },
-  {
-    id: 2,
-    name: "WeWork Global",
-    stat: "+20k",
-    statLabel: "Active Sign Ups",
-    industry: "Co-Working & Real Estate",
-  },
-  {
-    id: 3,
-    name: "Selene Aviation",
-    stat: "+241%",
-    statLabel: "Organic Traffic Increase",
-    industry: "Private Aerospace",
-  },
-  {
-    id: 4,
-    name: "Hoboken Yogi",
-    stat: "+396%",
-    statLabel: "Direct Bookings Growth",
-    industry: "Wellness & Lifestyle",
-  },
-  {
-    id: 5,
-    name: "Nova Robotics",
-    stat: "+185%",
-    statLabel: "Automation Throughput",
-    industry: "Autonomous Systems",
-  },
-  {
-    id: 6,
-    name: "Apex Capital",
-    stat: "+520%",
-    statLabel: "Platform Execution Speed",
-    industry: "Quantitative Finance",
-  },
-  {
-    id: 7,
-    name: "Horizon Media",
-    stat: "+88%",
-    statLabel: "Audience Retention Rate",
-    industry: "Digital Production",
-  },
-];
+const CLIENTS_ROW_1 = FRONTEND_STACK;
+const CLIENTS_ROW_2 = BACKEND_STACK;
 
-const CLIENTS_ROW_2 = [
-  {
-    id: 8,
-    name: "Modern MD",
-    stat: "+433%",
-    statLabel: "Platform User Base",
-    industry: "Healthcare Infrastructure",
-  },
-  {
-    id: 9,
-    name: "Sling Shot Intergalactic",
-    stat: "+300%",
-    statLabel: "Monthly Inquiries",
-    industry: "Creative Studio",
-  },
-  {
-    id: 10,
-    name: "Helias Oils",
-    stat: "+113%",
-    statLabel: "Sales Increase YOY",
-    industry: "Luxury E-Commerce",
-  },
-  {
-    id: 11,
-    name: "Awestruck Agency",
-    stat: "+37%",
-    statLabel: "Conversion Rate Uplift",
-    industry: "Digital Marketing",
-  },
-  {
-    id: 12,
-    name: "Vortex Audio",
-    stat: "+160%",
-    statLabel: "Daily Active Listeners",
-    industry: "Acoustic Engineering",
-  },
-  {
-    id: 13,
-    name: "Lumina Bio",
-    stat: "+290%",
-    statLabel: "Genomic Ingestion Rate",
-    industry: "Bioinformatics Platform",
-  },
-  {
-    id: 14,
-    name: "Echo Spatial",
-    stat: "+410%",
-    statLabel: "Spatial Session Length",
-    industry: "Spatial Computing",
-  },
-];
+/** Brand logo; very dark brand colours fall back to white so they stay visible on black. */
+function TechLogo({ icon, fallback, className = "", colored = false }) {
+  if (!icon) {
+    const Fallback = fallback || CreditCard;
+    return <Fallback className={className} strokeWidth={1.8} />;
+  }
+  const hex = icon.hex;
+  const r = parseInt(hex.slice(0, 2), 16), g = parseInt(hex.slice(2, 4), 16), b2 = parseInt(hex.slice(4, 6), 16);
+  const dark = 0.2126 * r + 0.7152 * g + 0.0722 * b2 < 70;
+  const fill = colored && !dark ? `#${hex}` : "currentColor";
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill={fill} aria-hidden="true">
+      <path d={icon.path} />
+    </svg>
+  );
+}
 
 /**
- * Buzzworthy Studio Exact Re-creation: #clients (True Partnership / Join the Family)
+ * Buzzworthy Studio Exact Re-creation: #clients (My Tech Stack)
  * Pinned full-screen experience with edge-to-edge counter-scrolling rows:
  * - Edge-to-edge layout with zero side gaps, dissolving seamlessly into TV viewport edges
  * - Row 1 scrolls left; Row 2 scrolls right in opposite directions
  * - All cards scroll fully into view before the section completes
  * - Center interactive pulsing heart badge showing dynamic verified client metrics
  */
+/**
+ * Phones: a row that slides on its own in an endless loop.
+ * Tap a tile: the row stops and the tile shows its fact. Tap the same tile again: it closes and the row moves again.
+ */
+function MobileMarqueeRow({ items, direction, selectedId, onToggle }) {
+  const loop = [...items, ...items];
+  const paused = items.some((c) => c.id === selectedId);
+  const trackRef = useRef(null);
+  const state = useRef({ x: 0, dragging: false, startX: 0, startOffset: 0, moved: false, pointerId: null });
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+
+  // Auto-scroll (rAF) + finger dragging share one offset, wrapped so the loop is seamless.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dir = direction === "left" ? -1 : 1;
+    const st = state.current;
+    let raf = 0;
+    let last = performance.now();
+    const half = () => track.scrollWidth / 2 || 1;
+    const wrap = (x) => { const h = half(); return (((x % h) - h) % h); };
+    st.x = direction === "left" ? 0 : -half() / 2;
+
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!reduce && !st.dragging && !pausedRef.current) {
+        const speed = half() / (items.length * 3.2); // px per second
+        st.x += dir * speed * dt;
+      }
+      st.x = wrap(st.x);
+      track.style.transform = `translate3d(${st.x}px, 0, 0)`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [direction, items.length]);
+
+  const onPointerDown = (e) => {
+    const st = state.current;
+    st.dragging = true;
+    st.moved = false;
+    st.startX = e.clientX;
+    st.startOffset = st.x;
+    st.pointerId = e.pointerId;
+  };
+  const onPointerMove = (e) => {
+    const st = state.current;
+    if (!st.dragging || e.pointerId !== st.pointerId) return;
+    const dx = e.clientX - st.startX;
+    if (!st.moved && Math.abs(dx) > 6) {
+      st.moved = true;
+      trackRef.current?.setPointerCapture?.(e.pointerId);
+    }
+    if (st.moved) st.x = st.startOffset + dx;
+  };
+  const endDrag = () => { state.current.dragging = false; };
+  // A swipe should not count as a tap on the tile underneath it.
+  const onClickCapture = (e) => {
+    if (state.current.moved) {
+      e.stopPropagation();
+      e.preventDefault();
+      state.current.moved = false;
+    }
+  };
+
+  return (
+    <div className="w-full overflow-hidden" style={{ touchAction: "pan-y" }}>
+      <div
+        ref={trackRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClickCapture={onClickCapture}
+        className="flex w-max items-center gap-4 will-change-transform select-none"
+      >
+        {loop.map((client, i) => {
+          const isOpen = selectedId === client.id;
+          return (
+            <button
+              type="button"
+              key={`${client.id}-${i}`}
+              onClick={() => onToggle(client.id)}
+              aria-pressed={isOpen}
+              className={`w-[200px] h-32 shrink-0 rounded-[14px] border flex flex-col items-center justify-center p-4 transition-all duration-300 cursor-pointer ${
+                isOpen
+                  ? "bg-white/10 border-white text-white scale-[1.03] shadow-[0_15px_40px_rgba(255,255,255,0.08)]"
+                  : "bg-[#141418] border-white/10 text-zinc-400"
+              }`}
+            >
+              <TechLogo icon={client.icon} fallback={client.fallback} colored={isOpen} className={`${isOpen ? "w-6 h-6 mb-1.5" : "w-7 h-7 mb-2"} transition-all duration-300`} />
+              <span className="font-buzzworthy text-lg uppercase tracking-wider text-center leading-none">{client.name}</span>
+              {isOpen ? (
+                <>
+                  <span className="mt-1.5 font-buzzworthy text-xl leading-none text-[#ef4444] uppercase">{client.stat}</span>
+                  <span className="mt-1 text-[9px] font-mono uppercase tracking-[0.12em] text-zinc-300 text-center leading-tight">{client.statLabel}</span>
+                </>
+              ) : (
+                <span className="mt-1 text-[9px] font-mono uppercase tracking-[0.16em] text-zinc-500">{client.industry}</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function ClientsSection() {
-  const [activeClient, setActiveClient] = useState(CLIENTS_ROW_1[4]); // Nova Robotics (+185% Automation Throughput)
+  const [activeClient, setActiveClient] = useState(CLIENTS_ROW_1[0]); // React Native
+  const [mobileSelected, setMobileSelected] = useState(null); // phones: tapped tile (null = all rows moving)
+  const toggleMobile = (id) => setMobileSelected((cur) => (cur === id ? null : id));
 
   return (
     <section
@@ -134,16 +164,16 @@ export default function ClientsSection() {
             {/* Left Column (bs-xl-5) */}
             <div className="lg:col-span-5 flex flex-col justify-between">
               <p className="text-xs sm:text-sm font-mono tracking-[0.14em] uppercase text-zinc-300 leading-relaxed max-w-md">
-                At Probey, our goal is to exceed expectations and build lasting partnerships. Through open communication, trust, and shared aspirations, we establish relationships built on mutual respect.
+                The frontend and backend tools I use every day to build and ship production apps for Android, iOS and the web.
               </p>
             </div>
 
             {/* Right Column (bs-xl-7): Giant Headline with red Family. */}
             <div className="lg:col-span-7">
-              <h3 className="font-buzzworthy text-5xl sm:text-7xl md:text-8xl lg:text-[6.2vw] uppercase tracking-tight leading-none">
-                <span className="text-white">Join the </span>
+              <h3 className="font-buzzworthy text-[44px] min-[400px]:text-5xl sm:text-7xl md:text-8xl lg:text-[6.2vw] uppercase tracking-tight leading-none whitespace-nowrap">
+                <span className="text-white">My Tech </span>
                 <span className="text-[#ef4444]">
-                  Family
+                  Stack
                   <span className="w-3.5 h-3.5 rounded-full bg-[#ef4444] inline-block ml-3 mb-1" />
                 </span>
               </h3>
@@ -162,7 +192,7 @@ export default function ClientsSection() {
         >
           
           {/* Center Floating Stat Badge (Buzzworthy .client-stat) */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none hidden md:block">
             <motion.div
             key={activeClient.id}
             initial={{ scale: 0.9, opacity: 0 }}
@@ -176,7 +206,7 @@ export default function ClientsSection() {
               transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
               className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-black text-white flex items-center justify-center mb-1.5"
             >
-              <Heart className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white text-white" />
+              <TechLogo icon={activeClient.icon} fallback={activeClient.fallback} className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
             </motion.div>
 
             {/* Dynamic Big Metric Stat */}
@@ -197,7 +227,13 @@ export default function ClientsSection() {
         </div>
 
         {/* Counter-Scrolling Track with Proportional Card & Row Gaps */}
-        <div className="flex flex-col gap-6 sm:gap-7 lg:gap-8">
+        {/* Phones: auto-scrolling loop rows */}
+        <div className="md:hidden flex flex-col gap-5">
+          <MobileMarqueeRow items={CLIENTS_ROW_1} direction="left" selectedId={mobileSelected} onToggle={toggleMobile} />
+          <MobileMarqueeRow items={CLIENTS_ROW_2} direction="right" selectedId={mobileSelected} onToggle={toggleMobile} />
+        </div>
+
+        <div className="hidden md:flex flex-col gap-6 sm:gap-7 lg:gap-8">
           
           {/* ── ROW 1: Glides LEFT with balanced gap between cards ── */}
           <div
@@ -210,12 +246,14 @@ export default function ClientsSection() {
                 <div
                   key={`r1-${client.id}`}
                   onMouseEnter={() => setActiveClient(client)}
+                  onClick={() => setActiveClient(client)}
                   className={`w-[240px] sm:w-[280px] md:w-[320px] h-28 sm:h-32 md:h-36 shrink-0 rounded-[14px] sm:rounded-[18px] border flex flex-col items-center justify-center p-4 sm:p-5 transition-all duration-300 cursor-pointer ${
                     isHovered
                       ? "bg-white/10 border-white text-white scale-[1.03] shadow-[0_15px_40px_rgba(255,255,255,0.08)]"
                       : "bg-[#141418] border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
                   }`}
                 >
+                  <TechLogo icon={client.icon} fallback={client.fallback} colored={isHovered} className="w-7 h-7 sm:w-8 sm:h-8 mb-2 transition-colors duration-300" />
                   <span className="font-buzzworthy text-lg sm:text-xl md:text-2xl uppercase tracking-wider text-center">
                     {client.name}
                   </span>
@@ -238,12 +276,14 @@ export default function ClientsSection() {
                 <div
                   key={`r2-${client.id}`}
                   onMouseEnter={() => setActiveClient(client)}
+                  onClick={() => setActiveClient(client)}
                   className={`w-[240px] sm:w-[280px] md:w-[320px] h-28 sm:h-32 md:h-36 shrink-0 rounded-[14px] sm:rounded-[18px] border flex flex-col items-center justify-center p-4 sm:p-5 transition-all duration-300 cursor-pointer ${
                     isHovered
                       ? "bg-white/10 border-white text-white scale-[1.03] shadow-[0_15px_40px_rgba(255,255,255,0.08)]"
                       : "bg-[#141418] border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
                   }`}
                 >
+                  <TechLogo icon={client.icon} fallback={client.fallback} colored={isHovered} className="w-7 h-7 sm:w-8 sm:h-8 mb-2 transition-colors duration-300" />
                   <span className="font-buzzworthy text-lg sm:text-xl md:text-2xl uppercase tracking-wider text-center">
                     {client.name}
                   </span>

@@ -30,7 +30,7 @@ const ATTITUDE_RULES = [
     num: "TODAY",
     title: "TEAM LEAD",
     align: "self-center mt-10 sm:mt-14",
-    desc: "I lead frontend work and mentor junior developers on component architecture and API integration, set up Git-based CI/CD for faster releases, and ship features on schedule in Agile sprints.",
+    desc: "I lead both frontend and backend work, mentor junior developers on architecture, APIs and code quality, set up Git-based CI/CD for faster releases, and ship features on schedule in Agile sprints.",
   },
 ];
 

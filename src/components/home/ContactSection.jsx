@@ -5,25 +5,32 @@ import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
 import { pauseLenis, resumeLenis } from "../../js/motion/smoothScroll";
 
 const SERVICES_LIST = [
-  "Website design",
-  "Motion Design",
-  "Front-end development",
-  "Back-end development",
-  "Shopify development",
-  "Website Support",
-  "3D WebGL & Shaders",
-  "Architecture & Cloud",
-  "Design Token Systems",
-  "Performance & SEO",
+  "Mobile Apps (iOS & Android)",
+  "Web Development",
+  "Backend & APIs",
+  "Databases & Cloud",
+  "Payments & Integrations",
+  "DevOps & Deployment",
+  "Play Store & App Store Release",
+  "Team Leadership",
 ];
 
 const SOCIAL_LINKS = [
-  { name: "Linkedin", href: "https://www.linkedin.com/company/probey" },
-  { name: "Instagram", href: "https://instagram.com" },
-  { name: "Twitter", href: "https://twitter.com" },
-  { name: "Behance", href: "https://behance.net" },
-  { name: "Dribbble", href: "https://dribbble.com" },
+  { name: "GitHub", href: "https://github.com/Abhisheksaw" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/abhishek-kumar-saw" },
+  { name: "X", href: "https://x.com/Abhisheksaw07" },
+  { name: "Email", href: "mailto:abhishekkr7613@gmail.com" },
 ];
+
+const RESUME_URL = "/Abhishek_Kumar_Resume.pdf";
+const downloadResume = () => {
+  const a = document.createElement("a");
+  a.href = RESUME_URL;
+  a.download = "Abhishek_Kumar_Resume.pdf";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+};
 
 /**
  * Buzzworthy Studio Exact Re-creation: #footer (Grand Editorial Footer & Contact)
@@ -125,15 +132,16 @@ export default function ContactSection({ onNavigate }) {
                   className="group flex items-center gap-3 text-left cursor-pointer bg-transparent border-none p-0"
                 >
                   <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-[#ef4444] transition-colors duration-200 leading-none">
-                    Studio
+                    About
                     <span className="w-2.5 h-2.5 rounded-full bg-white group-hover:bg-[#ef4444] transition-colors duration-200 inline-block ml-3 mb-1" />
                   </h3>
                 </button>
 
                 <address className="mt-8 not-italic text-xs sm:text-sm font-mono tracking-[0.16em] uppercase text-zinc-400 leading-loose">
-                  Bangalore, Karnataka, India<br />
-                  Global Operating Studio<br />
-                  <a href="mailto:probey@gmail.com" className="hover:text-[#ef4444] transition-colors duration-200">probey@gmail.com</a>
+                  Noida, Uttar Pradesh, India<br />
+                  Open to full-time roles<br />
+                  <a href="mailto:abhishekkr7613@gmail.com" className="hover:text-[#ef4444] transition-colors duration-200 normal-case">abhishekkr7613@gmail.com</a><br />
+                  <a href="tel:+917654296613" className="hover:text-[#ef4444] transition-colors duration-200">+91 76542 96613</a>
                 </address>
               </div>
             </div>
@@ -156,13 +164,13 @@ export default function ContactSection({ onNavigate }) {
 
             {/* Right Column (bs-xl-4): Giant SERVICES & WORK with Divider */}
             <div className="lg:col-span-4 flex flex-col justify-between space-y-10">
-              {/* Giant SERVICES Link */}
+              {/* Giant RESUME Link (downloads CV) */}
               <button
-                onClick={handleOpenModal}
+                onClick={downloadResume}
                 className="group flex items-center justify-start lg:justify-end gap-3 text-left cursor-pointer bg-transparent border-none p-0"
               >
                 <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-[#ef4444] transition-colors duration-200 leading-none text-right">
-                  Services
+                  Resume
                   <span className="w-2.5 h-2.5 rounded-full bg-white group-hover:bg-[#ef4444] transition-colors duration-200 inline-block ml-3 mb-1" />
                 </h3>
               </button>
@@ -186,7 +194,7 @@ export default function ContactSection({ onNavigate }) {
             {/* Newsletter Dispatch Form (bs-xl-5) */}
             <div className="lg:col-span-5">
               <h4 className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-zinc-400 hover:text-[#ef4444] transition-colors duration-200 mb-4 cursor-default">
-                Newsletter
+                Get in Touch
               </h4>
               <form onSubmit={handleNewsletterSubmit} className="relative flex items-center">
                 <input
@@ -207,7 +215,7 @@ export default function ContactSection({ onNavigate }) {
               </form>
               {subscribed && (
                 <span className="block mt-2 text-[11px] font-mono text-[#ef4444] tracking-widest uppercase">
-                  ✓ Successfully Subscribed
+                  ✓ Thanks! I&apos;ll be in touch
                 </span>
               )}
             </div>
@@ -215,7 +223,7 @@ export default function ContactSection({ onNavigate }) {
             {/* Copyright & Social Links (bs-xl-7) */}
             <div className="lg:col-span-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <small className="text-xs font-mono uppercase tracking-[0.18em] text-zinc-500 hover:text-[#ef4444] transition-colors duration-200 cursor-default">
-                &copy;2026 Probey
+                &copy;2026 Abhishek Kumar
               </small>
 
               <ul className="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.18em] text-zinc-400">
@@ -271,10 +279,10 @@ export default function ContactSection({ onNavigate }) {
 
               <div className="mb-8">
                 <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-zinc-400">
-                  New Project Inquiry
+                  Get In Touch
                 </span>
                 <h3 className="font-buzzworthy text-4xl sm:text-5xl uppercase tracking-tight text-white mt-2 leading-none">
-                  Let’s build something extraordinary.
+                  Let’s work together.
                 </h3>
               </div>
 
@@ -282,10 +290,10 @@ export default function ContactSection({ onNavigate }) {
                 <div className="py-12 flex flex-col items-center justify-center text-center">
                   <CheckCircle2 className="w-16 h-16 text-white mb-4 animate-bounce" />
                   <h4 className="font-buzzworthy text-2xl uppercase tracking-wider text-white">
-                    Inquiry Received
+                    Message Received
                   </h4>
                   <p className="mt-2 text-xs font-mono uppercase tracking-widest text-zinc-400">
-                    We will review your project and reply within 24 hours.
+                    Thanks for reaching out. I&apos;ll get back to you within 24 hours.
                   </p>
                 </div>
               ) : (
@@ -299,7 +307,7 @@ export default function ContactSection({ onNavigate }) {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Jane Doe"
+                      placeholder="Your full name"
                       className="w-full bg-white/[0.04] border border-white/10 rounded-[12px] px-4 py-3 text-sm text-white font-mono placeholder-zinc-600 outline-none focus:border-white transition-colors"
                     />
                   </div>
@@ -313,21 +321,21 @@ export default function ContactSection({ onNavigate }) {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="jane@company.com"
+                      placeholder="you@company.com"
                       className="w-full bg-white/[0.04] border border-white/10 rounded-[12px] px-4 py-3 text-sm text-white font-mono placeholder-zinc-600 outline-none focus:border-white transition-colors"
                     />
                   </div>
 
                   <div>
                     <label className="block text-[11px] font-mono uppercase tracking-widest text-zinc-400 mb-2">
-                      Project Details
+                      Message
                     </label>
                     <textarea
                       rows={4}
                       required
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Describe your objectives, timeline, and vision..."
+                      placeholder="Tell me about the role, team or project..."
                       className="w-full bg-white/[0.04] border border-white/10 rounded-[12px] px-4 py-3 text-sm text-white font-mono placeholder-zinc-600 outline-none focus:border-white transition-colors resize-none"
                     />
                   </div>
@@ -336,7 +344,7 @@ export default function ContactSection({ onNavigate }) {
                     type="submit"
                     className="w-full py-4 rounded-full bg-white hover:bg-zinc-200 text-black font-buzzworthy text-lg uppercase tracking-wider transition-all duration-300 shadow-xl cursor-pointer border-none flex items-center justify-center gap-2"
                   >
-                    <span>Submit Inquiry</span>
+                    <span>Send Message</span>
                     <Send className="w-4 h-4" />
                   </button>
                 </form>

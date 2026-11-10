@@ -1,70 +1,66 @@
 import React from "react";
+import { Layers, Rocket, Smartphone, Users, Code2, Zap } from "lucide-react";
+import { CardTransformed, CardsContainer, ContainerScroll, StackBackgroundWord, StackSlideIn } from "../ui/animated-cards-stack";
 
 const TESTIMONIALS = [
   {
     id: 1,
-    name: "LEWIS HERRIN",
-    role: "CEO / SSI",
+    name: "ONE DEV, FULL STACK",
+    role: "MOBILE + WEB + BACKEND",
+    Icon: Layers,
     quote:
-      "They are friendly, engaging and excellent at what they do. Great ideas and a great interpretation of our strategic needs.",
-    avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80",
+      "I build the React Native app, the React website and the Node.js or Spring Boot backend myself, so features ship end to end without hand-offs between teams.",
     align: "self-start",
   },
   {
     id: 2,
-    name: "JULIANNE HOUGH",
-    role: "FOUNDER / KINRGY",
+    name: "PROVEN IN PRODUCTION",
+    role: "7 LIVE PRODUCTS",
+    Icon: Rocket,
     quote:
-      "Among the plethora of agencies we spoke with, Probey stood out significantly. Their work not only exceeded our expectations, but what truly set them apart was the sheer talent. They breathed life into our vision with finesse and expertise.",
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80",
+      "My apps are live and used every day, including VforIAS with 50K+ downloads. I know what real users need: speed, stability and quick fixes when something breaks.",
     align: "self-end mt-20 sm:mt-28",
   },
   {
     id: 3,
-    name: "RICHARD VEVERS",
-    role: "CEO / OCEAN AGENCY",
+    name: "STORE RELEASE READY",
+    role: "PLAY STORE + APP STORE",
+    Icon: Smartphone,
     quote:
-      "Our site was unveiled in September, and the influx of requests has soared to 10x compared to our previous website. Probey met our stringent deadlines, but also catapulted us beyond our expectations, designing an absolute masterpiece.",
-    avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80",
+      "I handle builds, signing, Play Console and App Store Connect submissions and OTA updates, so getting the app into users' hands is never a blocker.",
     align: "self-center mt-8 sm:mt-12",
   },
   {
     id: 4,
-    name: "ROB D’AMBROSIO",
-    role: "FOUNDER / HELIAS",
+    name: "TEAM LEAD",
+    role: "FRONTEND + BACKEND",
+    Icon: Users,
     quote:
-      "Our website has received numerous design awards and garnered us traffic growth +1000% YOY. I was also very impressed by and appreciative of how the team made anything we asked possible.",
-    avatar:
-      "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=120&auto=format&fit=crop&q=80",
+      "I lead both frontend and backend work, mentor junior developers on architecture, APIs and code quality, and work smoothly with designers and QA in Agile sprints.",
     align: "self-start",
   },
   {
     id: 5,
-    name: "DAVID MARCY",
-    role: "COO / AWESTRUCK",
+    name: "CLEAN, SCALABLE CODE",
+    role: "REUSABLE & MAINTAINABLE",
+    Icon: Code2,
     quote:
-      "Their design skills were uncanny. They produced a top-tier, custom work of art that continues to convert beyond benchmark forecasts.",
-    avatar:
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=120&auto=format&fit=crop&q=80",
+      "Reusable components, clear state management and refactored legacy modules mean fewer bugs, easier onboarding and a codebase that grows with the product.",
     align: "self-end mt-20 sm:mt-28",
   },
   {
     id: 6,
-    name: "TYLER BARNET",
-    role: "FOUNDER / GRAPESEED MEDIA",
+    name: "FAST LEARNER",
+    role: "ALWAYS SHIPPING",
+    Icon: Zap,
     quote:
-      "Beyond technical skill, they operated like an intrinsic partner. The attention to motion typography and micro-interactions was world class.",
-    avatar:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&auto=format&fit=crop&q=80",
+      "From Spring Boot to React Native, Agora calls and payment gateways, I pick up new tools quickly and turn them into working features on schedule.",
     align: "self-center mt-8 sm:mt-12",
   },
 ];
 
-const HEADING_LINE_1 = ["W", "E", "\u00A0", "K", "E", "E", "P", "\u00A0", "O", "U", "R"];
-const HEADING_LINE_2 = ["P", "R", "O", "M", "I", "S", "E", "."];
+const HEADING_LINE_1 = ["W", "H", "Y", "\u00A0", "H", "I", "R", "E"];
+const HEADING_LINE_2 = ["M", "E", "."];
 
 /**
  * Buzzworthy Studio Exact Re-creation: #testimonials (We Keep Our Promise)
@@ -80,13 +76,59 @@ export default function TestimonialsSection() {
     <section
       id="testimonials"
       data-pinned-testimonials
-      className="relative w-full h-screen min-h-[660px] max-h-[960px] bg-transparent text-white select-none flex flex-col justify-center px-6 sm:px-10 lg:px-14 overflow-hidden"
+      className="relative w-full md:h-screen md:min-h-[660px] md:max-h-[960px] bg-transparent text-white select-none block md:flex flex-col justify-center px-6 sm:px-10 lg:px-14 md:overflow-hidden"
     >
+      {/* ── Phones: WHY HIRE ME. letters rise in → card stack slides in → cards fly up on scroll ── */}
+      <div className="md:hidden">
+        <ContainerScroll className="h-[400vh]">
+          <div className="sticky left-0 top-0 h-svh w-full flex items-center justify-center py-12">
+            <StackBackgroundWord text="WHY HIRE ME." className="text-[15vw] -mx-6" lettersIn={[0, 0.15]} wipe={[0.3, 1]} />
+            <StackSlideIn range={[0.13, 0.27]} className="relative z-10">
+              <CardsContainer className="mx-auto h-[310px] w-[78vw] max-w-[300px]">
+                {TESTIMONIALS.map((t, index) => (
+                  <CardTransformed
+                    key={t.id}
+                    arrayLength={TESTIMONIALS.length}
+                    index={index + 2}
+                    role="article"
+                    className="flex size-full flex-col justify-between gap-4 rounded-[18px] border border-white/10 bg-[#141418]/95 p-5 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <span className="w-11 h-11 rounded-full shrink-0 border border-white/20 bg-white/5 flex items-center justify-center">
+                          <t.Icon className="w-5 h-5 text-[#ef4444]" strokeWidth={1.8} />
+                        </span>
+                        <span className="text-[9px] font-mono tracking-widest text-zinc-400 uppercase text-right leading-snug">
+                          {t.role}
+                        </span>
+                      </div>
+                      <h4 className="font-buzzworthy text-[26px] uppercase tracking-tight text-white leading-none">
+                        {t.name}
+                      </h4>
+                    </div>
+                    <div className="pt-4 border-t border-white/10">
+                      <p className="text-zinc-300 text-[11.5px] leading-relaxed">{t.quote}</p>
+                      <div className="mt-3 flex items-center justify-between text-[9px] font-mono uppercase tracking-widest text-zinc-500">
+                        <span className="flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444]" />
+                          WHY HIRE ME
+                        </span>
+                        <span className="text-white/80 font-bold">[0{t.id} / 0{TESTIMONIALS.length}]</span>
+                      </div>
+                    </div>
+                  </CardTransformed>
+                ))}
+              </CardsContainer>
+            </StackSlideIn>
+          </div>
+        </ContainerScroll>
+      </div>
+
 
       {/* ── 2. Giant Stationary Background Text: 'WE KEEP OUR PROMISE.' with Letter Entrance & Red Wipe ── */}
       <div
         data-testimonials-container
-        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-visible z-0 px-2 sm:px-4"
+        className="absolute inset-0 hidden md:flex items-center justify-center pointer-events-none select-none overflow-visible z-0 px-2 sm:px-4"
       >
         <div
           data-testimonials-stage
@@ -172,11 +214,11 @@ export default function TestimonialsSection() {
       </div>
 
       {/* ── 3. Center: Horizontal Sliding Staggered Cards Rail (Enters from right edge) ── */}
-      <div className="relative z-10 w-full overflow-x-auto sm:overflow-visible my-auto py-4 flex items-center min-h-[480px] sm:min-h-[520px] no-scrollbar">
+      <div className="relative z-10 w-full overflow-x-auto sm:overflow-visible my-auto py-4 hidden md:flex items-center min-h-[480px] sm:min-h-[520px] no-scrollbar">
         <div
           data-testimonials-rail
           className="flex items-center gap-8 sm:gap-12 lg:gap-16 will-change-transform cursor-grab active:cursor-grabbing pl-2 sm:pl-6 pr-24"
-          data-cursor="drag"
+          data-cursor="scroll"
         >
           {TESTIMONIALS.map((t) => (
             <article
@@ -197,15 +239,12 @@ export default function TestimonialsSection() {
 
                 {/* Body: Avatar Thumbnail + Client Quote */}
                 <div className="flex gap-4 sm:gap-5 items-start">
-                  <img
-                    src={t.avatar}
-                    alt={t.name}
-                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shrink-0 grayscale contrast-125 border border-white/20 shadow-md"
-                    loading="lazy"
-                  />
-                  <blockquote className="text-zinc-200 text-xs sm:text-sm lg:text-[14px] leading-relaxed font-normal">
-                    "{t.quote}"
-                  </blockquote>
+                  <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full shrink-0 border border-white/20 bg-white/5 flex items-center justify-center shadow-md">
+                    <t.Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#ef4444]" strokeWidth={1.8} />
+                  </span>
+                  <p className="text-zinc-200 text-xs sm:text-sm lg:text-[14px] leading-relaxed font-normal">
+                    {t.quote}
+                  </p>
                 </div>
               </div>
 
@@ -213,7 +252,7 @@ export default function TestimonialsSection() {
               <div className="pt-5 mt-6 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-zinc-400 uppercase tracking-widest">
                 <span className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444]" />
-                  VERIFIED ENDORSEMENT
+                  WHY HIRE ME
                 </span>
                 <span className="text-white/80 font-bold">
                   [0{t.id} / 0{TESTIMONIALS.length}]
@@ -253,7 +292,7 @@ export default function TestimonialsSection() {
       </div>
 
       {/* ── 5. Bottom Rail Progress Bar ── */}
-      <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-10 lg:left-14 right-6 sm:right-10 lg:right-14 z-20 pointer-events-none">
+      <div className="absolute bottom-6 sm:bottom-8 left-6 sm:left-10 lg:left-14 right-6 sm:right-10 lg:right-14 z-20 pointer-events-none hidden md:block">
         <div className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
           <div
             data-testimonials-progress-bar

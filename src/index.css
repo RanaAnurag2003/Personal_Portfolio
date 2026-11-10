@@ -729,3 +729,11 @@ html.lenis, html.lenis body {
   }
 }
 
+
+/* Tech Stack (phones): endless auto-scrolling rows. Content is duplicated, so -50% loops seamlessly. */
+@keyframes tech-marquee-left { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes tech-marquee-right { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+.tech-marquee { animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+.tech-marquee-left { animation-name: tech-marquee-left; }
+.tech-marquee-right { animation-name: tech-marquee-right; }
+@media (prefers-reduced-motion: reduce) { .tech-marquee { animation: none; } }

@@ -100,7 +100,7 @@ function StackLetter({ char, i, progress, from, step }) {
  */
 export function StackBackgroundWord({ text, className, lettersIn = [0, 0.15], wipe = [0.33, 1] }) {
   const { scrollYProgress } = useContainerScrollContext();
-  const chars = [...text];
+  const chars = [...text].map((c) => (c === " " ? "\u00A0" : c)); // keep spaces between words
   const step = (lettersIn[1] - lettersIn[0] - 0.06) / Math.max(1, chars.length - 1);
   const right = useTransform(scrollYProgress, wipe, [100, 0]);
   const clipPath = useMotionTemplate`inset(0 ${right}% 0 0)`;
