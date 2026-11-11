@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, X, Send, CheckCircle2 } from "lucide-react";
 import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
 import { pauseLenis, resumeLenis } from "../../js/motion/smoothScroll";
+import { sendContactMessage } from "../../lib/sendContact";
 
 const SERVICES_LIST = [
   "Mobile Apps (iOS & Android)",
@@ -62,24 +63,50 @@ export default function ContactSection({ onNavigate }) {
     resumeLenis();
   };
 
-  const handleNewsletterSubmit = (e) => {
+  // Contact sending state (EmailJS)
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const [quickSending, setQuickSending] = useState(false);
+  const [quickError, setQuickError] = useState("");
+
+  // "Get in Touch" box: sends just the visitor's email so I can reach out
+  const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
-    if (!newsletterEmail) return;
-    setSubscribed(true);
-    setTimeout(() => {
-      setNewsletterEmail("");
-      setSubscribed(false);
-    }, 3500);
+    if (!newsletterEmail || quickSending) return;
+    setQuickError("");
+    setQuickSending(true);
+    try {
+      await sendContactMessage({ name: "", email: newsletterEmail, message: "" });
+      setSubscribed(true);
+      setTimeout(() => {
+        setNewsletterEmail("");
+        setSubscribed(false);
+      }, 3500);
+    } catch {
+      setQuickError("Couldn't send. Please email me directly.");
+    } finally {
+      setQuickSending(false);
+    }
   };
 
-  const handleModalSubmit = (e) => {
+  const handleModalSubmit = async (e) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setFormSubmitted(false);
-      handleCloseModal();
-      setFormData({ name: "", email: "", budget: "$10k - $25k", message: "" });
-    }, 2800);
+    if (sending) return;
+    setSendError("");
+    setSending(true);
+    try {
+      await sendContactMessage(formData);
+      setFormSubmitted(true);
+      setTimeout(() => {
+        setFormSubmitted(false);
+        handleCloseModal();
+        setFormData({ name: "", email: "", budget: "", message: "" });
+      }, 2800);
+    } catch {
+      setSendError("Message couldn't be sent. Please email me at abhishekkr7613@gmail.com.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const scrollTo = (id) => {
@@ -218,6 +245,12 @@ export default function ContactSection({ onNavigate }) {
                   ✓ Thanks! I&apos;ll be in touch
                 </span>
               )}
+              {quickSending && (
+                <span className="block mt-2 text-[11px] font-mono text-zinc-400 tracking-widest uppercase">Sending...</span>
+              )}
+              {quickError && (
+                <span className="block mt-2 text-[11px] font-mono text-[#ef4444] tracking-wider">{quickError}</span>
+              )}
             </div>
 
             {/* Copyright & Social Links (bs-xl-7) */}
@@ -340,11 +373,15 @@ export default function ContactSection({ onNavigate }) {
                     />
                   </div>
 
+                  {sendError && (
+                    <p className="text-[11px] font-mono text-[#ef4444] tracking-wider">{sendError}</p>
+                  )}
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-full bg-white hover:bg-zinc-200 text-black font-buzzworthy text-lg uppercase tracking-wider transition-all duration-300 shadow-xl cursor-pointer border-none flex items-center justify-center gap-2"
+                    disabled={sending}
+                    className="w-full py-4 rounded-full bg-white hover:bg-zinc-200 text-black font-buzzworthy text-lg uppercase tracking-wider transition-all duration-300 shadow-xl cursor-pointer border-none flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-wait"
                   >
-                    <span>Send Message</span>
+                    <span>{sending ? "Sending..." : "Send Message"}</span>
                     <Send className="w-4 h-4" />
                   </button>
                 </form>
