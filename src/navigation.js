@@ -27,7 +27,10 @@ export function useAppNavigate() {
               : (spacer || el).getBoundingClientRect().top + window.scrollY + 2;
             window.__lenis.scrollTo(top, { duration: 1.4 });
           } else {
-            window.__lenis.scrollTo(el, { offset: -80 });
+            // Work has a sticky full-height column with its own top spacing: land exactly on the
+            // section so the previous section's buttons don't peek in above it.
+            const offset = el.id === "work" && window.innerWidth >= 1024 ? 0 : -80;
+            window.__lenis.scrollTo(el, { offset });
           }
         } else {
           el.scrollIntoView({ behavior: "smooth", block: "start" });
