@@ -122,7 +122,7 @@ export default function WorkflowSection() {
         {/* ── Buzzworthy Signature Flying Panes Accordion Deck ── */}
         <div
           ref={deckRef}
-          className="fp-deck w-full flex flex-col lg:flex-row gap-5 lg:gap-0 lg:h-[500px] pb-10 lg:pb-0 lg:overflow-hidden lg:rounded-[20px] lg:bg-[#EEEEF2] lg:shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
+          className="fp-deck w-full flex flex-col lg:flex-row gap-5 lg:gap-0 lg:h-[clamp(360px,calc(100vh-300px),460px)] pb-10 lg:pb-0 lg:overflow-hidden lg:rounded-[20px] lg:bg-[#EEEEF2] lg:shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
         >
           {WORKFLOW_STEPS.map((step, idx) => {
             const isActive = activePane === idx;

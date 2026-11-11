@@ -165,7 +165,7 @@ export default function SelectedWorkSection({ onNavigate }) {
           <div ref={headingWrapperRef} className="lg:col-span-5 relative w-full h-full">
             <div
               ref={headingRef}
-              className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center pt-6 pb-0 lg:py-6 will-change-transform"
+              className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center pt-6 pb-0 lg:pt-28 lg:pb-6 [@media(min-width:1024px)_and_(max-height:760px)]:pt-24 will-change-transform"
             >
               <div>
                 {/* Giant Anton/Buzzworthy Uppercase Display Title with red Work. */}
@@ -178,12 +178,12 @@ export default function SelectedWorkSection({ onNavigate }) {
                 </h3>
 
                 {/* Technical Overview Narrative */}
-                <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-zinc-400 leading-relaxed max-w-sm mb-2 lg:mb-8">
+                <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-zinc-400 leading-relaxed max-w-sm mb-2 lg:mb-8 [@media(min-width:1024px)_and_(max-height:760px)]:mb-4">
                   Production apps and websites I've built and shipped, live on the Play Store, App Store and the web, and used by real people every day.
                 </p>
 
                 {/* Interactive Project Index Tracker */}
-                <div className="hidden lg:flex flex-col gap-2 pt-6 border-t border-white/10 max-w-sm">
+                <div className="hidden lg:flex flex-col gap-2 [@media(max-height:760px)]:gap-0 pt-6 [@media(max-height:760px)]:pt-4 border-t border-white/10 max-w-sm">
                   <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-500 mb-2 flex items-center justify-between">
                     <span>PROJECT DIRECTORY</span>
                     <span>[{String(PROJECTS.length).padStart(2, "0")} TOTAL]</span>
@@ -194,7 +194,7 @@ export default function SelectedWorkSection({ onNavigate }) {
                       <button
                         key={p.id}
                         onClick={() => scrollToProject(p.id)}
-                        className={`group flex items-center justify-between py-2 text-left bg-transparent border-none cursor-pointer transition-all duration-300 ${
+                        className={`group flex items-center justify-between py-2 [@media(max-height:760px)]:py-1 text-left bg-transparent border-none cursor-pointer transition-all duration-300 ${
                           isActive ? "text-white translate-x-2" : "text-zinc-500 hover:text-zinc-300"
                         }`}
                       >
@@ -222,7 +222,7 @@ export default function SelectedWorkSection({ onNavigate }) {
               </div>
 
               {/* View All Work CTA Button (desktop: under directory; mobile: after cards) */}
-              <div className="hidden lg:block pt-8 sm:pt-10">
+              <div className="hidden lg:block pt-8 sm:pt-10 [@media(max-height:760px)]:pt-5">
                 <button
                   onClick={() => navigate("/work")}
                   className="group flex items-center gap-3 text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.2em] text-white hover:text-zinc-300 transition-colors cursor-pointer bg-transparent border-none p-0"
