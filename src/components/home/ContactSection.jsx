@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, X, Send, CheckCircle2 } from "lucide-react";
 import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
@@ -57,6 +57,13 @@ export default function ContactSection({ onNavigate }) {
     setModalOpen(true);
     pauseLenis();
   };
+
+  // Floating corner button (in the site frame) opens this form from anywhere on the page
+  useEffect(() => {
+    const open = () => handleOpenModal();
+    window.addEventListener("open-contact-form", open);
+    return () => window.removeEventListener("open-contact-form", open);
+  }, []);
 
   const handleCloseModal = () => {
     setModalOpen(false);
@@ -131,9 +138,9 @@ export default function ContactSection({ onNavigate }) {
         className="relative w-full bg-transparent text-white pt-24 sm:pt-36 pb-16 sm:pb-24 px-6 sm:px-10 lg:px-16 overflow-hidden select-none"
       >
         <div className="max-w-[1440px] mx-auto">
-          
+
           {/* ── 1. Top Oversized Headline: LET'S TALK with red TALK. ── */}
-          <div className="mb-10 sm:mb-16">
+          <div className="mb-8 sm:mb-16">
             <button
               onClick={handleOpenModal}
               className="group flex items-center gap-4 text-left cursor-pointer bg-transparent border-none p-0 w-full"
@@ -149,8 +156,8 @@ export default function ContactSection({ onNavigate }) {
           </div>
 
           {/* ── 2. Editorial 3-Column Grid: Studio (Left), Services (Center), Services/Work (Right) ── */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-16 sm:mb-24">
-            
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start mb-10 sm:mb-24">
+
             {/* Left Column (bs-xl-4): Studio & Address */}
             <div className="lg:col-span-4 flex flex-col justify-between">
               <div>
@@ -164,23 +171,23 @@ export default function ContactSection({ onNavigate }) {
                   </h3>
                 </button>
 
-                <address className="mt-8 not-italic text-xs sm:text-sm font-mono tracking-[0.16em] uppercase text-zinc-400 leading-loose">
+                <address className="mt-5 sm:mt-8 not-italic text-xs sm:text-sm font-mono tracking-[0.16em] uppercase text-zinc-400 leading-loose">
                   Noida, Uttar Pradesh, India<br />
                   Open to full-time roles<br />
                   <a href="mailto:abhishekkr7613@gmail.com" className="hover:text-[#ef4444] transition-colors duration-200 normal-case">abhishekkr7613@gmail.com</a><br />
-                  <a href="tel:+917654296613" className="hover:text-[#ef4444] transition-colors duration-200">+91 76542 96613</a>
+                  <a href="tel:+917654296613" className="hover:text-[#ef4444] transition-colors duration-200">+91 7654296613</a>
                 </address>
               </div>
             </div>
 
             {/* Middle Column (bs-xl-4): 10-Item Services Directory */}
             <div className="lg:col-span-4">
-              <ul className="space-y-2.5 font-mono text-xs sm:text-[13px] tracking-[0.18em] uppercase text-zinc-400">
+              <ul className="flex flex-wrap gap-2 sm:block sm:space-y-2.5 font-mono text-[10px] sm:text-[13px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-zinc-400">
                 {SERVICES_LIST.map((srv, idx) => (
                   <li key={idx}>
                     <button
                       onClick={handleOpenModal}
-                      className="hover:text-[#ef4444] transition-colors duration-200 cursor-pointer text-left bg-transparent border-none p-0 uppercase"
+                      className="hover:text-[#ef4444] transition-colors duration-200 cursor-pointer text-left uppercase px-3 py-1.5 rounded-full border border-white/15 bg-white/[0.03] sm:px-0 sm:py-0 sm:rounded-none sm:border-none sm:bg-transparent"
                     >
                       {srv}
                     </button>
@@ -190,13 +197,13 @@ export default function ContactSection({ onNavigate }) {
             </div>
 
             {/* Right Column (bs-xl-4): Giant SERVICES & WORK with Divider */}
-            <div className="lg:col-span-4 flex flex-col justify-between space-y-10">
+            <div className="lg:col-span-4 flex flex-row lg:flex-col justify-between gap-6 lg:gap-0 lg:space-y-10">
               {/* Giant RESUME Link (downloads CV) */}
               <button
                 onClick={downloadResume}
                 className="group flex items-center justify-start lg:justify-end gap-3 text-left cursor-pointer bg-transparent border-none p-0"
               >
-                <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-[#ef4444] transition-colors duration-200 leading-none text-right">
+                <h3 className="font-buzzworthy text-[42px] sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-[#ef4444] transition-colors duration-200 leading-none lg:text-right">
                   Resume
                   <span className="w-2.5 h-2.5 rounded-full bg-white group-hover:bg-[#ef4444] transition-colors duration-200 inline-block ml-3 mb-1" />
                 </h3>
@@ -207,7 +214,7 @@ export default function ContactSection({ onNavigate }) {
                 onClick={() => scrollTo("work")}
                 className="group flex items-center justify-start lg:justify-end gap-3 text-left cursor-pointer bg-transparent border-none p-0"
               >
-                <h3 className="font-buzzworthy text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-[#ef4444] transition-colors duration-200 leading-none text-right">
+                <h3 className="font-buzzworthy text-[42px] sm:text-7xl lg:text-8xl uppercase tracking-tight text-white group-hover:text-[#ef4444] transition-colors duration-200 leading-none lg:text-right">
                   Work
                   <span className="w-2.5 h-2.5 rounded-full bg-white group-hover:bg-[#ef4444] transition-colors duration-200 inline-block ml-3 mb-1" />
                 </h3>
@@ -216,8 +223,8 @@ export default function ContactSection({ onNavigate }) {
           </div>
 
           {/* ── 3. Bottom Row: Newsletter Subscription + Copyright + Social Links ── */}
-          <div className="pt-10 sm:pt-14 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            
+          <div className="pt-8 sm:pt-14 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end">
+
             {/* Newsletter Dispatch Form (bs-xl-5) */}
             <div className="lg:col-span-5">
               <h4 className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-zinc-400 hover:text-[#ef4444] transition-colors duration-200 mb-4 cursor-default">
@@ -259,14 +266,14 @@ export default function ContactSection({ onNavigate }) {
                 &copy;2024 Abhishek Kumar
               </small>
 
-              <ul className="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.18em] text-zinc-400">
+              <ul className="flex flex-wrap items-center gap-2 sm:gap-6 text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-zinc-400">
                 {SOCIAL_LINKS.map((s) => (
                   <li key={s.name}>
                     <a
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#ef4444] transition-colors duration-200"
+                      className="hover:text-[#ef4444] transition-colors duration-200 inline-block px-3 py-1.5 rounded-full border border-white/15 sm:p-0 sm:border-none sm:rounded-none"
                     >
                       {s.name}
                     </a>

@@ -58,10 +58,10 @@ function interpolatePaths(fA, fB, t) {
 }
 
 const NAV_ITEMS = [
-  { id: "projects", label: "WORK", floats: F_WORK },
-  { id: "services", label: "SERVICES", floats: F_SERVICES },
-  { id: "experience", label: "STUDIO", floats: F_STUDIO },
-  { id: "contact", label: "CONTACT", floats: F_CONTACT },
+  { id: "work", label: "WORK", floats: F_WORK },
+  { id: "workflow", label: "SKILLS", floats: F_SERVICES },
+  { id: "attitude", label: "JOURNEY", floats: F_STUDIO },
+  { id: "footer", label: "CONTACT", floats: F_CONTACT },
 ];
 
 export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) {
@@ -311,9 +311,9 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
         <div className="w-full px-7 sm:px-9 md:px-12 lg:px-14 pt-7 sm:pt-8 md:pt-10 lg:pt-12 h-11 pointer-events-none" aria-hidden="true" />
 
         {/* ── 2. CENTER NAVIGATION TYPOGRAPHY (SHIFTED VERTICALLY UPWARDS) ── */}
-        <div className="relative z-10 w-full max-w-[1550px] mx-auto px-4 sm:px-8 md:px-12 mt-6 sm:mt-10 md:mt-14 lg:mt-16 flex flex-col items-center text-center">
+        <div className="relative z-10 w-full max-w-[1550px] mx-auto px-4 sm:px-8 md:px-12 mt-14 sm:mt-10 md:mt-14 lg:mt-16 flex flex-col items-center text-center">
           {/* Giant Horizontal Nav Bar: WORK . SERVICES . STUDIO . CONTACT . (100% SINGLE ROW) */}
-          <nav className="w-full flex items-center justify-center flex-nowrap whitespace-nowrap overflow-x-hidden">
+          <nav className="w-full flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0 flex-nowrap whitespace-nowrap overflow-x-hidden">
             {NAV_ITEMS.map((item, idx) => (
               <div
                 key={item.id}
@@ -327,7 +327,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
                   className="group relative bg-transparent border-none cursor-pointer p-0 text-left transition-transform duration-300 hover:scale-105 active:scale-95"
                 >
                   <span
-                    className="font-bold uppercase tracking-wider text-black group-hover:text-[#ef4444] transition-colors duration-200 leading-none"
+                    className="font-bold uppercase tracking-wider text-black group-hover:text-[#ef4444] transition-colors duration-200 leading-none max-sm:!text-[2.75rem]"
                     style={{
                       fontSize: "clamp(1.75rem, 3.6vw, 4.2rem)",
                       fontFamily: "'Bebas Neue', 'Barlow Condensed', 'Oswald', sans-serif",
@@ -339,7 +339,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
                 </button>
 
                 {/* Buzzworthy Signature High-Contrast Hexagon Dot */}
-                <span className="inline-flex items-center mx-2 sm:mx-3 md:mx-4 lg:mx-5 text-black">
+                <span className="hidden sm:inline-flex items-center mx-2 sm:mx-3 md:mx-4 lg:mx-5 text-black">
                   <svg
                     viewBox="0 0 10 11"
                     className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 lg:w-4 lg:h-4 fill-current transition-transform duration-300 hover:scale-125"
@@ -361,7 +361,15 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
             className="flex flex-wrap items-center justify-center gap-5 sm:gap-8 md:gap-11 mt-6 sm:mt-8 md:mt-10 text-[10px] sm:text-xs font-mono font-bold tracking-[0.25em] text-black/70 uppercase"
           >
             <a
-              href="https://linkedin.com"
+              href="https://github.com/Abhisheksaw"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
+            >
+              GITHUB
+            </a>
+            <a
+              href="https://www.linkedin.com/in/abhishek-kumar-saw"
               target="_blank"
               rel="noreferrer"
               className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
@@ -369,36 +377,18 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
               LINKEDIN
             </a>
             <a
-              href="https://instagram.com"
+              href="https://x.com/Abhisheksaw07"
               target="_blank"
               rel="noreferrer"
               className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
             >
-              INSTAGRAM
+              X
             </a>
             <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noreferrer"
+              href="mailto:abhishekkr7613@gmail.com"
               className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
             >
-              TWITTER
-            </a>
-            <a
-              href="https://behance.net"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
-            >
-              BEHANCE
-            </a>
-            <a
-              href="https://dribbble.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
-            >
-              DRIBBBLE
+              EMAIL
             </a>
           </div>
         </div>

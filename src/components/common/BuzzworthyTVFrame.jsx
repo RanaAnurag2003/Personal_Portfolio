@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, X } from "lucide-react";
+import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "motion/react";
+import { ArrowUpRight, X, Send } from "lucide-react";
 import BuzzworthyLiquidNavbar from "./BuzzworthyLiquidNavbar";
+import { flightAt } from "./flightPath";
 
 const NAV_LINKS = [
   { id: "work", label: "Work", count: "04" },
@@ -11,6 +12,105 @@ const NAV_LINKS = [
   { id: "testimonials", label: "Why Hire Me", count: "06" },
   { id: "footer", label: "Contact", count: "↗" },
 ];
+
+/**
+ * Paper plane in the floating contact button. One progress value (0 -> 1) drives position,
+ * heading, size and colour along a smooth spline, so the flight never stutters.
+ */
+function FlyingPlane() {
+  const progress = useMotionValue(0);
+  // Shrink the whole flight on narrow screens so it always stays on screen (path is ~400px wide)
+  const fitRef = React.useRef(1);
+  React.useEffect(() => {
+    const fit = () => {
+      fitRef.current = Math.min(1, Math.max(0.5, (window.innerWidth - 70) / 400));
+    };
+    fit();
+    window.addEventListener("resize", fit, { passive: true });
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+  const x = useTransform(progress, (p) => flightAt(p).x * fitRef.current);
+  const y = useTransform(progress, (p) => flightAt(p).y * fitRef.current);
+  const rotate = useTransform(progress, (p) => flightAt(p).rotate);
+  const scale = useTransform(progress, [0, 0.05, 0.95, 1], [1, 1.15, 1.15, 1]);
+  const color = useTransform(progress, [0, 0.03, 0.97, 1], ["#0a0a0b", "#ffffff", "#ffffff", "#0a0a0b"]); // dark on the glass, white in the sky
+
+  React.useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const controls = animate(progress, [0, 1], {
+      duration: 6,
+      ease: [0.45, 0, 0.4, 1], // gentle take-off and landing, steady cruise in between
+      repeat: Infinity,
+      repeatDelay: 5,
+      delay: 2.5,
+    });
+    return () => controls.stop();
+  }, [progress]);
+
+  // Smoke trail: while flying, drop a puff behind the tail every ~28ms; each puff slowly
+  // grows, drifts up a little and fades out, then is removed.
+  const [puffs, setPuffs] = useState([]);
+  React.useEffect(() => {
+    let last = 0;
+    let n = 0;
+    const unsub = progress.on("change", (p) => {
+      if (p < 0.03 || p > 0.96) return;
+      const now = performance.now();
+      if (now - last < 28) return;
+      last = now;
+      const { x: fx, y: fy, rotate: r } = flightAt(p);
+      const px = fx * fitRef.current;
+      const py = fy * fitRef.current;
+      const heading = ((r - 45) * Math.PI) / 180; // icon nose = rotate - 45deg
+      const id = ++n;
+      const puff = {
+        id,
+        x: px - Math.cos(heading) * 11,
+        y: py - Math.sin(heading) * 11,
+        size: 11 + Math.random() * 7,
+        drift: -6 - Math.random() * 8,
+      };
+      setPuffs((cur) => [...cur.slice(-90), puff]);
+      setTimeout(() => setPuffs((cur) => cur.filter((q) => q.id !== id)), 2300);
+    });
+    return unsub;
+  }, [progress]);
+
+  return (
+    <>
+      {/* smoke puffs (behind the plane) */}
+      <span className="absolute left-1/2 top-1/2 w-0 h-0 pointer-events-none" aria-hidden="true">
+        {puffs.map((q) => (
+          <motion.span
+            key={q.id}
+            className="absolute rounded-full"
+            style={{
+              left: q.x - q.size / 2,
+              top: q.y - q.size / 2,
+              width: q.size,
+              height: q.size,
+              background: "radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.18) 55%, rgba(255,255,255,0) 75%)",
+              filter: "blur(2.5px)",
+            }}
+            initial={{ opacity: 0.85, scale: 0.5, y: 0 }}
+            animate={{ opacity: 0, scale: 2.6, y: q.drift }}
+            transition={{ duration: 2.2, ease: [0.2, 0.6, 0.35, 1] }}
+          />
+        ))}
+      </span>
+
+      <motion.div
+        className="relative w-6 h-6 flex items-center justify-center pointer-events-none will-change-transform"
+        style={{ x, y, rotate, scale, color }}
+      >
+        <Send
+          className="w-[18px] h-[18px] sm:w-5 sm:h-5 stroke-[2.2]"
+          style={{ filter: "drop-shadow(1px 5px 2px rgba(0,0,0,0.42)) drop-shadow(2px 10px 6px rgba(0,0,0,0.30))" }}
+        />
+      </motion.div>
+    </>
+  );
+}
 
 export default function BuzzworthyTVFrame({ onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -26,6 +126,8 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
 
   const handleNavClick = (id) => {
     setMenuOpen(false);
+    // Smooth scroll is paused while the menu is open; resume it first or the jump is ignored.
+    if (window.__lenis) window.__lenis.start();
     if (onNavigate) {
       onNavigate(id);
     } else {
@@ -148,20 +250,47 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
       {!menuOpen && (
         <div className="fixed bottom-5 sm:bottom-7 md:bottom-8 right-5 sm:right-8 md:right-10 z-50 select-none">
           <button
-            onClick={() => handleNavClick("contact")}
-            className="group relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-black border-none outline-none ring-0 shadow-[0_10px_30px_rgba(255,255,255,0.18)] flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95"
-            title="Contact us"
+            onClick={() => {
+              // Open the contact form popup (ContactSection listens for this). If this page
+              // has no contact section, fall back to the contact area on the homepage.
+              if (document.getElementById("footer")) {
+                window.dispatchEvent(new CustomEvent("open-contact-form"));
+              } else {
+                handleNavClick("footer");
+              }
+            }}
+            aria-label="Let's talk: open contact form"
+            className="group relative w-[62px] h-[62px] sm:w-[72px] sm:h-[72px] rounded-full border-0 outline-none ring-0 flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+            style={{
+              // iOS-style glass button: near-white body, soft depth
+              background: "linear-gradient(180deg, #fbfbfd 0%, #f1f1f4 45%, #e6e6eb 100%)",
+              boxShadow:
+                "0 14px 28px rgba(0,0,0,0.38), 0 3px 6px rgba(0,0,0,0.22), inset 0 1px 1px #ffffff, inset 0 -2px 3px rgba(0,0,0,0.07)",
+            }}
+            title="Let's talk"
             data-cursor="link"
           >
-            {/* Animated Pencil & Arrow Dual Glyph */}
-            <div className="relative w-6 h-6 flex items-center justify-center">
-              <motion.div
-                animate={{ rotate: [0, 45, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <ArrowUpRight className="w-6 h-6 stroke-[2.5] text-black transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </motion.div>
-            </div>
+            {/* inner glass rim: a softly recessed centre inside the raised edge */}
+            <span
+              className="absolute inset-[6px] sm:inset-[7px] rounded-full pointer-events-none"
+              style={{
+                background: "linear-gradient(180deg, #f3f3f6 0%, #f8f8fa 55%, #eeeef2 100%)",
+                boxShadow:
+                  "inset 0 3px 6px rgba(0,0,0,0.10), inset 0 -2px 4px rgba(255,255,255,0.95), 0 1px 1px rgba(255,255,255,0.9)",
+              }}
+              aria-hidden="true"
+            />
+            {/* soft diagonal glare across the glass */}
+            <span
+              className="absolute inset-[6px] sm:inset-[7px] rounded-full pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(125deg, rgba(255,255,255,0) 52%, rgba(255,255,255,0.75) 64%, rgba(255,255,255,0) 76%)",
+                filter: "blur(1.5px)",
+              }}
+              aria-hidden="true"
+            />
+            <FlyingPlane />
           </button>
         </div>
       )}
