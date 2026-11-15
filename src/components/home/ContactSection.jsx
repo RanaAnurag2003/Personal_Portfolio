@@ -4,7 +4,7 @@ import { ArrowUpRight, X, Send, CheckCircle2 } from "lucide-react";
 import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
 import { pauseLenis, resumeLenis } from "../../js/motion/smoothScroll";
 import { sendContactMessage } from "../../lib/sendContact";
-import { toastSent, toastSendFailed, toastResume, copyEmail } from "../../lib/notify";
+import { toastSent, toastSendFailed, toastResume, copyEmail, phoneClick } from "../../lib/notify";
 
 const SERVICES_LIST = [
   "Mobile Apps (iOS & Android)",
@@ -181,7 +181,7 @@ export default function ContactSection({ onNavigate }) {
                   Noida, Uttar Pradesh, India<br />
                   Open to full-time roles<br />
                   <a href="mailto:abhishekkr7613@gmail.com" onClick={copyEmail} className="hover:text-[#ef4444] transition-colors duration-200 normal-case">abhishekkr7613@gmail.com</a><br />
-                  <a href="tel:+917654296613" className="hover:text-[#ef4444] transition-colors duration-200">+91 7654296613</a>
+                  <a href="tel:+917654296613" onClick={phoneClick} className="hover:text-[#ef4444] transition-colors duration-200">+91 7654296613</a>
                 </address>
               </div>
             </div>

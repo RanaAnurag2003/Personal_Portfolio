@@ -21,3 +21,33 @@ export const copyEmail = async () => {
     /* clipboard blocked: the mailto link still works */
   }
 };
+
+const PHONE = "+91 76542 96613";
+
+/**
+ * Phone number click. On phones the tel: link opens the dialer as normal.
+ * On computers (no dialer) it shows a toast with a "Copy number" button instead of
+ * Chrome's "Open Phone?" system prompt.
+ */
+export const phoneClick = (e) => {
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  if (touch) return; // let the dialer open
+  e.preventDefault();
+  const id = sileo.action({
+    title: "Call me",
+    description: PHONE,
+    duration: 8000,
+    button: {
+      title: "Copy number",
+      onClick: async () => {
+        sileo.dismiss(id);
+        try {
+          await navigator.clipboard.writeText(PHONE.replace(/\s/g, ""));
+          sileo.success({ title: "Number copied", description: PHONE });
+        } catch {
+          sileo.info({ title: "My number", description: PHONE });
+        }
+      },
+    },
+  });
+};
