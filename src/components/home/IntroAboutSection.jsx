@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import BuzzworthyOrganicBlob from "../common/BuzzworthyOrganicBlob";
 import { BuzzworthyTextReveal } from "../common/BuzzworthyElements";
+import { toastResume } from "../../lib/notify";
 
 /**
  * Buzzworthy Studio Exact Re-creation: #intro (About Section)
@@ -85,6 +86,7 @@ export default function IntroAboutSection({ onNavigate }) {
               <a
                 href="/Abhishek_Kumar_Resume.pdf"
                 download="Abhishek_Kumar_Resume.pdf"
+                onClick={toastResume}
                 className="group flex items-center gap-3 text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.2em] text-white hover:text-zinc-300 transition-colors cursor-pointer bg-transparent border-none p-0"
               >
                 <span className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center group-hover:border-white transition-colors">

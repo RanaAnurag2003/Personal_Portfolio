@@ -4,6 +4,7 @@ import { ArrowUpRight, X, Send, CheckCircle2 } from "lucide-react";
 import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
 import { pauseLenis, resumeLenis } from "../../js/motion/smoothScroll";
 import { sendContactMessage } from "../../lib/sendContact";
+import { toastSent, toastSendFailed, toastResume, copyEmail } from "../../lib/notify";
 
 const SERVICES_LIST = [
   "Mobile Apps (iOS & Android)",
@@ -25,6 +26,7 @@ const SOCIAL_LINKS = [
 
 const RESUME_URL = "/Abhishek_Kumar_Resume.pdf";
 const downloadResume = () => {
+  toastResume();
   const a = document.createElement("a");
   a.href = RESUME_URL;
   a.download = "Abhishek_Kumar_Resume.pdf";
@@ -84,12 +86,14 @@ export default function ContactSection({ onNavigate }) {
     setQuickSending(true);
     try {
       await sendContactMessage({ name: "", email: newsletterEmail, message: "" });
+      toastSent();
       setSubscribed(true);
       setTimeout(() => {
         setNewsletterEmail("");
         setSubscribed(false);
       }, 3500);
     } catch {
+      toastSendFailed();
       setQuickError("Couldn't send. Please email me directly.");
     } finally {
       setQuickSending(false);
@@ -103,6 +107,7 @@ export default function ContactSection({ onNavigate }) {
     setSending(true);
     try {
       await sendContactMessage(formData);
+      toastSent();
       setFormSubmitted(true);
       setTimeout(() => {
         setFormSubmitted(false);
@@ -110,6 +115,7 @@ export default function ContactSection({ onNavigate }) {
         setFormData({ name: "", email: "", budget: "", message: "" });
       }, 2800);
     } catch {
+      toastSendFailed();
       setSendError("Message couldn't be sent. Please email me at abhishekkr7613@gmail.com.");
     } finally {
       setSending(false);
@@ -174,7 +180,7 @@ export default function ContactSection({ onNavigate }) {
                 <address className="mt-5 sm:mt-8 not-italic text-xs sm:text-sm font-mono tracking-[0.16em] uppercase text-zinc-400 leading-loose">
                   Noida, Uttar Pradesh, India<br />
                   Open to full-time roles<br />
-                  <a href="mailto:abhishekkr7613@gmail.com" className="hover:text-[#ef4444] transition-colors duration-200 normal-case">abhishekkr7613@gmail.com</a><br />
+                  <a href="mailto:abhishekkr7613@gmail.com" onClick={copyEmail} className="hover:text-[#ef4444] transition-colors duration-200 normal-case">abhishekkr7613@gmail.com</a><br />
                   <a href="tel:+917654296613" className="hover:text-[#ef4444] transition-colors duration-200">+91 7654296613</a>
                 </address>
               </div>
@@ -271,6 +277,7 @@ export default function ContactSection({ onNavigate }) {
                   <li key={s.name}>
                     <a
                       href={s.href}
+                      onClick={s.name === "Email" ? copyEmail : undefined}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-[#ef4444] transition-colors duration-200 inline-block px-3 py-1.5 rounded-full border border-white/15 sm:p-0 sm:border-none sm:rounded-none"

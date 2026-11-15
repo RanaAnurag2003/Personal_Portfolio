@@ -1,4 +1,6 @@
 import React, { useEffect } from "react";
+import { Toaster } from "sileo";
+import "sileo/styles.css";
 import { Outlet, useLocation } from "react-router-dom";
 import { BuzzworthyCursor } from "./BuzzworthyElements";
 import BuzzworthyTVFrame from "./BuzzworthyTVFrame";
@@ -68,6 +70,11 @@ export default function Layout() {
       <BuzzworthyTVFrame onNavigate={onNavigate} />
 
       <ScrollToTop />
+
+      {/* Toast notifications (sileo); sits above the site frame */}
+      <div className="relative" style={{ zIndex: 10050 }}>
+        <Toaster position="top-center" theme="dark" offset={{ top: 28 }} />
+      </div>
       
       {/* Scrollable Website Canvas (Transparent to reveal kinetic hexagon background) */}
       <main id="smooth-wrapper" className="w-full relative z-10 bg-transparent text-white px-2 sm:px-3 md:px-4 lg:px-5">
