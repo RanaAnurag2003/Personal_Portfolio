@@ -1,5 +1,4 @@
 // Small helpers around sileo toasts so every part of the site shows them the same way.
-import { createElement as h } from "react";
 import { sileo } from "sileo";
 
 const EMAIL = "abhishekkr7613@gmail.com";
@@ -34,25 +33,9 @@ export const phoneClick = (e) => {
   const touch = window.matchMedia("(pointer: coarse)").matches;
   if (touch) return; // let the dialer open
   e.preventDefault();
-  // sileo has one built-in button (Copy number); "Open phone" sits in the description as a link.
-  // On a computer, opening tel: shows the browser's own "Open Phone?" prompt (macOS hands the call
-  // to an iPhone / FaceTime) - only when the visitor chooses it.
   const id = sileo.action({
     title: "Call me",
-    description: h(
-      "span",
-      { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, width: "100%" } },
-      h("span", null, PHONE),
-      h(
-        "a",
-        {
-          href: `tel:${PHONE.replace(/\s/g, "")}`,
-          onClick: () => sileo.dismiss(id),
-          style: { fontWeight: 600, color: "#2563eb", textDecoration: "none", whiteSpace: "nowrap" },
-        },
-        "Open phone ↗"
-      )
-    ),
+    description: PHONE,
     duration: 8000,
     button: {
       title: "Copy number",
