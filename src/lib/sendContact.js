@@ -17,7 +17,7 @@ export async function sendContactMessage({ name, email, message }) {
     from_email: email,
     reply_to: email,
     message: message || "(No message: sent from the Get in Touch box)",
-    to_name: "Abhishek",
+    to_name: "Anurag Rana",
     time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }),
   };
   await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });

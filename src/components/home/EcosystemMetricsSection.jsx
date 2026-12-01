@@ -8,7 +8,7 @@ import {
 
 const METRICS = [
   {
-    num: "9Y+",
+    num: "1.5Y",
     label: "YEARS OF EXPERIENCE",
     desc: "Delivering architectural excellence and full-stack solutions",
   },

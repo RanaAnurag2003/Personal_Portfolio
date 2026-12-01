@@ -164,7 +164,7 @@ export default function ClientsSection() {
             {/* Left Column (bs-xl-5) */}
             <div className="lg:col-span-5 flex flex-col justify-between">
               <p className="text-xs sm:text-sm font-mono tracking-[0.14em] uppercase text-zinc-300 leading-relaxed max-w-md">
-                The frontend and backend tools I use every day to build and ship production apps for Android, iOS and the web.
+                The frontend and backend tools I use every day to build and ship Scalable Softwares and Web Applications.
               </p>
             </div>
 

@@ -139,7 +139,7 @@ export function BuzzworthyCursor() {
         isExpanded
           ? "w-20 h-20 rounded-full bg-white text-black shadow-2xl"
           : cursorState.type === "link"
-          ? "w-[50px] h-[50px] rounded-full bg-white/20 backdrop-blur-sm border border-white/50"
+          ? "w-9 h-9 rounded-full bg-transparent border border-white/60"
           : "w-3 h-3 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.7)]"
       }`}
     >

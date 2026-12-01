@@ -361,7 +361,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
             className="flex flex-wrap items-center justify-center gap-5 sm:gap-8 md:gap-11 mt-6 sm:mt-8 md:mt-10 text-[10px] sm:text-xs font-mono font-bold tracking-[0.25em] text-black/70 uppercase"
           >
             <a
-              href="https://github.com/Abhisheksaw"
+              href="https://github.com/RanaAnurag2003"
               target="_blank"
               rel="noreferrer"
               className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
@@ -369,7 +369,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
               GITHUB
             </a>
             <a
-              href="https://www.linkedin.com/in/abhishek-kumar-saw"
+              href="https://www.linkedin.com/in/anurag-rana28"
               target="_blank"
               rel="noreferrer"
               className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
@@ -377,15 +377,7 @@ export default function BuzzworthyLiquidNavbar({ isOpen, onClose, onNavigate }) 
               LINKEDIN
             </a>
             <a
-              href="https://x.com/Abhisheksaw07"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
-            >
-              X
-            </a>
-            <a
-              href="mailto:abhishekkr7613@gmail.com"
+              href="mailto:rana.anurag2003@gmail.com"
               className="hover:text-[#ef4444] hover:underline transition-colors duration-200"
             >
               EMAIL

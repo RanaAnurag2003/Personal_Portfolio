@@ -5,6 +5,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { BuzzworthyCursor } from "./BuzzworthyElements";
 import BuzzworthyTVFrame from "./BuzzworthyTVFrame";
 import BuzzworthyBackgroundPattern from "./BuzzworthyBackgroundPattern";
+import BuzzworthyPageTransition from "./BuzzworthyPageTransition";
 import { useAppNavigate } from "../../navigation";
 import { initMotion, destroyMotion } from "../../js/motion";
 
@@ -68,6 +69,9 @@ export default function Layout() {
 
       {/* Buzzworthy Fixed Television Container Outline & Fixed Corner Chrome */}
       <BuzzworthyTVFrame onNavigate={onNavigate} />
+
+      {/* Liquid Wave Route Transition (cloned from navbar opening & closing) */}
+      <BuzzworthyPageTransition />
 
       <ScrollToTop />
 

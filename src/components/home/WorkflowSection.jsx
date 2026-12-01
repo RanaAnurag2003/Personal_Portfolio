@@ -3,17 +3,17 @@ import React, { useEffect, useRef, useState } from "react";
 const WORKFLOW_STEPS = [
   {
     number: "01",
-    title1: "MOBILE",
-    title2: "APPS",
+    title1: "SCALABLE",
+    title2: "SOFTWARES",
     description:
-      "Android and iOS apps from one React Native codebase with TypeScript, Redux and Context API. Offline-first with SQLite, WatermelonDB and MMKV, push via FCM, APNs and Notifee, and smooth performance through lazy loading, list virtualization and caching.",
+      "End-to-end Scalable Softwares and Web Applications engineered with complete frontend and backend architectures. TypeScript, Redux, and modular APIs with real-time sync, caching, lazy loading and high availability.",
   },
   {
     number: "02",
     title1: "WEB",
-    title2: "DEVELOPMENT",
+    title2: "APPLICATIONS",
     description:
-      "Responsive websites and web apps with React, JavaScript (ES6+), TypeScript, HTML5, CSS3, Tailwind CSS and Bootstrap. Pixel-perfect screens from Figma, reusable component architecture and fast, optimized pages on every screen size.",
+      "Responsive Web Applications with React, JavaScript (ES6+), TypeScript, HTML5, CSS3, Tailwind CSS and Bootstrap. Pixel-perfect screens from Figma, reusable component architecture and fast, optimized pages on every screen size.",
   },
   {
     number: "03",
@@ -41,7 +41,7 @@ const WORKFLOW_STEPS = [
     title1: "DEVOPS",
     title2: "& DEPLOYMENT",
     description:
-      "Play Console and App Store Connect (Xcode) releases, EAS Build and EAS Update (OTA). Hosting on DigitalOcean, Hostinger and GoDaddy with Cloudflare and BunnyCDN, Docker basics, CI/CD with GitHub Actions, Git, Jira and Agile/Scrum teamwork.",
+      "Hosting on DigitalOcean, Hostinger and GoDaddy with Cloudflare and BunnyCDN, Docker containerization, automated CI/CD with GitHub Actions, Git, Jira and Agile/Scrum teamwork.",
   },
 ];
 
@@ -53,7 +53,7 @@ const WORKFLOW_STEPS = [
  * - Elevated active card z-index (z-20) and zero bottom section gap
  */
 export default function WorkflowSection() {
-  const [activePane, setActivePane] = useState(0); // Open on 01 (MOBILE APPS) by default
+  const [activePane, setActivePane] = useState(0); // Open on 01 (FULL STACK SOFTWARE) by default
   const deckRef = useRef(null);
 
   // Phones/tablets: "stack on scroll". Each card sticks near the top and the next one slides

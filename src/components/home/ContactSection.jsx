@@ -4,32 +4,31 @@ import { ArrowUpRight, X, Send, CheckCircle2 } from "lucide-react";
 import { BuzzworthyLineAnim } from "../common/BuzzworthyElements";
 import { pauseLenis, resumeLenis } from "../../js/motion/smoothScroll";
 import { sendContactMessage } from "../../lib/sendContact";
-import { toastSent, toastSendFailed, toastResume, copyEmail, phoneClick } from "../../lib/notify";
+import { toastSent, toastSendFailed, toastResume, copyEmail } from "../../lib/notify";
 
 const SERVICES_LIST = [
-  "Mobile Apps (iOS & Android)",
-  "Web Development",
+  "Scalable Softwares",
+  "Web Applications",
   "Backend & APIs",
   "Databases & Cloud",
   "Payments & Integrations",
   "DevOps & Deployment",
-  "Play Store & App Store Release",
-  "Team Leadership",
+  "Frontend Architecture",
+  "System Architecture",
 ];
 
 const SOCIAL_LINKS = [
-  { name: "GitHub", href: "https://github.com/Abhisheksaw" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/abhishek-kumar-saw" },
-  { name: "X", href: "https://x.com/Abhisheksaw07" },
-  { name: "Email", href: "mailto:abhishekkr7613@gmail.com" },
+  { name: "GitHub", href: "https://github.com/RanaAnurag2003" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/anurag-rana28" },
+  { name: "Email", href: "https://mail.google.com/mail/?view=cm&fs=1&to=rana.anurag2003@gmail.com" },
 ];
 
-const RESUME_URL = "/Abhishek_Kumar_Resume.pdf";
+const RESUME_URL = "/Anurag_Rana_Resume.pdf";
 const downloadResume = () => {
   toastResume();
   const a = document.createElement("a");
   a.href = RESUME_URL;
-  a.download = "Abhishek_Kumar_Resume.pdf";
+  a.download = "Anurag_Rana_Resume.pdf";
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -116,7 +115,7 @@ export default function ContactSection({ onNavigate }) {
       }, 2800);
     } catch {
       toastSendFailed();
-      setSendError("Message couldn't be sent. Please email me at abhishekkr7613@gmail.com.");
+      setSendError("Message couldn't be sent. Please email me at rana.anurag2003@gmail.com.");
     } finally {
       setSending(false);
     }
@@ -180,8 +179,7 @@ export default function ContactSection({ onNavigate }) {
                 <address className="mt-5 sm:mt-8 not-italic text-xs sm:text-sm font-mono tracking-[0.16em] uppercase text-zinc-400 leading-loose">
                   Noida, Uttar Pradesh, India<br />
                   Open to full-time roles<br />
-                  <a href="mailto:abhishekkr7613@gmail.com" onClick={copyEmail} className="hover:text-[#ef4444] transition-colors duration-200 normal-case">abhishekkr7613@gmail.com</a><br />
-                  <a href="tel:+917654296613" onClick={phoneClick} className="hover:text-[#ef4444] transition-colors duration-200">+91 7654296613</a>
+                  <a href="mailto:rana.anurag2003@gmail.com" onClick={copyEmail} className="hover:text-[#ef4444] transition-colors duration-200 normal-case">rana.anurag2003@gmail.com</a>
                 </address>
               </div>
             </div>
@@ -269,7 +267,7 @@ export default function ContactSection({ onNavigate }) {
             {/* Copyright & Social Links (bs-xl-7) */}
             <div className="lg:col-span-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <small className="text-xs font-mono uppercase tracking-[0.18em] text-zinc-500 hover:text-[#ef4444] transition-colors duration-200 cursor-default">
-                &copy;2024 Abhishek Kumar
+                &copy;2024 Anurag Rana
               </small>
 
               <ul className="flex flex-wrap items-center gap-2 sm:gap-6 text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-zinc-400">

@@ -11,10 +11,10 @@ export default function ProjectDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  // Load project based on URL param, fallback to Slingshot
-  const projectKey = id && CASE_STUDIES[id] ? id : "vforias";
+  // Load project based on URL param, fallback to Inkludo
+  const projectKey = id && CASE_STUDIES[id] ? id : "inkludo";
   const project = CASE_STUDIES[projectKey];
-  const media = (name) => `/project/${project.id}/${name}.jpg`;
+  const media = (name) => `/project/${project.id}/${name}.png`;
 
   // Parallax scroll hooks
   const containerRef = useRef(null);
@@ -29,19 +29,9 @@ export default function ProjectDetailPage() {
   const leftColY = useTransform(galleryProgress, [0, 1], ["0%", "-8%"]);
   const rightColY = useTransform(galleryProgress, [0, 1], ["6%", "-14%"]);
 
-  // Parallax for floating mobile screens
-  const { scrollYProgress: mobileProgress } = useScroll({
-    target: parallaxScreenRef,
-    offset: ["start end", "end start"],
-  });
-  const mobile1Y = useTransform(mobileProgress, [0, 1], ["15%", "-25%"]);
-  const mobile2Y = useTransform(mobileProgress, [0, 1], ["30%", "-15%"]);
-
   // Smooth spring physics for parallax
   const smoothLeftY = useSpring(leftColY, { stiffness: 90, damping: 20 });
   const smoothRightY = useSpring(rightColY, { stiffness: 90, damping: 20 });
-  const smoothMobile1Y = useSpring(mobile1Y, { stiffness: 80, damping: 22 });
-  const smoothMobile2Y = useSpring(mobile2Y, { stiffness: 80, damping: 22 });
 
   return (
     <div
@@ -62,7 +52,7 @@ export default function ProjectDetailPage() {
             to="/"
             className="hover:text-white transition-colors duration-200 cursor-pointer text-zinc-400"
           >
-            ABHISHEK
+            ANURAG RANA
           </Link>
           <svg width="8" height="9" viewBox="0 0 10 11" fill="none" className="shrink-0 text-zinc-600">
             <path
@@ -243,13 +233,13 @@ export default function ProjectDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           {/* Left Column (6 cols): Parallax Stream 1 */}
           <motion.div style={{ y: smoothLeftY }} className="lg:col-span-6 flex flex-col gap-8 sm:gap-16">
-            {/* Gallery Image 1: Studio Set Cinematography */}
+            {/* Gallery Image 1 */}
             <div className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#121216] shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-              <div className="aspect-[4/3] w-full overflow-hidden">
+              <div className="w-full overflow-hidden bg-[#09090b]">
                 <img
                   src={media("g1")}
                   alt={`${project.title} screen 1`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
+                  className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
                 />
               </div>
               <div className="p-4 sm:p-5 flex items-center justify-between text-xs font-mono uppercase tracking-widest text-zinc-400 border-t border-white/10 bg-[#0d0d11]">
@@ -258,13 +248,13 @@ export default function ProjectDetailPage() {
               </div>
             </div>
 
-            {/* Gallery Image 2: Audio Mixing Console & Waveform */}
+            {/* Gallery Image 2 */}
             <div className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#121216] shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-              <div className="aspect-[4/3] w-full overflow-hidden">
+              <div className="w-full overflow-hidden bg-[#09090b]">
                 <img
                   src={media("g2")}
                   alt={`${project.title} screen 2`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
+                  className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
                 />
               </div>
               <div className="p-4 sm:p-5 flex items-center justify-between text-xs font-mono uppercase tracking-widest text-zinc-400 border-t border-white/10 bg-[#0d0d11]">
@@ -276,13 +266,13 @@ export default function ProjectDetailPage() {
 
           {/* Right Column (6 cols): Parallax Stream 2 (Offset downward) */}
           <motion.div style={{ y: smoothRightY }} className="lg:col-span-6 flex flex-col gap-8 sm:gap-16 lg:mt-24">
-            {/* Gallery Image 3: Director with Viewfinder */}
+            {/* Gallery Image 3 */}
             <div className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#121216] shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-              <div className="aspect-[3/4] w-full overflow-hidden">
+              <div className="w-full overflow-hidden bg-[#09090b]">
                 <img
                   src={media("g3")}
                   alt={`${project.title} screen 3`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
+                  className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
                 />
               </div>
               <div className="p-4 sm:p-5 flex items-center justify-between text-xs font-mono uppercase tracking-widest text-zinc-400 border-t border-white/10 bg-[#0d0d11]">
@@ -291,13 +281,13 @@ export default function ProjectDetailPage() {
               </div>
             </div>
 
-            {/* Gallery Image 4: High-Tech Web Application UI */}
+            {/* Gallery Image 4 */}
             <div className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#121216] shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-              <div className="aspect-[16/9] w-full overflow-hidden">
+              <div className="w-full overflow-hidden bg-[#09090b]">
                 <img
                   src={media("g4")}
                   alt={`${project.title} overview`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
+                  className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
                 />
               </div>
               <div className="p-4 sm:p-5 flex items-center justify-between text-xs font-mono uppercase tracking-widest text-zinc-400 border-t border-white/10 bg-[#0d0d11]">
@@ -376,45 +366,14 @@ export default function ProjectDetailPage() {
             </div>
 
             {/* Desktop Screen Image */}
-            <div className="w-full aspect-[16/9] overflow-hidden bg-black">
+            <div className="w-full overflow-hidden bg-black">
               <img
                 src={media("screen")}
                 alt={`${project.title} interface`}
-                className="w-full h-full object-cover"
+                className="w-full h-auto block"
               />
             </div>
           </motion.div>
-
-          {/* Floating Mobile Phone Mockups drifting at differential speeds */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mt-12 sm:mt-16">
-            {/* Mobile Phone 1 */}
-            <motion.div
-              style={{ y: smoothMobile1Y }}
-              className="md:col-span-5 md:col-start-2 w-full max-w-[280px] sm:max-w-[320px] mx-auto rounded-[38px] p-2.5 bg-[#18181c] border border-white/20 shadow-[0_25px_60px_rgba(0,0,0,0.85)] will-change-transform"
-            >
-              <div className="rounded-[30px] overflow-hidden bg-black aspect-[9/16] relative border border-white/10">
-                <img
-                  src={media("m1")}
-                  alt={`${project.title} mobile screen`}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </motion.div>
-
-            {/* Mobile Phone 2 (Offset Parallax) */}
-            <motion.div
-              style={{ y: smoothMobile2Y }}
-              className="md:col-span-5 md:col-start-7 w-full max-w-[280px] sm:max-w-[320px] mx-auto rounded-[38px] p-2.5 bg-[#18181c] border border-white/20 shadow-[0_25px_60px_rgba(0,0,0,0.85)] will-change-transform"
-            >
-              <div className="rounded-[30px] overflow-hidden bg-black aspect-[9/16] relative border border-white/10">
-                <img
-                  src={media("m2")}
-                  alt={`${project.title} mobile screen 2`}
-                  className="w-full h-full object-cover scale-105"
-                />
-              </div>
-            </motion.div>
-          </div>
         </div>
       </section>
 
@@ -453,11 +412,11 @@ export default function ProjectDetailPage() {
               <span>{project.pages[0][0]}</span>
               <span>{project.pages[0][1]}</span>
             </div>
-            <div className="aspect-[16/10] overflow-hidden bg-black">
+            <div className="overflow-hidden bg-black">
               <img
                 src={media("p1")}
                 alt={`${project.title} flow`}
-                className="w-full h-full object-cover"
+                className="w-full h-auto block"
               />
             </div>
           </div>
@@ -467,11 +426,11 @@ export default function ProjectDetailPage() {
               <span>{project.pages[1][0]}</span>
               <span>{project.pages[1][1]}</span>
             </div>
-            <div className="aspect-[16/10] overflow-hidden bg-black">
+            <div className="overflow-hidden bg-black">
               <img
                 src={media("p2")}
                 alt={`${project.title} features`}
-                className="w-full h-full object-cover"
+                className="w-full h-auto block"
               />
             </div>
           </div>

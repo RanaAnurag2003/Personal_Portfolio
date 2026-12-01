@@ -6,37 +6,37 @@ const TESTIMONIALS = [
   {
     id: 1,
     name: "ONE DEV, FULL STACK",
-    role: "MOBILE + WEB + BACKEND",
+    role: "FRONTEND + BACKEND + CLOUD",
     Icon: Layers,
     quote:
-      "I build the React Native app, the React website and the Node.js or Spring Boot backend myself, so features ship end to end without hand-offs between teams.",
+      "I build Scalable Softwares and Web Applications end to end—React frontend, architecture, and Node.js or Spring Boot backend—without hand-offs between teams.",
     align: "self-start",
   },
   {
     id: 2,
     name: "PROVEN IN PRODUCTION",
-    role: "7 LIVE PRODUCTS",
+    role: "4 LIVE PRODUCTS",
     Icon: Rocket,
     quote:
-      "My apps are live and used every day, including VforIAS with 50K+ downloads. I know what real users need: speed, stability and quick fixes when something breaks.",
+      "My Scalable Softwares and Web Applications—Inkludo HRMS, Probey Services, KBS Travels and Jobora-X—are live and used every day with speed, stability and rate-limited security.",
     align: "self-end mt-20 sm:mt-28",
   },
   {
     id: 3,
-    name: "STORE RELEASE READY",
-    role: "PLAY STORE + APP STORE",
+    name: "PRODUCTION READY",
+    role: "CI/CD + CLOUD DEPLOY",
     Icon: Smartphone,
     quote:
-      "I handle builds, signing, Play Console and App Store Connect submissions and OTA updates, so getting the app into users' hands is never a blocker.",
+      "I handle builds, Docker containers, CI/CD pipelines, DNS, SSL and cloud server deployments, so shipping Scalable Softwares and Web Applications into production is never a blocker.",
     align: "self-center mt-8 sm:mt-12",
   },
   {
     id: 4,
-    name: "TEAM LEAD",
-    role: "FRONTEND + BACKEND",
+    name: "SOFTWARE DEVELOPER",
+    role: "1.5 YEARS EXPERIENCE",
     Icon: Users,
     quote:
-      "I lead both frontend and backend work, mentor junior developers on architecture, APIs and code quality, and work smoothly with designers and QA in Agile sprints.",
+      "I build both frontend and backend architectures with clean APIs and code quality, collaborating smoothly with designers and QA in Agile sprints to ship Scalable Softwares and Web Applications.",
     align: "self-start",
   },
   {
@@ -54,7 +54,7 @@ const TESTIMONIALS = [
     role: "ALWAYS SHIPPING",
     Icon: Zap,
     quote:
-      "From Spring Boot to React Native, Agora calls and payment gateways, I pick up new tools quickly and turn them into working features on schedule.",
+      "From Spring Boot and Node.js to React, Agora calls and payment gateways, I pick up new tools quickly and turn them into working features on schedule.",
     align: "self-center mt-8 sm:mt-12",
   },
 ];

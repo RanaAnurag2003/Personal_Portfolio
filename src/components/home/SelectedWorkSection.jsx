@@ -63,7 +63,7 @@ function BuzzworthyWorkCard({ project }) {
           </span>
         </div>
 
-        {/* Tech tags list */}
+        {/* Tech tags list & Live URL */}
         <div className="flex items-center gap-2 mt-3 flex-wrap">
           {project.tags.map((tag, idx) => (
             <span
@@ -73,6 +73,18 @@ function BuzzworthyWorkCard({ project }) {
               {tag}
             </span>
           ))}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="ml-auto inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white text-black hover:bg-[#ef4444] hover:text-white transition-colors"
+            >
+              <span>Live</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
+          )}
         </div>
       </div>
     </article>
@@ -179,7 +191,7 @@ export default function SelectedWorkSection({ onNavigate }) {
 
                 {/* Technical Overview Narrative */}
                 <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-zinc-400 leading-relaxed max-w-sm mb-2 lg:mb-8 [@media(min-width:1024px)_and_(max-height:760px)]:mb-4">
-                  Production apps and websites I've built and shipped, live on the Play Store, App Store and the web, and used by real people every day.
+                  Production Scalable Softwares and Web Applications I've built and shipped with complete frontend and backend systems, used by real people every day.
                 </p>
 
                 {/* Interactive Project Index Tracker */}

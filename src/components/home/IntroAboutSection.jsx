@@ -49,7 +49,7 @@ export default function IntroAboutSection({ onNavigate }) {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-zinc-300 leading-relaxed"
             >
-              Full stack developer and team lead with 2+ years of experience, mentoring developers and shipping scalable web and mobile products end to end.
+              Software Developer with 1.5 years of experience, building and shipping Scalable Softwares and Web Applications end to end.
             </motion.p>
           </div>
 
@@ -57,7 +57,7 @@ export default function IntroAboutSection({ onNavigate }) {
           <div className="lg:col-span-8 flex flex-col justify-between">
             <BuzzworthyTextReveal as="div">
               <h2 className="font-buzzworthy text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal uppercase tracking-tight text-white leading-[1.02]">
-                Building fast, scalable mobile and web apps that take ideas from first screen to the App Store.
+                Building Scalable Softwares and Web Applications with complete frontend and backend architecture.
               </h2>
             </BuzzworthyTextReveal>
 
@@ -84,8 +84,8 @@ export default function IntroAboutSection({ onNavigate }) {
               </button>
 
               <a
-                href="/Abhishek_Kumar_Resume.pdf"
-                download="Abhishek_Kumar_Resume.pdf"
+                href="/Anurag_Rana_Resume.pdf"
+                download="Anurag_Rana_Resume.pdf"
                 onClick={toastResume}
                 className="group flex items-center gap-3 text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.2em] text-white hover:text-zinc-300 transition-colors cursor-pointer bg-transparent border-none p-0"
               >

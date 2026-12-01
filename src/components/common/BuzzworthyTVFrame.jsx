@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "motion/react";
 import { ArrowUpRight, X, Send } from "lucide-react";
 import BuzzworthyLiquidNavbar from "./BuzzworthyLiquidNavbar";
@@ -114,6 +115,7 @@ function FlyingPlane() {
 
 export default function BuzzworthyTVFrame({ onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   // Stop/start Lenis when the navigation menu opens or closes
   React.useEffect(() => {
@@ -157,10 +159,21 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
 
       {/* ── 2. FIXED TOP-LEFT: BRAND LOGO / MONOGRAM ── */}
       <div className="fixed top-7 sm:top-8 md:top-10 lg:top-12 left-7 sm:left-9 md:left-12 lg:left-14 z-[9500] select-none h-11 flex items-center">
-        <button
-          onClick={() => handleNavClick("hero")}
-          className="group flex items-center gap-3 bg-transparent border-none cursor-pointer p-0 text-left"
-          title="Return to top"
+        <Link
+          to="/"
+          onClick={() => {
+            setMenuOpen(false);
+            if (window.__lenis) window.__lenis.start();
+            if (pathname === "/") {
+              if (window.__lenis) {
+                window.__lenis.scrollTo(0);
+              } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }
+          }}
+          className="group flex items-center gap-3 bg-transparent border-none cursor-pointer p-0 text-left no-underline"
+          title="Go to Homepage"
         >
           {/* Buzzworthy Circular Brand Mark: White 'P' on dark page, Black 'P' when menu is open */}
           <div
@@ -177,9 +190,9 @@ export default function BuzzworthyTVFrame({ onNavigate }) {
               menuOpen ? "text-black" : "text-white/90"
             }`}
           >
-            ABHISHEK
+            ANURAG RANA
           </span>
-        </button>
+        </Link>
       </div>
 
       {/* ── 4. FIXED TOP-RIGHT: BUZZWORTHY MENU TOGGLE BUTTON (Smooth 3-line to o-o animation) ── */}

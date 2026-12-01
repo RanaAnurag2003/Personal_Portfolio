@@ -159,7 +159,7 @@ export default function HeroSection({ onNavigate }) {
       {/* Top: PROBEY - Positioned above the person's head */}
       <motion.div 
         style={{ y: bgTextY }}
-        className="w-full relative z-0 flex justify-center items-center pointer-events-none px-4 pt-[60px] sm:pt-[64px] md:pt-[64px] lg:pt-[56px] xl:pt-2.5 translate-y-[1px] sm:translate-y-[0px] md:translate-y-[-2px] translate-x-1.5 sm:translate-x-2"
+        className="w-full relative z-0 flex justify-center items-center pointer-events-none px-4 pt-[76px] sm:pt-[84px] md:pt-[88px] lg:pt-[84px] xl:pt-8 translate-y-[4px] sm:translate-y-[6px] md:translate-y-[8px] translate-x-1.5 sm:translate-x-2"
       >
         <motion.h1 
           initial={{ opacity: 0, y: -100 }}
@@ -167,24 +167,23 @@ export default function HeroSection({ onNavigate }) {
           transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="uppercase font-black tracking-tight leading-none text-6xl sm:text-8xl md:text-[112px] lg:text-[14vw] xl:text-[13.5vw] font-montserrat select-none text-center will-change-transform"
         >
-          <span
-            style={{
-              WebkitTextStroke: "2.5px rgba(255, 255, 255, 0.9)",
-              color: "transparent",
-            }}
-            className="transition-all inline-block"
-          >
-            ABHISHEK
+          <span className="transition-all inline-block">
+            <span style={{ WebkitTextStroke: "2.5px rgba(255, 255, 255, 0.9)", color: "transparent" }}>A</span>
+            <span className="text-white" style={{ WebkitTextStroke: "0px transparent" }}>N</span>
+            <span style={{ WebkitTextStroke: "2.5px rgba(255, 255, 255, 0.9)", color: "transparent" }}>U</span>
+            <span className="text-white" style={{ WebkitTextStroke: "0px transparent" }}>R</span>
+            <span style={{ WebkitTextStroke: "2.5px rgba(255, 255, 255, 0.9)", color: "transparent" }}>A</span>
+            <span className="text-white" style={{ WebkitTextStroke: "0px transparent" }}>G</span>
           </span>
         </motion.h1>
       </motion.div>
 
-      {/* Middle Flanks: DIGITAL on the left & STUDIO on the right */}
+      {/* Middle Flanks: SOFTWARE on the left & DEVELOPER on the right */}
       <motion.div 
         style={{ y: bgTextY }}
-        className="absolute top-[150px] sm:top-[200px] md:top-[37%] lg:top-[37%] inset-x-0 z-0 flex justify-between items-center gap-3 pointer-events-none px-4 sm:px-8 md:px-12 lg:px-16 select-none"
+        className="absolute top-[168px] sm:top-[220px] md:top-[41%] lg:top-[41%] inset-x-0 z-0 flex justify-between items-center gap-3 pointer-events-none px-4 sm:px-8 md:px-12 lg:px-16 select-none"
       >
-        {/* DIGITAL: Left side with crisp white outline */}
+        {/* SOFTWARE: Left side with crisp white outline */}
         <motion.span
           initial={{ opacity: 0, x: -180 }}
           animate={{ opacity: 1, x: 0 }}
@@ -193,17 +192,17 @@ export default function HeroSection({ onNavigate }) {
             WebkitTextStroke: "2px rgba(255, 255, 255, 0.9)",
             color: "transparent",
           }}
-          className="uppercase font-black tracking-tight leading-none text-[21px] min-[380px]:text-[24px] sm:text-[40px] md:text-[48px] lg:text-[4.4vw] xl:text-[4.8vw] 2xl:text-[5vw] font-montserrat transition-all inline-block will-change-transform"
+          className="uppercase font-black tracking-tight leading-none text-[24px] min-[380px]:text-[27px] sm:text-[44px] md:text-[54px] lg:text-[5vw] xl:text-[5.4vw] 2xl:text-[5.7vw] font-montserrat transition-all inline-block will-change-transform"
         >
-          MOBILE/WEB
+          SOFTWARE
         </motion.span>
 
-        {/* STUDIO: Right side with solid white fill */}
+        {/* DEVELOPER: Right side with solid white fill */}
         <motion.span
           initial={{ opacity: 0, x: 180 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.85, delay: 1.0, ease: [0.16, 1, 0.3, 1] }}
-          className="uppercase font-black tracking-tight leading-none text-[21px] min-[380px]:text-[24px] sm:text-[40px] md:text-[48px] lg:text-[4.4vw] xl:text-[4.8vw] 2xl:text-[5vw] font-montserrat text-white transition-all inline-block will-change-transform"
+          className="uppercase font-black tracking-tight leading-none text-[24px] min-[380px]:text-[27px] sm:text-[44px] md:text-[54px] lg:text-[5vw] xl:text-[5.4vw] 2xl:text-[5.7vw] font-montserrat text-white transition-all inline-block will-change-transform"
         >
           DEVELOPER
         </motion.span>
@@ -261,8 +260,8 @@ export default function HeroSection({ onNavigate }) {
               >
                 {/* 1. Base Black & White Image */}
                 <img
-                  src="/Friendly Bearded Professional with Headphones.png"
-                  alt="Abhishek Kumar"
+                  src="/Confident Indian Man in Suit.png"
+                  alt="Anurag Rana"
                   className="h-[380px] sm:h-[480px] md:h-[540px] lg:h-[600px] xl:h-[660px] max-h-[76vh] w-auto object-contain object-bottom grayscale contrast-105 drop-shadow-2xl select-none pointer-events-auto"
                 />
 
@@ -281,8 +280,8 @@ export default function HeroSection({ onNavigate }) {
                   className="absolute inset-0 flex justify-center items-end pointer-events-none select-none"
                 >
                   <img
-                    src="/Friendly Bearded Professional with Headphones.png"
-                    alt="Abhishek Kumar (Color)"
+                    src="/Confident Indian Man in Suit.png"
+                    alt="Anurag Rana (Color)"
                     className="h-[380px] sm:h-[480px] md:h-[540px] lg:h-[600px] xl:h-[660px] max-h-[76vh] w-auto object-contain object-bottom contrast-105 drop-shadow-2xl select-none pointer-events-none"
                   />
                 </div>
@@ -291,12 +290,11 @@ export default function HeroSection({ onNavigate }) {
           </motion.div>
         </motion.div>
 
-        {/* Mobile-only: floating icon-only social circles around the avatar (2 left, 2 right) */}
+        {/* Mobile-only: floating icon-only social circles around the avatar */}
         {[
-          { href: "https://github.com/Abhisheksaw", label: "GitHub", Icon: GithubIcon, pos: "top-[16%] left-[7%]", delay: 1.9, dur: 3.6 },
-          { href: "https://www.linkedin.com/in/abhishek-kumar-saw", label: "LinkedIn", Icon: LinkedinIcon, pos: "top-[30%] right-[6%]", delay: 2.0, dur: 4.2 },
-          { href: "https://x.com/Abhisheksaw07", label: "X", Icon: XIcon, pos: "top-[44%] left-[13%]", delay: 2.1, dur: 3.9 },
-          { href: "mailto:abhishekkr7613@gmail.com", label: "Email", Icon: MailIcon, pos: "top-[8%] right-[15%]", delay: 2.2, dur: 4.5 },
+          { href: "https://github.com/RanaAnurag2003", label: "GitHub", Icon: GithubIcon, pos: "top-[16%] left-[7%]", delay: 1.9, dur: 3.6 },
+          { href: "https://www.linkedin.com/in/anurag-rana28", label: "LinkedIn", Icon: LinkedinIcon, pos: "top-[30%] right-[6%]", delay: 2.0, dur: 4.2 },
+          { href: "https://mail.google.com/mail/?view=cm&fs=1&to=rana.anurag2003@gmail.com", label: "Email", Icon: MailIcon, pos: "top-[8%] right-[15%]", delay: 2.2, dur: 4.5 },
         ].map(({ href, label, Icon, pos, delay, dur }) => (
           <motion.a
             key={label}
@@ -325,17 +323,14 @@ export default function HeroSection({ onNavigate }) {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 1.6, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-xs sm:max-w-sm pointer-events-auto mb-6 sm:mb-8 md:mb-12"
+          className="max-w-xs sm:max-w-sm pointer-events-auto mb-2 sm:mb-3 md:mb-4"
         >
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-montserrat leading-tight">
-            Full Stack Mobile Developer
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">
-            Shipping production Android &amp; iOS apps with React Native, from UI to backend.
+          <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">
+            Building Scalable Softwares and Web Applications with complete frontend and backend architectures.
           </p>
 
           <button
-            onClick={() => scrollTo("contact")}
+            onClick={() => window.dispatchEvent(new Event("open-contact-form"))}
             className="mt-6 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-zinc-200 text-black text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-[0_4px_20px_rgba(255,255,255,0.15)] transition-all active:scale-95 group cursor-pointer border-none"
           >
             <span>Let's collaborate</span>
@@ -352,7 +347,7 @@ export default function HeroSection({ onNavigate }) {
         >
           {/* GitHub */}
           <a
-            href="https://github.com/Abhisheksaw"
+            href="https://github.com/RanaAnurag2003"
             target="_blank"
             rel="noopener noreferrer"
             className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-white/40 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.5)] transition-all hover:bg-white/[0.08] backdrop-blur-sm group"
@@ -363,7 +358,7 @@ export default function HeroSection({ onNavigate }) {
 
           {/* LinkedIn */}
           <a
-            href="https://www.linkedin.com/in/abhishek-kumar-saw"
+            href="https://www.linkedin.com/in/anurag-rana28"
             target="_blank"
             rel="noopener noreferrer"
             className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-white/40 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.5)] transition-all hover:bg-white/[0.08] backdrop-blur-sm group"
@@ -372,20 +367,11 @@ export default function HeroSection({ onNavigate }) {
             <span>LinkedIn</span>
           </a>
 
-          {/* X (Twitter) */}
-          <a
-            href="https://x.com/Abhisheksaw07"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-white/40 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.5)] transition-all hover:bg-white/[0.08] backdrop-blur-sm group"
-          >
-            <XIcon className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />
-            <span>X</span>
-          </a>
-
           {/* Email */}
           <a
-            href="mailto:abhishekkr7613@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=rana.anurag2003@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-36 sm:w-40 px-4 py-2 sm:py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-white/40 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.5)] transition-all hover:bg-white/[0.08] backdrop-blur-sm group"
           >
             <MailIcon className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />

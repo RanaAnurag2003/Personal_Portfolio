@@ -9,8 +9,8 @@ import { CASE_STUDIES } from "../data/caseStudies";
 
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
-  { id: "apps", label: "Mobile Apps", test: (p) => p.platforms.includes("iOS") || p.platforms.includes("Android") },
-  { id: "web", label: "Websites", test: (p) => p.platforms.includes("Web") },
+  { id: "apps", label: "Scalable Softwares", test: (p) => p.platforms.includes("Full Stack") },
+  { id: "web", label: "Web Applications", test: (p) => p.platforms.includes("Web") },
 ];
 
 const Hex = () => (
@@ -158,7 +158,7 @@ export default function WorkPage() {
         aria-label="Breadcrumb"
         className="w-full max-w-[1360px] 2xl:max-w-[1440px] mx-auto pt-[88px] sm:pt-[100px] lg:pt-8 px-4 sm:px-8 lg:pl-[200px] min-[1700px]:pl-8 flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 select-none"
       >
-        <Link to="/" className="hover:text-white transition-colors">ABHISHEK</Link>
+        <Link to="/" className="hover:text-white transition-colors">ANURAG RANA</Link>
         <Hex />
         <span className="text-white font-bold flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444]" />
@@ -178,7 +178,7 @@ export default function WorkPage() {
           </h1>
           <div className="lg:col-span-5">
             <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-zinc-400 leading-relaxed max-w-md">
-              Every app and website I've built and shipped, live on the Play Store, App Store and the web. Tap any
+              Every Scalable Software and Web Application I've built and shipped with complete frontend and backend systems. Tap any
               project for the full case study.
             </p>
             <div className="mt-4 sm:mt-6 text-[11px] font-mono uppercase tracking-[0.25em] text-zinc-500">
