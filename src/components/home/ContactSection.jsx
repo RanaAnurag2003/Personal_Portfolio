@@ -91,9 +91,10 @@ export default function ContactSection({ onNavigate }) {
         setNewsletterEmail("");
         setSubscribed(false);
       }, 3500);
-    } catch {
+    } catch (err) {
+      console.error("EmailJS quick send error:", err);
       toastSendFailed();
-      setQuickError("Couldn't send. Please email me directly.");
+      setQuickError(err?.text || err?.message || "Couldn't send. Please email me directly.");
     } finally {
       setQuickSending(false);
     }
@@ -113,9 +114,15 @@ export default function ContactSection({ onNavigate }) {
         handleCloseModal();
         setFormData({ name: "", email: "", budget: "", message: "" });
       }, 2800);
-    } catch {
+    } catch (err) {
+      console.error("EmailJS contact error:", err);
       toastSendFailed();
-      setSendError("Message couldn't be sent. Please email me at rana.anurag2003@gmail.com.");
+      const detail = err?.text || err?.message;
+      setSendError(
+        detail
+          ? `Message couldn't be sent (${detail}). Please email me at rana.anurag2003@gmail.com.`
+          : "Message couldn't be sent. Please email me at rana.anurag2003@gmail.com."
+      );
     } finally {
       setSending(false);
     }
